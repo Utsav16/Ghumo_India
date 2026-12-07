@@ -1,0 +1,11 @@
+{
+  "name": "Ghumo · Plan your India trip",
+  "short_name": "Ghumo",
+  "description": "Places to see, eat and stay, traveller tips, your route and help nearby.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f4",
+  "theme_color": "#0d7a5f",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,73 @@
+# Going live, and the backend: the owner's steps
+
+Everything here is on free plans. The steps you do in a browser are marked **You**. Never paste these into a chat, a file or the code:
+- the Supabase **Secret key** (`sb_secret_…`) or the legacy **service_role** key
+- the database password
+- the Google **Client secret**
+
+Paste each of them only into the dashboard that asks for it.
+
+## A. The website on GitHub Pages (about 10 minutes)
+1. **You:** open <https://github.com/new>, signed in as Utsav16.
+   - Repository name: `Ghumo_India` (created: <https://github.com/Utsav16/Ghumo_India>)
+   - **Public** (a free account can only publish Pages from a public repository)
+   - Leave "Add a README", ".gitignore" and "license" unticked
+   - **Create repository**
+2. **You:** in the new repository, open **Settings → Pages**. Under "Build and deployment", set **Source: GitHub Actions**.
+3. **Claude:** makes the first commit and pushes it to `main`.
+   - The first push may open a "Sign in to GitHub" window. Approve it in your browser.
+   - GitHub Actions then runs the type check, unit tests, build and browser tests (about 5 minutes) and publishes the site.
+4. **You:** watch the **Actions** tab. When the run has a green tick, open <https://utsav16.github.io/Ghumo_India/>.
+
+## B. The Supabase project (about 10 minutes)
+1. **You:** open <https://supabase.com>, then **Start your project → Continue with GitHub**.
+2. **You:** create an organization: personal, **Free** plan.
+3. **You:** create a **New project**:
+   - Name: `ghumo`
+   - Database password: **Generate a password**, and save it in a password manager. It isn't needed yet.
+   - Region: **South Asia (Mumbai)**, the one closest to travellers in India
+   - Leave the other options at their defaults, and wait 1–2 minutes for it to be ready.
+4. **You:** open **Project Settings → API Keys** (or the **Connect** button) and copy two values:
+   - **Project URL**: `https://<ref>.supabase.co`
+   - **Publishable key**: it starts with `sb_publishable_`
+
+   Send both to Claude. They are public by design: they ship inside the website, and the database's row-level security decides what they can do.
+5. **You:** open **Authentication → URL Configuration**:
+   - Site URL: `https://utsav16.github.io/Ghumo_India/`
+   - Redirect URLs: add `https://utsav16.github.io/Ghumo_India/**` and `http://localhost:5173/**`
+   - **Save**
+
+## C. Sign in with Google (about 15 minutes)
+1. **You:** in Supabase, open **Authentication → Sign In / Providers → Google** and copy the **Callback URL** (`https://<ref>.supabase.co/auth/v1/callback`). Keep this tab open.
+2. **You:** open <https://console.cloud.google.com> with your personal Google account, never a work account. Create a **New project** called `ghumo` and select it.
+3. **You:** open **Google Auth Platform → Get started**:
+   - App name: `Ghumo`
+   - Support email: yours
+   - Audience: **External**
+   - Contact email: yours
+   - Agree, then **Create**
+4. **You:** open **Data Access → Add or remove scopes** and tick `openid`. Email and profile are already there. Add nothing else, because other scopes need a Google review. **Save**.
+5. **You:** open **Audience → Publish app**. Until you do, only test users you list can sign in.
+6. **You:** open **Clients → Create client**:
+   - Type: **Web application**
+   - Name: `Ghumo web`
+   - Authorized JavaScript origins: `https://utsav16.github.io` and `http://localhost:5173`
+   - Authorized redirect URIs: the Callback URL from step 1
+   - **Create**, then copy the **Client ID** and **Client secret**
+7. **You:** back on Supabase's Google page, switch Google sign-in on, paste the Client ID and Client secret, and **Save**.
+
+   Until Google verifies your brand (optional, a few business days), Google's sign-in screen shows the `supabase.co` address instead of "Ghumo".
+
+## D. Accounts, saved trips, then real travel-together (Claude builds; you test)
+1. **Claude:** writes the database tables and their security rules (row-level security) as `supabase/migrations/*.sql`.
+   - **You:** open **SQL Editor → New query**, paste the file, and **Run**. It should say "Success".
+2. **Claude:** adds sign-in, "save my trip to my account" and sync between devices, and allows the Supabase address in the content security policy. This installs `@supabase/supabase-js`, so Claude asks first.
+3. **You:** on the live site, sign in with Google, save a trip, and open it on your phone.
+4. **Claude:** builds travel-together for real:
+   - public trip cards showing only city, month and style, never a location
+   - requests, live chat (Supabase Realtime), and report and block
+   - **You:** test it with a second Google account.
+5. **Claude:** adds a privacy page and "Delete my account". These must exist before real people sign in.
+
+## E. All of India's places
+After your OK, Claude creates a Python `.venv`, installs DuckDB and downloads the India map extract. It then rebuilds the city files from that extract instead of the busy public Overpass servers.

@@ -1,0 +1,74 @@
+/* India at a glance: stat tiles, the satellite fly-over and the seasons heatmap. */
+.india-head p { margin: 6px 0 0; max-width: 70ch; color: #33413a; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.stat { display: grid; gap: 2px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.stat-n { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; }
+.stat-label { font-size: 12.5px; color: var(--muted); }
+@media (min-width: 960px) {
+  .stats { gap: 10px; }
+  .stat { padding: 14px 16px; border-radius: 16px; }
+  .stat-n { font-size: 26px; }
+  .stat-label { font-size: 13px; }
+}
+
+.fly { padding: 0; overflow: hidden; }
+.fly-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+.fly-bar h2 { margin: 0; }
+.fly-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fly-body { display: grid; }
+.fly-map-box { position: relative; height: 62vh; min-height: 360px; max-height: 640px; background: #0d1b14; }
+.fly-map { position: absolute; inset: 0; background: #0d1b14; }
+.fly-map .leaflet-tooltip.fly-label {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(14, 22, 18, 0.78);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+}
+.fly-map .leaflet-tooltip.fly-label::before { display: none; }
+.fly-map .leaflet-tooltip.fly-label.is-on { background: #c2185b; font-size: 13px; }
+.fly-map .leaflet-tooltip.spot-label { padding: 2px 7px; border: 0; border-radius: 8px; background: #ffffff; color: var(--ink); font-size: 12px; font-weight: 650; }
+.tour-card { display: grid; gap: 6px; align-content: start; padding: 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.tour-step { font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
+.tour-name { margin: 0; font-size: 22px; }
+.tour-name .local { font-size: 16px; margin-left: 4px; }
+.tour-meta { margin: 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+.tour-history h3, .tour-spots h3 { margin: 10px 0 4px; font-size: 14px; }
+.tour-history p { margin: 0 0 8px; font-size: 14px; color: #2b3832; }
+.tour-history .fine { margin: 4px 0 0; }
+.tour-spots ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tour-spots li { display: inline-flex; align-items: center; }
+.tour-spots .chip { height: 32px; font-size: 13px; }
+.tour-spots .icon-btn { width: 30px; height: 30px; }
+.tour-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tour-list { columns: 2; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.tour-list li { padding: 3px 0; break-inside: avoid; }
+@media (min-width: 960px) {
+  .fly-body { grid-template-columns: minmax(0, 1fr) 380px; }
+  .fly-map-box { height: 640px; max-height: none; }
+  .tour-card { border-top: 0; border-left: 1px solid var(--line); max-height: 640px; overflow: auto; }
+}
+
+/* heatmap: one blue ramp, light (few pleasant days) to dark (many), validated for contrast and steps */
+.heatmap { margin-top: 12px; }
+.heatmap-scroll { overflow-x: auto; }
+.hm-svg { display: block; width: 100%; min-width: 380px; max-width: 760px; height: auto; }
+.hm-month, .hm-name { fill: #56645c; font-size: 10px; }
+.hm-name { font-size: 10.5px; fill: var(--ink); font-weight: 600; }
+.hm-month.is-now { fill: var(--ink); font-weight: 800; }
+.hm-now { fill: none; stroke: #142019; stroke-width: 1.5; }
+.hm-row { outline: none; cursor: pointer; }
+.hm-row:focus-visible .hm-name { text-decoration: underline; fill: #0d366b; }
+.hm-cell:hover { stroke: #142019; stroke-width: 1.5; }
+.hm-poor { fill: #86b6ef; background: #86b6ef; }
+.hm-fair { fill: #3987e5; background: #3987e5; }
+.hm-good { fill: #1c5cab; background: #1c5cab; }
+.hm-best { fill: #0d366b; background: #0d366b; }
+.hm-readout { margin: 8px 0 0; font-size: 13.5px; min-height: 2.6em; }
+.hm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.hm-key { display: inline-flex; align-items: center; gap: 6px; }
+.hm-swatch { width: 14px; height: 14px; border-radius: 3px; }
+.hm-table-wrap { overflow-x: auto; }

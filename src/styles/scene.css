@@ -1,0 +1,107 @@
+/* The moving landscape behind every page (Scene.tsx). Pale, layered colours give depth and keep text readable over it;
+   each season has its own light. Everything slides slowly, and stops for readers who ask for less motion. */
+
+:root, :root[data-season="winter"] {
+  --sky-top: #f6f0e7; --sky-mid: #f2e6dc; --sky-bottom: #ead5c6;
+  --ls-sun: rgba(255, 210, 160, 0.95); --ls-cloud: #ffffff; --ls-bird: #5f5a74; --ls-kite: #c2410c; --ls-kite2: #a8325a;
+  --ls-far2: #dedfe9; --ls-snow: #f8f9fc; --ls-far: #c7cadb; --ls-mid: #aca2c0; --ls-near: #6f918b; --ls-water: #b9d1cd; --ls-shine: #eaf3f1;
+  --ls-train: #7a6f92; --ls-train-win: #efe7da; --ls-rail: #9e94b0;
+}
+:root[data-season="summer"] {
+  --sky-top: #fcf5e8; --sky-mid: #f8e7cc; --sky-bottom: #f2d3a6;
+  --ls-sun: rgba(255, 196, 120, 0.95); --ls-bird: #6f5a43; --ls-kite: #b4237a; --ls-kite2: #2563a8;
+  --ls-far2: #e9dcc6; --ls-snow: #fbf8f1; --ls-far: #dfcaa9; --ls-mid: #c99d78; --ls-near: #85875a; --ls-water: #d3c9a2; --ls-shine: #f6eedb;
+  --ls-train: #93674a; --ls-train-win: #f6ecda; --ls-rail: #b08c6c;
+}
+:root[data-season="monsoon"] {
+  --sky-top: #eff2ee; --sky-mid: #e1e9e4; --sky-bottom: #cfdcd5;
+  --ls-sun: rgba(240, 236, 220, 0.7); --ls-cloud: #eef2f0; --ls-bird: #4f6158; --ls-kite: #c2410c; --ls-kite2: #6d28d9;
+  --ls-far2: #cfd9d6; --ls-snow: #eef3f2; --ls-far: #b6c6c1; --ls-mid: #83a097; --ls-near: #4e7a62; --ls-water: #abc6ba; --ls-shine: #e4efea;
+  --ls-train: #5d7a72; --ls-train-win: #e6ece8; --ls-rail: #7f978f;
+}
+:root[data-season="autumn"] {
+  --sky-top: #fbf2eb; --sky-mid: #f6e2d8; --sky-bottom: #efcfc0;
+  --ls-sun: rgba(255, 200, 150, 0.95); --ls-bird: #6a5160; --ls-kite: #d97706; --ls-kite2: #a8325a;
+  --ls-far2: #ded5df; --ls-snow: #f8f6f9; --ls-far: #cdc1d2; --ls-mid: #b28799; --ls-near: #6f805e; --ls-water: #cacfb8; --ls-shine: #f2eee2;
+  --ls-train: #8e6a7c; --ls-train-win: #f3ebe2; --ls-rail: #a88a98;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bottom) 100%);
+}
+.shell { position: relative; z-index: 1; }
+
+/* the sun, clouds, birds and kites */
+.scene-sun { position: absolute; right: 12%; top: 16%; width: 26vmin; height: 26vmin; border-radius: 50%;
+  background: radial-gradient(circle, var(--ls-sun) 0 28%, rgba(255, 255, 255, 0) 70%); animation: sun-glow 9s ease-in-out infinite alternate; }
+@keyframes sun-glow { to { transform: scale(1.08); opacity: 0.85; } }
+.scene-cloud { position: absolute; left: -26vw; width: 18vw; min-width: 130px; fill: var(--ls-cloud); opacity: 0.9; animation: cloud-drift 150s linear infinite; }
+.scene-cloud.c0 { top: 9%; animation-delay: -30s; }
+.scene-cloud.c1 { top: 21%; width: 12vw; animation-duration: 200s; animation-delay: -120s; opacity: 0.75; }
+.scene-cloud.c2 { top: 5%; width: 22vw; animation-duration: 130s; animation-delay: -70s; }
+.scene-cloud.c3 { top: 28%; width: 14vw; animation-duration: 180s; animation-delay: -10s; opacity: 0.7; }
+@keyframes cloud-drift { to { transform: translateX(160vw); } }
+.scene-birds { position: absolute; top: 20%; left: -12vw; width: 110px; animation: birds-fly 64s linear infinite; }
+@keyframes birds-fly { 0% { transform: translate(0, 0); } 50% { transform: translate(66vw, -7vh); } 100% { transform: translate(134vw, 1vh); } }
+.bird { fill: none; stroke: var(--ls-bird); stroke-width: 1.7; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: flap 0.8s ease-in-out infinite alternate; }
+.bird.b1 { animation-delay: -0.3s; }
+.bird.b2 { animation-delay: -0.55s; }
+@keyframes flap { to { transform: scaleY(0.4); } }
+.scene-kite { position: absolute; width: 30px; animation: kite 9s ease-in-out infinite alternate; }
+.scene-kite.k0 { right: 27%; top: 25%; }
+.scene-kite.k1 { right: 36%; top: 33%; width: 22px; animation-duration: 12s; animation-delay: -4s; }
+.kite { fill: var(--ls-kite); }
+.k1 .kite { fill: var(--ls-kite2); }
+.kite-tail { fill: none; stroke: var(--ls-kite); stroke-width: 1.4; }
+.k1 .kite-tail { stroke: var(--ls-kite2); }
+@keyframes kite { from { transform: translate(0, 0) rotate(-7deg); } to { transform: translate(16px, -12px) rotate(9deg); } }
+
+/* the bands: mountains, monuments, the water's edge; each slides by one tile, then starts again */
+.scene-band { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.scene-band svg { display: block; height: 100%; width: auto; animation: band 200s linear infinite; will-change: transform; }
+@keyframes band { to { transform: translateX(-33.3333%); } }
+.scene-band.far2 { height: 46vh; }
+.scene-band.far2 svg { animation-duration: 420s; }
+.scene-band.far { height: 39vh; }
+.scene-band.far svg { animation-duration: 300s; }
+.scene-band.mid { height: 27vh; min-height: 150px; }
+.scene-band.mid svg { animation-duration: 210s; }
+.scene-band.near { height: 16vh; min-height: 90px; }
+.scene-band.near svg { animation-duration: 120s; }
+.ls-far2 { fill: var(--ls-far2); }
+.ls-far { fill: var(--ls-far); }
+.ls-snow { fill: var(--ls-snow); }
+.ls-mid { fill: var(--ls-mid); }
+.ls-near { fill: var(--ls-near); }
+.ls-water { fill: var(--ls-water); }
+.ls-shine { fill: var(--ls-shine); animation: shimmer 5s ease-in-out infinite alternate; }
+@keyframes shimmer { to { opacity: 0.35; } }
+.ls-trunk { fill: none; stroke: var(--ls-near); stroke-width: 7; stroke-linecap: round; }
+.ls-frond { fill: none; stroke: var(--ls-near); stroke-width: 5; stroke-linecap: round; }
+.ls-net { fill: none; stroke: var(--ls-near); stroke-width: 2.6; stroke-linecap: round; }
+
+/* a train along the plain, in front of the monuments and behind the palms */
+.scene-rail { position: absolute; left: 0; right: 0; bottom: max(5.2vh, 30px); height: 2px; background: var(--ls-rail); opacity: 0.8; }
+.scene-train { position: absolute; left: 0; bottom: 2px; width: clamp(200px, 22vw, 330px); transform: translateX(-110%); animation: train 80s linear infinite; }
+@keyframes train { 0% { transform: translateX(-110%); } 60% { transform: translateX(105vw); } 100% { transform: translateX(105vw); } }
+.train { fill: var(--ls-train); }
+.train-win { fill: var(--ls-train-win); }
+
+/* a Kerala houseboat, rocking on the water */
+.scene-boat { position: absolute; left: 21%; bottom: 0.4vh; width: clamp(90px, 9vw, 150px); animation: rock 5s ease-in-out infinite alternate; transform-origin: 50% 80%; }
+@keyframes rock { from { transform: translateY(0) rotate(-1.4deg); } to { transform: translateY(-3px) rotate(1.6deg); } }
+.boat-rib { fill: none; stroke: var(--ls-shine); stroke-width: 2.4; opacity: 0.55; }
+
+@media (max-width: 959px) {
+  .scene-band.far2 { height: 36vh; }
+  .scene-band.far { height: 31vh; }
+  .scene-band.mid { height: 22vh; }
+  .scene-band.near { height: 13vh; }
+  .scene-rail { bottom: max(4.2vh, 24px); }
+  .scene-kite.k1 { display: none; }
+}

@@ -1,0 +1,619 @@
+{
+  "_about": "What to eat in each destination, and when. 'wiki' lists Wikipedia titles to try in order. 'meal' is when it is usually eaten: breakfast, lunch, snack, dinner, sweet or drink. 'months' (1-12) and 'festival' only where the Wikipedia article (or the city's Wikivoyage guide) says the dish belongs to a season or festival; fetch_food.py stores the article text so that can be checked.",
+  "destinations": {
+    "delhi": {
+      "cuisine": [
+        "Mughlai cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Paratha",
+          "wiki": [
+            "Paratha"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Chole bhature",
+          "wiki": [
+            "Chole bhature"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Chaat",
+          "wiki": [
+            "Chaat"
+          ],
+          "meal": "snack"
+        },
+        {
+          "name": "Daulat ki chaat",
+          "wiki": [
+            "Makhan malai"
+          ],
+          "meal": "sweet",
+          "months": [
+            11,
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "Butter chicken",
+          "wiki": [
+            "Butter chicken"
+          ],
+          "meal": "dinner"
+        },
+        {
+          "name": "Gajar ka halwa",
+          "wiki": [
+            "Gajar ka halwa"
+          ],
+          "meal": "sweet",
+          "months": [
+            11,
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "Aam panna",
+          "wiki": [
+            "Aam panna"
+          ],
+          "meal": "drink",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    "agra": {
+      "cuisine": [
+        "Mughlai cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Jalebi",
+          "wiki": [
+            "Jalebi"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Petha",
+          "wiki": [
+            "Petha"
+          ],
+          "meal": "sweet"
+        },
+        {
+          "name": "Mughlai biryani",
+          "wiki": [
+            "Biryani"
+          ],
+          "meal": "dinner"
+        }
+      ]
+    },
+    "jaipur": {
+      "cuisine": [
+        "Rajasthani cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Pyaaz kachori",
+          "wiki": [
+            "Pyaz kachori",
+            "Kachori"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Dal baati churma",
+          "wiki": [
+            "Dal bati"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Lassi",
+          "wiki": [
+            "Lassi"
+          ],
+          "meal": "drink"
+        },
+        {
+          "name": "Ghevar",
+          "wiki": [
+            "Ghevar"
+          ],
+          "meal": "sweet",
+          "months": [
+            7,
+            8
+          ],
+          "festival": "Teej"
+        },
+        {
+          "name": "Laal maans",
+          "wiki": [
+            "Laal maans"
+          ],
+          "meal": "dinner"
+        }
+      ]
+    },
+    "udaipur": {
+      "cuisine": [
+        "Rajasthani cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Dal baati churma",
+          "wiki": [
+            "Dal bati"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Ghevar",
+          "wiki": [
+            "Ghevar"
+          ],
+          "meal": "sweet",
+          "months": [
+            7,
+            8
+          ],
+          "festival": "Teej"
+        }
+      ]
+    },
+    "jodhpur": {
+      "cuisine": [
+        "Rajasthani cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Pyaaz kachori",
+          "wiki": [
+            "Pyaz kachori",
+            "Kachori"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Makhaniya lassi",
+          "wiki": [
+            "Lassi"
+          ],
+          "meal": "drink"
+        },
+        {
+          "name": "Mirchi bada",
+          "wiki": [
+            "Mirchi bada",
+            "Mirchi vada"
+          ],
+          "meal": "snack",
+          "months": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "name": "Laal maans",
+          "wiki": [
+            "Laal maans"
+          ],
+          "meal": "dinner"
+        }
+      ]
+    },
+    "varanasi": {
+      "cuisine": [
+        "Cuisine of Uttar Pradesh",
+        "Uttar Pradesh cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Kachori sabzi",
+          "wiki": [
+            "Kachori"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Jalebi",
+          "wiki": [
+            "Jalebi"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Malaiyo",
+          "wiki": [
+            "Makhan malai"
+          ],
+          "meal": "sweet",
+          "months": [
+            11,
+            12,
+            1,
+            2
+          ]
+        },
+        {
+          "name": "Lassi",
+          "wiki": [
+            "Lassi"
+          ],
+          "meal": "drink"
+        },
+        {
+          "name": "Thandai",
+          "wiki": [
+            "Thandai"
+          ],
+          "meal": "drink",
+          "months": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "festival": "Holi"
+        },
+        {
+          "name": "Banarasi paan",
+          "wiki": [
+            "Banaras Pan",
+            "Paan"
+          ],
+          "meal": "snack"
+        },
+        {
+          "name": "Aam panna",
+          "wiki": [
+            "Aam panna"
+          ],
+          "meal": "drink",
+          "months": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    "rishikesh": {
+      "cuisine": [
+        "Uttarakhandi cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Puri with aloo",
+          "wiki": [
+            "Puri (food)"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Thali",
+          "wiki": [
+            "Thali"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Masala chai",
+          "wiki": [
+            "Masala chai"
+          ],
+          "meal": "drink"
+        }
+      ]
+    },
+    "mumbai": {
+      "cuisine": [
+        "Marathi cuisine",
+        "Maharashtrian cuisine",
+        "Irani café"
+      ],
+      "dishes": [
+        {
+          "name": "Bun maska and chai at an Irani café",
+          "wiki": [
+            "Irani café"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Vada pav",
+          "wiki": [
+            "Vada pav"
+          ],
+          "meal": "snack"
+        },
+        {
+          "name": "Bombay sandwich",
+          "wiki": [
+            "Bombay sandwich"
+          ],
+          "meal": "snack"
+        },
+        {
+          "name": "Bhelpuri",
+          "wiki": [
+            "Bhelpuri",
+            "Bhel puri"
+          ],
+          "meal": "snack"
+        },
+        {
+          "name": "Pav bhaji",
+          "wiki": [
+            "Pav bhaji"
+          ],
+          "meal": "dinner"
+        },
+        {
+          "name": "Modak",
+          "wiki": [
+            "Modak"
+          ],
+          "meal": "sweet",
+          "months": [
+            8,
+            9
+          ],
+          "festival": "Ganesh Chaturthi"
+        }
+      ]
+    },
+    "goa": {
+      "cuisine": [
+        "Goan cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Xacuti",
+          "wiki": [
+            "Xacuti"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Vindaloo",
+          "wiki": [
+            "Vindaloo"
+          ],
+          "meal": "dinner"
+        },
+        {
+          "name": "Sorpotel",
+          "wiki": [
+            "Sorpotel"
+          ],
+          "meal": "dinner"
+        },
+        {
+          "name": "Bebinca",
+          "wiki": [
+            "Bebinca"
+          ],
+          "meal": "sweet",
+          "months": [
+            12
+          ],
+          "festival": "Christmas"
+        },
+        {
+          "name": "Feni",
+          "wiki": [
+            "Feni (liquor)",
+            "Feni"
+          ],
+          "meal": "drink"
+        }
+      ]
+    },
+    "kochi": {
+      "cuisine": [
+        "Kerala cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Appam and stew",
+          "wiki": [
+            "Appam"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Puttu and kadala",
+          "wiki": [
+            "Puttu"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Sadya",
+          "wiki": [
+            "Sadhya",
+            "Sadya"
+          ],
+          "meal": "lunch",
+          "months": [
+            4,
+            8,
+            9
+          ],
+          "festival": "Onam and Vishu"
+        },
+        {
+          "name": "Karimeen (pearl spot fish)",
+          "wiki": [
+            "Green chromide"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Kerala parotta",
+          "wiki": [
+            "South Indian parotta",
+            "Parotta"
+          ],
+          "meal": "dinner"
+        }
+      ]
+    },
+    "alleppey": {
+      "cuisine": [
+        "Kerala cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Appam and stew",
+          "wiki": [
+            "Appam"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Karimeen (pearl spot fish)",
+          "wiki": [
+            "Green chromide"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Toddy",
+          "wiki": [
+            "Palm wine"
+          ],
+          "meal": "drink"
+        }
+      ]
+    },
+    "hampi": {
+      "cuisine": [
+        "Karnataka cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Masala dosa",
+          "wiki": [
+            "Masala dosa"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Jolada rotti",
+          "wiki": [
+            "Jolada rotti"
+          ],
+          "meal": "lunch"
+        },
+        {
+          "name": "Filter coffee",
+          "wiki": [
+            "Indian filter coffee"
+          ],
+          "meal": "drink"
+        }
+      ]
+    },
+    "coorg": {
+      "cuisine": [
+        "Karnataka cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Akki rotti",
+          "wiki": [
+            "Akki rotti"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Pandi curry",
+          "meal": "dinner",
+          "text": "Pork curry of the Kodava people of Coorg, whose food has more pork, chicken and meat than most of India's.",
+          "wv": "coorg"
+        },
+        {
+          "name": "Coorg coffee",
+          "wiki": [
+            "Indian filter coffee"
+          ],
+          "meal": "drink"
+        }
+      ]
+    },
+    "chikmagalur": {
+      "cuisine": [
+        "Coffee production in India"
+      ],
+      "dishes": [
+        {
+          "name": "Filter coffee",
+          "wiki": [
+            "Indian filter coffee"
+          ],
+          "meal": "drink"
+        },
+        {
+          "name": "Akki rotti",
+          "wiki": [
+            "Akki rotti"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Neer dosa",
+          "wiki": [
+            "Neer dosa"
+          ],
+          "meal": "breakfast"
+        }
+      ]
+    },
+    "gokarna": {
+      "cuisine": [
+        "Udupi cuisine"
+      ],
+      "dishes": [
+        {
+          "name": "Masala dosa",
+          "wiki": [
+            "Masala dosa"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Neer dosa",
+          "wiki": [
+            "Neer dosa"
+          ],
+          "meal": "breakfast"
+        },
+        {
+          "name": "Goli baje",
+          "wiki": [
+            "Goli Baje"
+          ],
+          "meal": "snack"
+        }
+      ]
+    }
+  }
+}

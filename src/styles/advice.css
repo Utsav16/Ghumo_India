@@ -1,0 +1,118 @@
+/* Advice: tips with sources, scams, trip warnings, the city guide, place visiting rules, arrival steps, getting home. */
+
+.src { color: var(--muted); font-size: 12px; }
+.src a { color: inherit; }
+.tip-list { margin: 8px 0 0; padding-left: 20px; }
+.tip-list li { margin: 6px 0; }
+.tip-list li::marker { color: var(--season-a); }
+
+/* what touts say, and what to do */
+.scams { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.scam { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.scam p { margin: 0; font-size: 14px; }
+.scam-they { color: #6b2a10; font-style: italic; }
+.scam-you { margin-top: 6px !important; }
+.scam-tag { display: inline-block; margin-right: 8px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; vertical-align: 1px; }
+.scam-they .scam-tag { background: #fde7dc; color: #8a2c0b; }
+.scam-you .scam-tag { background: #dcf3e3; color: #14532d; }
+
+/* warnings for a trip */
+.notes { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.note { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 10px; font-size: 13.5px; }
+.note .i { flex: none; width: 17px; height: 17px; margin-top: 1px; }
+.note-alert { background: #fde2e2; color: #7f1111; }
+.note-warn { background: #fff3d6; color: #5c3d00; }
+.note-info { background: #eaf2ee; color: #1f3d31; }
+.note a { color: inherit; font-weight: 650; }
+.stop-notes { margin: 12px 0 0 44px; }
+.leg-notes { margin-top: 6px; }
+.leg-notes .note { font-size: 12.5px; padding: 6px 8px; }
+.pace-panel h2 .i, .get-home h2 .i, .help-now h2 .i { color: var(--season-a); }
+.pace-ok { display: flex; align-items: flex-start; gap: 8px; }
+.pace-ok .i { flex: none; color: var(--brand); }
+
+/* collapsible topics */
+.tip-topic { border-top: 1px solid var(--line); }
+.tip-topic:first-of-type { margin-top: 8px; }
+.tip-topic summary { display: flex; align-items: center; gap: 10px; padding: 12px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.tip-topic summary::-webkit-details-marker { display: none; }
+.tip-topic summary .i { color: var(--season-a); }
+.tip-topic summary span { flex: 1; }
+.tip-topic summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--muted); }
+.tip-topic[open] summary::after { content: "−"; }
+.tip-topic-body { padding: 0 0 12px; font-size: 14px; }
+.tip-topic-body .tip-list { margin-top: 0; }
+
+/* the city guide (beside the walk on destination pages) */
+.guide { margin: 14px 16px 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.guide h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 16px; }
+.guide h2 .i { color: var(--season-a); }
+.guide .fine { margin: 10px 0 0; }
+.guide-now { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--season-soft); }
+.guide-now .legend { margin: 0; }
+.guide-now .tip-list { margin-top: 4px; }
+.notice { margin: 8px 0; padding: 10px 12px; border-left: 4px solid #b45309; border-radius: 10px; background: #fff6e0; color: #4a3300; font-size: 13.5px; }
+.notice strong { display: block; }
+.notice p { margin: 4px 0 0; }
+.notice a { color: inherit; font-weight: 700; }
+.ex[data-mode="map"] .guide { display: none; } /* phones: the map gets the screen */
+@media (min-width: 960px) {
+  .guide { margin: 14px 20px 0; }
+  .ex[data-mode="map"] .guide { display: block; }
+}
+
+/* place details: visiting, tickets, the driver card */
+.visit { margin-top: 16px; }
+.visit h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; }
+.visit h3 .i { width: 18px; height: 18px; color: var(--brand); }
+.visit .muted { margin: 4px 0 0; font-size: 14px; }
+.closed-day { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 3px 10px; border-radius: 999px; background: #fde2e2; color: #7f1111; font-size: 13px; font-weight: 750; }
+.closed-day .i { width: 15px; height: 15px; }
+.tickets { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14px; }
+.tickets th, .tickets td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+.tickets th { font-weight: 600; color: var(--muted); }
+.tickets td { font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
+.driver-btn { margin-top: 16px; }
+.driver-card { display: grid; justify-items: center; gap: 4px; margin-top: 10px; padding: 18px 14px; border: 2px solid var(--ink); border-radius: 16px; text-align: center; }
+.driver-ask { margin: 0; color: var(--muted); font-size: 14px; font-weight: 650; }
+.driver-local { margin: 4px 0 0; font-size: 30px; font-weight: 800; line-height: 1.25; }
+.driver-name { margin: 0; font-size: 20px; font-weight: 750; }
+.driver-city { margin: 0 0 8px; color: var(--muted); font-weight: 650; }
+.driver-card .fine { margin: 8px 0 0 !important; }
+
+/* Get ready page */
+.toc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.toc-chip { height: 32px; font-size: 13px; }
+.toc-chip span { display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-right: 2px; border-radius: 50%; background: var(--season-soft); color: var(--season-a); font-size: 11px; font-weight: 800; }
+.topic-n { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--season-a); color: #ffffff; font-size: 13px; font-weight: 800; }
+.entry-pick select { width: 100%; }
+.entry-result { margin-top: 10px; padding: 10px 12px; border-radius: 12px; }
+.entry-result p { margin: 4px 0 0; font-size: 14px; }
+
+/* Arrive page: a timeline */
+.arrive-steps { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.arrive-steps::before { content: ""; position: absolute; left: 19px; top: 24px; bottom: 24px; width: 2px; background: linear-gradient(var(--season-a) 55%, transparent 0) 0 0 / 2px 12px; opacity: 0.55; animation: flow-down 0.9s linear infinite; }
+.arrive-step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.arrive-n { position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; margin-top: 14px; border-radius: 50%; background: var(--season-soft); color: var(--season-a); font-weight: 800; box-shadow: 0 0 0 5px var(--bg); }
+.arrive-step.is-done .arrive-n { background: var(--brand); color: #ffffff; }
+.arrive-body { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.arrive-body h2 { margin: 2px 0 0; font-size: 17px; }
+.arrive-when { margin: 0; color: var(--season-a); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.arrive-body .tick { margin-top: 10px; }
+
+/* Safety: get home safely */
+.ride-form { display: grid; gap: 0 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; margin-top: 6px; }
+.ride-form .field input { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ride-form .btn { margin-top: 14px; justify-self: start; }
+.rides { margin: 12px 0 0; padding-left: 20px; font-size: 14px; }
+
+/* Start here: when to do each step */
+.step-body .step-when { display: flex; align-items: flex-start; gap: 6px; color: var(--season-b); font-size: 13px; font-weight: 650; }
+.step-body .step-when .i { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+
+/* Book: what to do next */
+.do-next { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--season-soft); }
+.do-next .legend { margin: 0 0 4px; }
+.do-next ol { margin: 0; padding-left: 20px; }
+.do-next li { margin: 4px 0; }
+.do-next .due { margin-left: 8px; }

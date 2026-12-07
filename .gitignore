@@ -1,0 +1,13 @@
+data/raw/
+dist/
+tests/e2e/out/
+node_modules/
+.env
+.env.*
+*.log
+__pycache__/
+.venv/
+# the old vanilla prototype: kept on this PC, not published
+app/
+.DS_Store
+Thumbs.db
