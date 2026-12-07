@@ -7,7 +7,7 @@ node_modules/
 *.log
 __pycache__/
 .venv/
-# the old vanilla prototype: kept on this PC, not published
-app/
+# the old vanilla prototype at the top level: kept on this PC, not published (the leading / keeps src/app/ in)
+/app/
 .DS_Store
 Thumbs.db
