@@ -243,6 +243,10 @@ export const SCENARIOS = [
         await t.el('.toast', 'Golden Triangle');
         t.expect(!!t.$('.toast .toast-action'), 'an Undo button');
       } },
+      { title: 'The trip plan can be downloaded only once the trip has a start date', run: async (t) => {
+        t.expect(t.$('#to-doc').classList.contains('is-disabled') && t.$('#to-doc').tagName === 'SPAN', 'download is switched off without a start date');
+        t.expect(/Add a start date to download your complete plan/.test(t.text('.trip-next')), 'and says why');
+      } },
       { title: 'A start date gives every stop its dates', shot: 'trip', run: async (t) => {
         await t.fill('#trip-start', '2027-03-12');
         await t.waitFor(() => t.text('#trip-total').includes('12 Mar 2027 – 18 Mar 2027'), 'trip dates');
@@ -273,6 +277,39 @@ export const SCENARIOS = [
       { title: 'The trip survives a reload', reload: '#/trip', run: async (t) => {
         await t.waitFor(() => t.stops().join() === 'agra,delhi,jaipur' && t.$('#trip-start').value === '2027-03-12', 'same trip after reload');
         t.expect(t.text('.trip-pill') === 'My trip · 3 stops', 'top bar shows 3 stops');
+      } },
+      { title: 'The whole trip on one page: PDF and calendar downloads', shot: 'plan', pdf: 'plan', run: async (t) => {
+        await t.click('#to-doc', 'Download my trip');
+        await t.waitFor(() => location.hash === '#/trip/plan' && !!t.$('#trip-doc'), 'the trip plan');
+        t.expect(t.$$('.doc-route tbody tr:not(.doc-leg)').length === 3 && t.$$('.doc-leg').length === 2, 'three cities and the two journeys between them');
+        t.expect(t.$$('.doc-days > li').length >= 7 && /Day 1 · Fri 12 Mar/.test(t.text('.doc-days')), 'every day, with its date');
+        t.expect(!/Taj Mahal/.test(t.text('.doc-days > li:first-child')) && /Before you leave Agra: Taj Mahal at sunrise \(closed on Fridays\)/.test(t.text('.doc-days')),
+          'one night in Agra on a Friday: the Taj Mahal moves to sunrise on the way out');
+        t.expect(t.$$('.doc-checks li').length >= 10 && /e-Visa/.test(t.text('#trip-doc')), 'the bookings, in order');
+        t.expect(/112/.test(t.text('.doc-sos')) && /1363/.test(t.text('.doc-sos')), 'emergency numbers');
+        t.expect(!!t.$('#doc-pdf') && !!t.$('#doc-ics'), 'a PDF and a calendar button');
+        // Catch the calendar file, and stop the download itself (no file lands in the Downloads folder).
+        const make = URL.createObjectURL, click = HTMLAnchorElement.prototype.click;
+        let file = null, saveAs = '';
+        URL.createObjectURL = (b) => { file = b; return make.call(URL, b); };
+        HTMLAnchorElement.prototype.click = function () { if (this.download) { saveAs = this.download; return; } return click.call(this); };
+        try { await t.click('#doc-ics'); } finally { URL.createObjectURL = make; HTMLAnchorElement.prototype.click = click; }
+        const ics = file ? await file.text() : '';
+        t.expect(/\.ics$/.test(saveAs), 'saved as an .ics file');
+        t.expect(ics.startsWith('BEGIN:VCALENDAR') && /SUMMARY:Delhi · \d nights/.test(ics) && /SUMMARY:Travel: /.test(ics), 'the calendar file holds the stays and travel days');
+      } },
+      { title: 'Sign-in is in the top bar on every page', run: async (t) => {
+        const backend = /supabase\.co/.test(document.querySelector('meta[http-equiv="Content-Security-Policy"]').content);
+        if (!backend) { t.expect(!t.$('#top-account'), 'no sign-in without a backend'); return; }
+        t.expect(/Sign in/.test(t.text('#top-account')), 'a Sign in button');
+        await t.click('#top-account');
+        await t.waitFor(() => location.hash === '#/account' && !!t.$('.account-page'), 'the account page');
+        t.expect(/Signing in works on the Ghumo India website/.test(t.text('.account')), 'from a file, it explains that sign-in works on the website');
+        t.expect(!!t.$('#account-doc'), 'and offers the trip plan');
+        await t.click('#account-doc');
+        await t.waitFor(() => location.hash === '#/trip/plan', 'which opens');
+        await t.click('.doc-actions .back-link', 'My trip');
+        await t.waitFor(() => location.hash === '#/trip', 'back to the trip');
       } },
       { title: 'Travel style is remembered', run: async (t) => {
         await t.click('.style-panel summary');
@@ -663,6 +700,8 @@ export const FIREFOX_SHOTS = [
   { name: 'phone-safety', size: '412,900', hash: '#/safety' },
   { name: 'phone-people', size: '412,900', hash: '#/people' },
   { name: 'phone-profile', size: '412,900', hash: '#/profile' },
+  { name: 'phone-account', size: '412,900', hash: '#/account' },
+  { name: 'desktop-account', size: '1440,900', hash: '#/account' },
   { name: 'desktop-home', size: '1440,900', hash: '#/' },
   { name: 'desktop-india', size: '1440,900', hash: '#/india' },
   { name: 'phone-india', size: '412,900', hash: '#/india' },

@@ -239,13 +239,21 @@ tests/unit/, tests/e2e/      Vitest unit tests, browser tests
 docs/                        product plan, research, screenshots
 ```
 
-## What needs a server next
+## Accounts and the backend
 
-Real travellers, real chat and verification need a backend: accounts, a database with location-safe matching, live messages, and moderation. The plan is a Supabase project (see the product plan). The matching code and the chat state are already written so they can work against it. Until then everything stays in your browser's local storage.
+Live at <https://utsav16.github.io/Ghumo_India/>. The backend is a free Supabase project. Design and rules are in [docs/backend.md](docs/backend.md), and the owner's setup steps are in [docs/go-live.md](docs/go-live.md).
+
+- **Sign in or sign up** from the top bar on every page, with Google. The first sign-in creates the account.
+  - The account keeps your trip, travel style, booking checklist and saved places, and syncs them between devices.
+  - Row-level security means only you can read them.
+- **Download your trip** (`#/trip/plan`) once it has a start date and at least one stop:
+  - The document holds the route, every day, the bookings in order, what to know in each city, saved places and emergency numbers.
+  - Save it as a PDF from the print window, or add it to your calendar as an `.ics` file.
+- **Still demo data:** travel-together and chat. They move to the database in stage 2.
 
 ## Privacy and safety
 
-- No accounts and no server yet. Profiles, trips and chats stay in this browser.
+- Without signing in, everything stays in this browser. With an account, your trip, travel style, checklist and saved places are stored in the database, where only you can read them. Ghumo India gets only your email address from Google.
 - Other travellers would only ever see your first name, country, languages, age range, travel style, and the cities and dates of your trip.
 - "Use my location" is only used on the Safety screen and is never stored.
 - Ghumo India does not replace emergency services. In an emergency, call **112**.

@@ -1,0 +1,71 @@
+/* The trip plan (#/trip/plan) as a clean document on screen, and as the only thing on the paper or PDF when printed.
+   Also the account button in the header and the account page. */
+
+/* ---------- header: sign in / your account ---------- */
+.top-account { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px; border: 1px solid var(--line-strong);
+  border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 650; text-decoration: none; }
+.top-account .i { width: 18px; height: 18px; color: var(--brand); }
+.top-account:hover { border-color: var(--ink); }
+.top-account[aria-current="page"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.top-account.is-in { width: 38px; padding: 0; justify-content: center; }
+.avatar { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #ffffff;
+  font-size: 13px; font-weight: 800; }
+@media (min-width: 960px) and (max-width: 1240px) { .top-account span { display: none; } .top-account { width: 38px; padding: 0; justify-content: center; } }
+@media (max-width: 600px) { .top-account { width: 38px; padding: 0; justify-content: center; } .top-account > span:not(.avatar) { display: none; } }
+@media (max-width: 400px) { .top-start { display: none; } } /* Start here is also on the home page */
+
+.account-page .page-hero { min-height: 0; }
+.account-what ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.btn.is-disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------- the trip plan ---------- */
+.doc-actions { display: grid; gap: 10px; margin-bottom: 14px; }
+.doc-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.doc-actions .fine { margin: 0; }
+.doc { padding: 30px 28px 26px; border: 1px solid rgba(212, 198, 174, 0.6); border-radius: 24px; background: #ffffff; box-shadow: var(--shadow-1);
+  color: var(--ink); line-height: 1.5; }
+.doc-head { padding-bottom: 14px; margin-bottom: 8px; border-bottom: 2px solid var(--ink); }
+.doc-head h1 { margin: 2px 0 6px; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.05; }
+.doc-head p { margin: 0; }
+.doc-sum { font-weight: 700; }
+.doc section { margin-top: 22px; }
+.doc h2 { margin: 0 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--line); font-size: 24px; }
+.doc h3 { margin: 12px 0 4px; font-family: var(--font); font-size: 15px; font-weight: 800; }
+.doc-route { width: 100%; border-collapse: collapse; font-size: 14px; }
+.doc-route th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px; }
+.doc-route td { padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.doc-route td:first-child { width: 2em; color: var(--muted); }
+.doc-leg td { padding-top: 3px; color: var(--muted); font-size: 13px; border-bottom-style: dashed; }
+.doc-notes { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+.doc-notes li { margin: 3px 0; }
+.doc-notes .tone-warn, .doc-notes .tone-alert { font-weight: 600; }
+.doc-days { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.doc-days > li { padding: 6px 0 8px; border-bottom: 1px solid var(--line); }
+.doc-days ul { margin: 2px 0 0; padding-left: 18px; font-size: 14px; }
+.doc-checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.doc-checks li { display: flex; gap: 10px; align-items: flex-start; }
+.doc-box { flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-top: 2px; border: 1.5px solid var(--ink); border-radius: 4px;
+  font-size: 13px; font-weight: 800; line-height: 1; }
+.doc-checks .is-done { color: var(--muted); }
+.doc-due { color: var(--gold-ink); font-weight: 700; }
+.doc-saved { margin: 0; padding-left: 18px; font-size: 14px; columns: 2 220px; }
+.doc-sos ul { margin: 0; padding-left: 18px; }
+.doc-foot { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.doc-empty { display: grid; gap: 12px; justify-items: start; }
+@media (max-width: 600px) { .doc { padding: 20px 16px; border-radius: 18px; } .doc-route { font-size: 13px; } }
+
+/* ---------- printing: the plan alone, on white paper ---------- */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { height: auto !important; background: #ffffff !important; }
+  .scene, .topbar, #toasts, .sheet, .no-print { display: none !important; }
+  .shell { display: block !important; height: auto !important; }
+  main { overflow: visible !important; }
+  .view { position: static !important; overflow: visible !important; }
+  .view > .page { max-width: none !important; padding: 0 !important; animation: none !important; }
+  .doc { padding: 0; border: 0; border-radius: 0; box-shadow: none; font-size: 12pt; }
+  .doc h2 { break-after: avoid; }
+  .doc h3 { break-after: avoid; }
+  .doc-days > li, .doc-checks > li, .doc-route tr, .doc-group { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

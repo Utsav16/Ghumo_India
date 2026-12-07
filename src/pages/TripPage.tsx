@@ -20,6 +20,7 @@ import { NoteList } from '../components/Advice';
 import { REGION_TITLES } from './HomePage';
 import { bestMonths, concerns, MON, monthOf, rating, RATING_LABEL } from '../lib/seasons';
 import { AccountCard } from '../components/AccountCard';
+import { tripReady } from './TripDocPage';
 
 /** Is this a good time to be here? Shown once the trip has dates. */
 function StopSeason({ d, arrive }: { d: Destination; arrive?: string }) {
@@ -226,7 +227,11 @@ export function TripPage() {
           return (
             <div className="trip-next">
               <a className="btn btn-primary" href="#/book" id="to-book"><Icon name="ticket" />Book everything</a>
-              <span className="muted">{left ? left + ' of ' + list.length + ' things left to book or sort out, in order, with due dates.' : 'Everything is booked. Have a great trip!'}</span>
+              {tripReady(trip)
+                ? <a className="btn" href="#/trip/plan" id="to-doc"><Icon name="download" />Download my trip</a>
+                : <span className="btn is-disabled" id="to-doc" aria-disabled="true"><Icon name="download" />Download my trip
+                  <span className="sr-only"> (add a start date first)</span></span>}
+              <span className="muted">{!trip.start && 'Add a start date to download your complete plan. '}{left ? left + ' of ' + list.length + ' things left to book or sort out, in order, with due dates.' : 'Everything is booked. Have a great trip!'}</span>
             </div>
           );
         })()}

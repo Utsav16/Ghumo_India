@@ -3,7 +3,9 @@
 import type { Destination } from '../data/types';
 import { legBetween, fmtHours, type RouteTemplate } from './trip';
 import { addDays } from './dates';
-import { legHours } from './advice';
+import { legHours, placeRule, weekday } from './advice';
+
+const DAY_NAMES = ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'];
 
 export interface TourPackage extends RouteTemplate {
   weeks: string;
@@ -43,19 +45,32 @@ const MODE_TEXT = { flight: 'a flight', train: 'a train', road: 'a car with driv
 /**
  * A day-by-day plan: on arrival days the journey first, then the city's famous places in their suggested order (two
  * or three at a time), one afternoon for its day of food, and every evening a dish to try. The last day is the flight home.
+ * With dates, a place is never suggested on its closed day (the Taj Mahal on a Friday): it waits for the next day in
+ * that city, or, when there is none, it is suggested at sunrise on the morning you leave.
  */
 export function dayPlans(tour: RouteTemplate, find: (id: string) => Destination | undefined, start?: string): DayPlan[] {
   const stops = tour.stops.map(([id, nights]) => ({ d: find(id), nights })).filter((x): x is { d: Destination; nights: number } => !!x.d);
   const plans: DayPlan[] = [];
   let day = 1;
+  let before: DayPart | null = null; // a place the last city could not fit in on an open day: first thing when you leave
   stops.forEach(({ d, nights }, i) => {
     const prev = i ? stops[i - 1].d : undefined;
     const walk = (d.walk?.ids || []).map((id) => d.highlights?.find((h) => h.id === id)).filter((h): h is NonNullable<typeof h> => !!h);
     const dinners = (d.food?.dishes || []).filter((x) => x.meal === 'dinner' || x.meal === 'lunch');
-    let w = 0, foodDay = false, dinner = 0;
-    const sights = (n: number): DayPart | null => {
-      const chunk = walk.slice(w, w + n);
-      w += chunk.length;
+    let queue = walk, foodDay = false, dinner = 0;
+    const closedDays = new Map<string, number>(); // places passed over because they were closed, and on which weekday
+    const closedOn = (name: string, date?: string) => {
+      const r = date ? placeRule({ dest: d.id, name }) : undefined;
+      return r?.closedOn !== undefined && r.closedOn === weekday(date!) ? r.closedOn : -1;
+    };
+    const sights = (n: number, date?: string): DayPart | null => {
+      const chunk: typeof walk = [], rest: typeof walk = [];
+      for (const h of queue) {
+        const shut = closedOn(h.name, date);
+        if (chunk.length < n && shut < 0) chunk.push(h);
+        else { rest.push(h); if (shut >= 0) closedDays.set(h.id, shut); }
+      }
+      queue = rest;
       return chunk.length ? { when: 'Morning', text: chunk.map((h) => h.name).join(', '), dest: d.id, ids: chunk.map((h) => h.id) } : null;
     };
     const evening = (): DayPart => {
@@ -64,25 +79,38 @@ export function dayPlans(tour: RouteTemplate, find: (id: string) => Destination 
     };
     for (let k = 0; k < Math.max(1, nights); k++, day++) {
       const parts: DayPart[] = [];
+      const date = start ? addDays(start, day - 1) : undefined;
       if (k === 0 && prev) {
+        if (before) { parts.push(before); before = null; }
         const leg = legBetween(prev, d);
         parts.push({ when: 'Travel', text: prev.name + ' → ' + d.name + ': ' + MODE_TEXT[leg.mode] + ', about ' + fmtHours(Math.round(legHours(prev, d))) + ' door to door' });
       } else if (k === 0) {
         parts.push({ when: 'Travel', text: 'Arrive in ' + d.name + '. Rest, and keep the first day light.' });
       }
-      const morning = k === 0 ? null : sights(3);
+      const morning = k === 0 ? null : sights(3, date);
       if (morning) parts.push(morning);
-      const after = sights(k === 0 ? 2 : 2);
+      const after = sights(k === 0 ? 2 : 2, date);
       if (after) parts.push({ ...after, when: 'Afternoon' });
       else if (!foodDay && d.food) { parts.push({ when: 'Afternoon', dest: d.id, text: 'A day of food in ' + d.name + ': follow the food route' }); foodDay = true; }
       else if (k > 0) parts.push({ when: 'Afternoon', dest: d.id, text: 'Free time: markets, a rest, or a trip out of town' });
       parts.push(evening());
-      plans.push({ day, date: start ? addDays(start, day - 1) : undefined, dest: d.id, parts });
+      plans.push({ day, date, dest: d.id, parts });
     }
     if (nights === 0) day--;
+    // Famous places that were closed on every day here: see them on the morning you leave.
+    const missed = queue.filter((h) => closedDays.has(h.id));
+    if (missed.length) {
+      const shut = [...new Set(missed.map((h) => DAY_NAMES[closedDays.get(h.id)!]))].join(' and ');
+      before = { when: 'Morning', dest: d.id, ids: missed.map((h) => h.id),
+        text: 'Before you leave ' + d.name + ': ' + missed.map((h) => h.name).join(', ') + ' at sunrise (closed on ' + shut + ')' };
+    }
   });
   const last = stops[stops.length - 1];
-  if (last) plans.push({ day, date: start ? addDays(start, day - 1) : undefined, dest: last.d.id, parts: [{ when: 'Travel', text: 'Fly home from ' + last.d.name + ', or stay longer' }] });
+  if (last) {
+    const parts: DayPart[] = before ? [before] : [];
+    parts.push({ when: 'Travel', text: 'Fly home from ' + last.d.name + ', or stay longer' });
+    plans.push({ day, date: start ? addDays(start, day - 1) : undefined, dest: last.d.id, parts });
+  }
   return plans;
 }
 

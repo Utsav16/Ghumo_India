@@ -23,6 +23,9 @@ import { BookPage } from '../pages/BookPage';
 import { ArrivePage } from '../pages/ArrivePage';
 import { FoodPage } from '../pages/FoodPage';
 import { TourPage, ToursPage } from '../pages/ToursPage';
+import { TripDocPage } from '../pages/TripDocPage';
+import { AccountPage } from '../pages/AccountPage';
+import { AccountButton } from '../components/AccountCard';
 import { SocialProvider, useSocial } from '../social/SocialContext';
 import { AuthProvider } from '../backend/auth';
 import { SyncProvider } from '../backend/sync';
@@ -43,14 +46,14 @@ const TABS: Array<{ id: TabId; label: string; icon: IconName; href: string; wide
 
 function tabOf(p: Page): TabId | null {
   switch (p.name) {
-    case 'trip': case 'book': return 'trip';
+    case 'trip': case 'book': case 'tripdoc': return 'trip';
     case 'tours': case 'tour': return 'tours';
     case 'food': return 'food';
     case 'india': return 'india';
     case 'people': case 'profile': return 'people';
     case 'chats': case 'chat': return 'chats';
     case 'safety': case 'arrive': return 'safety';
-    case 'start': case 'ready': return null; // reached from the top bar, not a section
+    case 'start': case 'ready': case 'account': return null; // reached from the top bar, not a section
     default: return 'discover';
   }
 }
@@ -77,7 +80,7 @@ function NotFound() {
 }
 
 const TITLES: Partial<Record<Page['name'], string>> = {
-  start: 'Start here', ready: 'Get ready', book: 'Book your trip', arrive: 'Arrive safely', food: 'Food', tours: 'Complete India tours', tour: 'India tour', trip: 'My trip', india: 'India at a glance', people: 'Travel together', profile: 'Your profile', chats: 'Chats', chat: 'Chat', safety: 'Safety',
+  start: 'Start here', ready: 'Get ready', book: 'Book your trip', arrive: 'Arrive safely', food: 'Food', tours: 'Complete India tours', tour: 'India tour', trip: 'My trip', tripdoc: 'Your trip plan', account: 'Your account', india: 'India at a glance', people: 'Travel together', profile: 'Your profile', chats: 'Chats', chat: 'Chat', safety: 'Safety',
 };
 
 function Shell() {
@@ -120,6 +123,8 @@ function Shell() {
   else if (page.name === 'tours') body = <ToursPage />;
   else if (page.name === 'tour') body = <TourPage key={page.id} id={page.id} />;
   else if (page.name === 'trip') body = <TripPage />;
+  else if (page.name === 'tripdoc') body = <TripDocPage />;
+  else if (page.name === 'account') body = <AccountPage />;
   else if (page.name === 'india') body = <IndiaPage />;
   else if (page.name === 'people') body = <PeoplePage />;
   else if (page.name === 'profile') body = <ProfilePage />;
@@ -148,6 +153,7 @@ function Shell() {
               <Icon name="sparkle" /><span>Start here</span></a>
             <a className="trip-pill" href="#/trip"><Icon name="route" />{trip.stops.length
               ? <><span className="hide-sm">My trip · </span>{trip.stops.length + (trip.stops.length === 1 ? ' stop' : ' stops')}</> : 'Plan a trip'}</a>
+            <AccountButton current={page.name === 'account'} />
             <a className="top-sos" href="#/safety" aria-label="Emergency help and safety">SOS</a>
           </div>
         </header>

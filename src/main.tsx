@@ -10,6 +10,7 @@ import './styles/advice.css';
 import './styles/food.css';
 import './styles/scene.css';
 import './styles/premium.css';
+import './styles/doc.css';
 import './styles/motion.css';
 import { App } from './app/App';
 import { seasonOf } from './lib/seasons';

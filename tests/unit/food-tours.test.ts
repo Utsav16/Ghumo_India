@@ -59,4 +59,35 @@ describe('tours', () => {
     expect(plans[2].date).toBe('2027-02-03');
     expect(plans.at(-1)!.parts[0].text).toBe('Fly home from Udaipur, or stay longer');
   });
+
+  describe('closed days', () => {
+    const taj = { id: 'w1', name: 'Taj Mahal', cat: 'heritage' as const, sub: '', lat: 27.175, lon: 78.042 };
+    const fort = { id: 'w2', name: 'Agra Fort', cat: 'heritage' as const, sub: '', lat: 27.18, lon: 78.021 };
+    const agra: Destination = { ...D('agra', 'Agra', 27.1751, 78.0421), highlights: [taj, fort], walk: { ids: ['w1', 'w2'], km: 3 } };
+    const at = (id: string) => (id === 'agra' ? agra : PLACES[id]);
+    const names = (p: { parts: Array<{ ids?: string[] }> }) => p.parts.flatMap((x) => x.ids || []);
+
+    it('never suggests the Taj Mahal on a Friday: it waits for the next day in Agra', () => {
+      const plans = dayPlans({ id: 't', name: 't', blurb: '', stops: [['agra', 2]] }, at, '2027-03-12'); // Fri 12 Mar
+      expect(names(plans[0])).toEqual(['w2']);
+      expect(names(plans[1])).toContain('w1');
+    });
+
+    it('with one night in Agra on a Friday, suggests it at sunrise before you leave', () => {
+      const plans = dayPlans({ id: 't', name: 't', blurb: '', stops: [['agra', 1], ['delhi', 2]] }, at, '2027-03-12');
+      expect(names(plans[0])).toEqual(['w2']);
+      expect(plans[1].parts[0]).toMatchObject({ when: 'Morning', ids: ['w1'], text: 'Before you leave Agra: Taj Mahal at sunrise (closed on Fridays)' });
+      expect(plans[1].parts[1].when).toBe('Travel');
+    });
+
+    it('and on the last day of the trip, before the flight home', () => {
+      const plans = dayPlans({ id: 't', name: 't', blurb: '', stops: [['agra', 1]] }, at, '2027-03-12');
+      expect(plans.at(-1)!.parts.map((p) => p.when)).toEqual(['Morning', 'Travel']);
+    });
+
+    it('changes nothing without dates (the tours)', () => {
+      const plans = dayPlans({ id: 't', name: 't', blurb: '', stops: [['agra', 1]] }, at);
+      expect(names(plans[0])).toEqual(['w1', 'w2']);
+    });
+  });
 });

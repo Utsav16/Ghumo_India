@@ -162,6 +162,22 @@ async function screenshot(page, name) {
   fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(data, 'base64'));
 }
 
+// The page as the browser would print it (print styles on), saved as a PDF next to the screenshots.
+async function savePdf(page, name) {
+  const { data } = await page.S('Page.printToPDF', { printBackground: true, preferCSSPageSize: true });
+  fs.writeFileSync(path.join(OUT, name + '.pdf'), Buffer.from(data, 'base64'));
+  // The top of it as a picture too, to look at without a PDF viewer.
+  await page.S('Emulation.setEmulatedMedia', { media: 'print' });
+  try {
+    const { cssContentSize: size } = await page.S('Page.getLayoutMetrics');
+    const shot = await page.S('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
+      clip: { x: 0, y: 0, width: Math.ceil(size.width), height: Math.min(2600, Math.ceil(size.height)), scale: 1 } });
+    fs.writeFileSync(path.join(OUT, name + '-print.png'), Buffer.from(shot.data, 'base64'));
+  } finally {
+    await page.S('Emulation.setEmulatedMedia', { media: '' });
+  }
+}
+
 async function runScenario(browser, sc) {
   const page = await browser.page(sc.viewport);
   const results = [];
@@ -185,6 +201,7 @@ async function runScenario(browser, sc) {
         if (value && value.note) notes.push(step.title + ': ' + value.note);
       }
       if (step.shot) await screenshot(page, sc.name + '-' + step.shot);
+      if (step.pdf) await savePdf(page, sc.name + '-' + step.pdf);
       results.push({ title: step.title, ok: true, ms: Date.now() - t0 });
     } catch (e) {
       failed = true;

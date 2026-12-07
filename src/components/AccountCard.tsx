@@ -1,4 +1,6 @@
-// Signing in, and what happens to your data. Shown only when this build has a backend.
+// Your account: a button in the header on every page, and a card with sign-in, the sync status and the one question a
+// first sign-in can ask. Shown only when this build has a backend. With Google, signing up and signing in are the same
+// step: the first time creates your account.
 import { BACKEND } from '../backend/config';
 import { useAuth } from '../backend/auth';
 import { useSync, type SyncStatus } from '../backend/sync';
@@ -18,24 +20,44 @@ const route = (t: Trip) => t.stops.length
   ? t.stops.map((s) => (destination(s.dest)?.name || s.dest) + ' ' + s.nights + 'n').join(' → ')
   : 'no stops yet';
 
-export function AccountCard() {
+/** In the header: "Sign in" when signed out, your initial when signed in. */
+export function AccountButton({ current }: { current: boolean }) {
+  const auth = useAuth();
+  if (!BACKEND) return null;
+  const me = auth.user;
+  return (
+    <a className={'top-account' + (me ? ' is-in' : '')} href="#/account" id="top-account" aria-current={current ? 'page' : undefined}
+      aria-label={me ? 'Your account (' + me.email + ')' : 'Sign in or create an account'}>
+      {me ? <span className="avatar" aria-hidden="true">{(me.email[0] || '?').toUpperCase()}</span> : <><Icon name="user" /><span>Sign in</span></>}
+    </a>
+  );
+}
+
+export function AccountCard({ title = 'Keep your trip on every device' }: { title?: string }) {
   const auth = useAuth();
   const sync = useSync();
   if (!BACKEND) return null;
   if (!auth.available) {
-    return <p className="fine account-note">To keep your trip on all your devices, open Ghumo India on its website and sign in.</p>;
+    return (
+      <section className="panel account" aria-labelledby="account-h">
+        <h2 id="account-h"><Icon name="user" />{title}</h2>
+        <p className="muted">Signing in works on the Ghumo India website, not from a file saved on your computer.</p>
+        <a className="btn btn-primary" href="https://utsav16.github.io/Ghumo_India/#/account">Open the website</a>
+      </section>
+    );
   }
   if (!auth.ready) return null;
 
   if (!auth.user) {
     return (
       <section className="panel account" aria-labelledby="account-h">
-        <h2 id="account-h"><Icon name="heart" />Keep your trip on every device</h2>
-        <p className="muted">Sign in with Google to keep your trip, travel style, checklist and saved places in your account.
-          Without signing in, they stay in this browser only.</p>
-        <button type="button" className="btn btn-primary" id="sign-in" onClick={auth.signIn}>Sign in with Google</button>
+        <h2 id="account-h"><Icon name="user" />{title}</h2>
+        <p className="muted">Sign in to keep your trip, travel style, booking checklist and saved places in your account, and see them on any
+          phone or computer. Without an account they stay in this browser only.</p>
+        <button type="button" className="btn btn-primary" id="sign-in" onClick={auth.signIn}>Continue with Google</button>
+        <p className="fine"><strong>New here?</strong> This creates your free account. <strong>Already have one?</strong> The same button signs
+          you in. Only you can see your trip and saved places; Ghumo India gets your email address from Google, and nothing else.</p>
         {auth.error && <p className="warn" role="alert">{auth.error}</p>}
-        <p className="fine">Only you can see your trip and saved places. Ghumo India gets your email address from Google, and nothing else.</p>
       </section>
     );
   }

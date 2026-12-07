@@ -4,7 +4,8 @@
 //   #/arrive               the last 3 days and the airport
 //   #/food, #/food/jaipur  what to eat, when and where      #/tours, #/tours/<id>  complete India tours
 //   #/d/jaipur             a destination as a list    (#/d/jaipur/map as a map)
-//   #/trip                 the trip builder
+//   #/trip                 the trip builder               #/trip/plan  the whole trip, to download
+//   #/account              sign in, and your account
 //   #/people               travel companions on the same dates      #/profile   my traveller profile
 //   #/chats                conversations                            #/chats/<id> one conversation
 //   #/safety               emergency numbers and nearest help
@@ -22,6 +23,8 @@ export type Page =
   | { name: 'tour'; id: string }
   | { name: 'dest'; dest: string; mode: 'list' | 'map' }
   | { name: 'trip' }
+  | { name: 'tripdoc' }
+  | { name: 'account' }
   | { name: 'india' }
   | { name: 'people' }
   | { name: 'profile' }
@@ -58,7 +61,9 @@ export function parseHash(hash: string): Loc {
   else if (parts[0] === 'food') page = { name: 'food', dest: parts[1] && /^[a-z0-9-]{1,40}$/.test(parts[1]) ? parts[1] : undefined };
   else if (parts[0] === 'tours' && parts[1] && /^[a-z0-9-]{1,40}$/.test(parts[1])) page = { name: 'tour', id: parts[1] };
   else if (parts[0] === 'tours') page = { name: 'tours' };
+  else if (parts[0] === 'trip' && parts[1] === 'plan') page = { name: 'tripdoc' };
   else if (parts[0] === 'trip') page = { name: 'trip' };
+  else if (parts[0] === 'account') page = { name: 'account' };
   else if (parts[0] === 'india') page = { name: 'india' };
   else if (parts[0] === 'people' || parts[0] === 'travellers') page = { name: 'people' };
   else if (parts[0] === 'profile') page = { name: 'profile' };
@@ -89,6 +94,10 @@ export function pageHash(p: Page): string {
       return '#/tours/' + encodeURIComponent(p.id);
     case 'trip':
       return '#/trip';
+    case 'tripdoc':
+      return '#/trip/plan';
+    case 'account':
+      return '#/account';
     case 'india':
       return '#/india';
     case 'people':
