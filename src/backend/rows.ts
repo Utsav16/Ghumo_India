@@ -6,24 +6,26 @@ import { cleanChecks, cleanPrefs, cleanSaved, type Prefs, type SavedPlace } from
 
 type Known = (dest: string) => boolean;
 
-export interface TripRow { user_id: string; name: string; start_date: string | null; stops: Array<{ id: string; dest: string; nights: number }> }
+export interface TripRow { user_id: string; name: string; start_date: string | null; stops: Trip['stops']; budget: number | null; travellers: number | null }
 export interface PrefsRow {
   user_id: string; month: number | null; budget: Prefs['budget']; travel_group: Prefs['group']; pace: Prefs['pace'];
   interests: string[]; passport: string; checks: Record<string, boolean>; last_dest: string | null;
 }
 export interface SavedRow { user_id: string; place_id: string; dest: string; name: string; cat: CatId; sub: string; lat: number; lon: number; km: number }
 
-export const TRIP_COLUMNS = 'name,start_date,stops';
+export const TRIP_COLUMNS = 'name,start_date,stops,budget,travellers'; // budget, travellers: migration 20261207180000
 export const PREFS_COLUMNS = 'month,budget,travel_group,pace,interests,passport,checks,last_dest';
 export const SAVED_COLUMNS = 'place_id,dest,name,cat,sub,lat,lon,km';
 
 export function tripToRow(t: Trip, user: string): TripRow {
   return { user_id: user, name: t.name.trim().slice(0, 60) || 'My India trip', start_date: t.start || null,
-    stops: t.stops.map((s) => ({ id: s.id, dest: s.dest, nights: s.nights })) };
+    stops: t.stops.map((s) => ({ id: s.id, dest: s.dest, nights: s.nights, ...(s.stay ? { stay: s.stay } : {}), ...(s.see ? { see: s.see } : {}),
+      ...(s.eat ? { eat: s.eat } : {}) })),
+    budget: t.budget ?? null, travellers: t.travellers ?? null };
 }
 
 export function rowToTrip(r: Omit<TripRow, 'user_id'>, known: Known): Trip {
-  return cleanTrip({ v: 1, name: r.name, start: r.start_date || '', stops: r.stops }, known);
+  return cleanTrip({ v: 1, name: r.name, start: r.start_date || '', stops: r.stops, budget: r.budget ?? undefined, travellers: r.travellers ?? undefined }, known);
 }
 
 export function prefsToRow(p: Prefs, checks: Record<string, boolean>, lastDest: string, user: string): PrefsRow {

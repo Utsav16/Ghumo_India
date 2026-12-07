@@ -71,3 +71,21 @@ Paste each of them only into the dashboard that asks for it.
 
 ## E. All of India's places
 After your OK, Claude creates a Python `.venv`, installs DuckDB and downloads the India map extract. It then rebuilds the city files from that extract instead of the busy public Overpass servers.
+
+## F. The AI planner ("Plan it for me"), on Gemini's free plan (about 15 minutes)
+Signed-out visitors, and anyone when the AI can't be reached, get Ghumo India's built-in rules instead. The site works either way.
+1. **You:** run the second database file. In **SQL Editor → New query**, paste the whole of `supabase/migrations/20261207180000_trip_choices_and_ai.sql` and **Run**. It should say "Success".
+2. **You:** get a free Gemini API key.
+   - Open <https://aistudio.google.com> with your personal Google account and choose **Get API key → Create API key**.
+   - Keep the key secret: never paste it into a chat, a file or the code.
+3. **You:** create the function. In Supabase, open **Edge Functions → Deploy a new function → Via Editor**.
+   - Name it `plan-trip`.
+   - Replace the code with the whole of `supabase/functions/plan-trip/index.ts`, then click **Deploy function**.
+   - Leave JWT verification on: it makes sure only signed-in travellers can use the function.
+4. **You:** in **Edge Functions → Secrets**, add a secret named `GEMINI_API_KEY`, with your key as its value.
+5. **Test it:** on the live site, sign in, go to **Plan** and write "7 days in Goa, budget 30k". The answer should start "Planned by the AI planner".
+
+**Limits:**
+- Each traveller gets 5 AI plans a day, and everyone together gets 300 (set in the database function `use_ai_quota`).
+- To switch the AI off, add the secret `AI_ENABLED` with the value `false`.
+- Google may use free-tier requests to improve its products, and the box says so.

@@ -664,6 +664,34 @@ export const SCENARIOS = [
         t.$('#use-tour').click();
         await t.waitFor(() => location.hash === '#/trip' && t.stops().length === 15, 'the trip has all 15 stops');
       } },
+      { title: 'Plan it for me: a sentence becomes the trip, with a budget check', shot: 'ai-plan', run: async (t) => {
+        t.expect(!!t.$('.ai-plan #ai-text') && t.$('#ai-go').disabled, 'the box is at the top of the trip, and waits for words');
+        t.setValue(t.$('#ai-text'), 'hey i want ot plan a trip to goa for 7 days and my budget is around 30k');
+        await t.waitFor(() => !t.$('#ai-go').disabled, 'ready to plan');
+        await t.click('#ai-go');
+        await t.waitFor(() => t.stops().join() === 'goa' && !!t.$('#ai-result'), 'the trip is now Goa');
+        t.expect(/built-in rules/.test(t.text('#ai-result')) && /7 days means 6 nights/.test(t.text('#ai-result')), 'it says how it read the sentence');
+        t.expect(/budget stays and food/.test(t.text('#ai-result')) && /Planned for 3 travellers/.test(t.text('#ai-result')), 'and which style the budget covers, for how many');
+        t.expect(t.$('#trip-budget').value === '30000' && /6 nights/.test(t.text('.stop[data-dest="goa"] .nights')), 'budget and nights are set');
+        await t.waitFor(() => /fits your budget/.test(t.text('#budget-total')), 'the estimate fits ₹30,000');
+        t.expect(t.$$('.cost-table tr').length >= 3 && t.$$('.cost-table a[href*="wikivoyage"]').length >= 3, 'every line has its source');
+        await t.click('.toast .toast-action', 'Undo');
+        await t.waitFor(() => t.stops().length === 15, 'undo brings the tour back');
+      } },
+      { title: 'Each city: choose the stay, the places to see and the places to eat', run: async (t) => {
+        t.setValue(t.$('#ai-text'), 'Goa for 7 days, budget 30k');
+        await t.click('#ai-go');
+        await t.waitFor(() => t.stops().join() === 'goa', 'Goa again');
+        const box = t.$('.stop[data-dest="goa"] .stop-choices');
+        box.open = true;
+        await t.waitFor(() => t.$$('.stop[data-dest="goa"] .choice-list').length >= 2, 'the choices open, with places to stay and see');
+        t.$('.stop[data-dest="goa"] .level input[value="mid"]').click();
+        await t.waitFor(() => /is over your budget/.test(t.text('#budget-total')), 'mid-range stays for 3 are over ₹30,000, and it says so');
+        await t.waitFor(() => t.$$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input').length > 0, 'places to eat loaded');
+        t.$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input').click();
+        await t.waitFor(() => /1 to eat/.test(t.text('.stop[data-dest="goa"] .choices-sum')), 'a restaurant is picked');
+        t.expect(/Mid-range stay/.test(t.text('.stop[data-dest="goa"] .choices-sum')), 'the summary follows the choices');
+      } },
     ],
   },
   {

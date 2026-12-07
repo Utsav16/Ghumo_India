@@ -11,6 +11,8 @@ import { fmtDate, fmtDay, todayIso } from '../lib/dates';
 import { fileName, tripIcs } from '../lib/ics';
 import { dayPlans } from '../lib/tours';
 import { fmtHours, legBetween, schedule, type Trip } from '../lib/trip';
+import { estimate, LEVEL_LABEL, range } from '../lib/costs';
+import { seeAt, travellersOf } from '../components/TripChoices';
 
 const MODE = { flight: 'Flight', train: 'Train', road: 'Car with driver' } as const;
 const PACE = { relaxed: 'relaxed', balanced: 'balanced', packed: 'packed' } as const;
@@ -59,7 +61,11 @@ export function TripDocPage() {
 
   const sched = schedule(trip);
   const stops = sched.stops.map((s) => ({ s, d: destination(s.dest)! })).filter((x) => x.d);
-  const days = dayPlans({ id: 'trip', name: trip.name, blurb: '', stops: trip.stops.map((s) => [s.dest, s.nights]) }, destination, trip.start);
+  const picks = trip.stops.map((s) => { const d = destination(s.dest); return { see: d ? seeAt(s, d) : s.see, eat: s.eat }; });
+  const days = dayPlans({ id: 'trip', name: trip.name, blurb: '', stops: trip.stops.map((s) => [s.dest, s.nights]) }, destination, trip.start, picks);
+  const people = travellersOf(trip, prefs.group);
+  const cost = estimate(trip, destination, { level: prefs.budget, travellers: people, budget: trip.budget,
+    sights: Object.fromEntries(trip.stops.map((s, i) => [s.id, (picks[i].see || []).map((x) => x.name)])) });
   const items = buildChecklist(trip, destination);
   const byStop = stopNotes(trip, destination);
   const pace = paceCheck(trip, destination, prefs.pace);
@@ -96,7 +102,8 @@ export function TripDocPage() {
           <h1 id="doc-title">{trip.name}</h1>
           <p className="doc-sum">{fmtDate(trip.start)} – {fmtDate(sched.end!)} · {sched.nights} {sched.nights === 1 ? 'night' : 'nights'} ·
             {' '}{stops.length} {stops.length === 1 ? 'city' : 'cities'}</p>
-          <p className="muted">Travel style: {prefs.group}, {prefs.budget} budget, {PACE[prefs.pace]} pace.</p>
+          <p className="muted">Travel style: {prefs.group}, {people} {people === 1 ? 'traveller' : 'travellers'}, {LEVEL_LABEL[prefs.budget].toLowerCase()},
+            {' '}{PACE[prefs.pace]} pace.{trip.budget ? ' Budget: ' + range(trip.budget, trip.budget) + '.' : ''}</p>
         </header>
 
         <section aria-labelledby="doc-route-h">
@@ -107,7 +114,8 @@ export function TripDocPage() {
               {stops.map(({ s, d }, i) => {
                 const next = stops[i + 1];
                 return [
-                  <tr key={s.id}><td>{i + 1}</td><td><strong>{d.name}</strong> <span className="muted">{d.state}</span></td>
+                  <tr key={s.id}><td>{i + 1}</td><td><strong>{d.name}</strong> <span className="muted">{d.state}</span>
+                    <br /><span className="doc-stay">Stay: {LEVEL_LABEL[s.stay?.level || prefs.budget].toLowerCase()}{s.stay?.place ? ', ' + s.stay.place.name : ''}</span></td>
                     <td>{fmtDay(s.arrive!)}</td><td>{fmtDay(s.depart!)}</td><td>{s.nights}</td></tr>,
                   next && (
                     <tr key={s.id + '-leg'} className="doc-leg"><td /><td colSpan={4}>
@@ -133,6 +141,15 @@ export function TripDocPage() {
             ))}
           </ol>
           <p className="fine">A suggestion, built from each city's famous places in a sensible order. Move things around to suit you.</p>
+        </section>
+
+        <section aria-labelledby="doc-cost-h">
+          <h2 id="doc-cost-h">Estimated cost</h2>
+          <p className="doc-sum">{range(cost.low, cost.high)}{cost.status === 'fits' ? ': within your budget' : cost.status === 'tight' ? ': may go over your budget' : cost.status === 'over' ? ': over your budget' : ''}</p>
+          <table className="doc-table doc-cost">
+            <tbody>{cost.lines.map((l) => <tr key={l.id}><td>{l.label}</td><td className="cost-amount">{range(l.low, l.high)}</td><td className="muted">{l.basis}{l.src ? ' (' + l.src.label + ')' : ''}</td></tr>)}</tbody>
+          </table>
+          <p className="fine">Estimates from public sources, not live prices. Not included: {cost.unknown.join('; ')}.</p>
         </section>
 
         <section aria-labelledby="doc-book-h">

@@ -42,5 +42,16 @@ Ghumo India keeps two kinds of data, and they live in different places.
      - If it holds a different trip from your account's, Ghumo India asks which one to keep.
   4. Otherwise your account's copy wins, because it may hold changes from another device.
 
+## The AI planner ("Plan it for me")
+- **What it does:** a traveller writes a sentence such as "7 days in Goa, budget 30k". The Supabase Edge Function `plan-trip` (`supabase/functions/plan-trip/index.ts`) asks Google's Gemini (`gemini-3.5-flash-lite`, free plan) to turn it into a trip request.
+  - The request holds the cities and nights, any start date or month, the budget in rupees, the travellers, style, pace, interests and notes.
+  - The answer must fit a JSON schema whose city list contains only Ghumo India's ids.
+  - The website checks the answer again (`cleanPlanRequest` in `src/lib/intent.ts`) and builds the normal trip.
+  - Code, not the AI, picks the stays, the places in order and the price estimate (`src/lib/costs.ts`), so every price has a source.
+- **Who can use it:** signed-in travellers only. Supabase checks the login token before the function runs, and `public.use_ai_quota()` allows each traveller 5 requests a day and everyone 300.
+- **The key:** it is a Supabase secret, never in the browser or the repo. The function accepts calls only from the website's addresses.
+- **Signed out or offline:** `parseRequest` reads the sentence with simple rules on the device. It understands cities, states, length, budget, travellers, month and a few interests.
+- **Privacy:** on the free plan Google may use the requests to improve its products. The box says so, and asks people to leave out personal details.
+
 ## Testing the rules
 Every rule gets a test, such as "traveller A cannot read traveller B's trip" or "a stop in an unknown city is rejected". The tests run on this PC with PGlite (Postgres in WebAssembly), so they need no Docker, no server and no open port.

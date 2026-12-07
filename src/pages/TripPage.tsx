@@ -21,6 +21,8 @@ import { REGION_TITLES } from './HomePage';
 import { bestMonths, concerns, MON, monthOf, rating, RATING_LABEL } from '../lib/seasons';
 import { AccountCard } from '../components/AccountCard';
 import { tripReady } from './TripDocPage';
+import { BudgetPanel, StopChoices } from '../components/TripChoices';
+import { PlanWithAi } from '../components/PlanWithAi';
 
 /** Is this a good time to be here? Shown once the trip has dates. */
 function StopSeason({ d, arrive }: { d: Destination; arrive?: string }) {
@@ -131,6 +133,7 @@ function StopCard({ s, d, last, saved, notes }: { s: ScheduledStop; d: Destinati
           <p className="muted stop-empty">No saved places yet. <a href={'#/d/' + d.id}>Explore {d.name}</a> and tap the heart on places you like.</p>
         )}
       </div>
+      <StopChoices s={s} d={d} />
       <NoteList notes={notes} className="stop-notes" />
     </li>
   );
@@ -208,6 +211,7 @@ export function TripPage() {
 
   return (
     <div className="page trip-page">
+      <PlanWithAi />
       <section className="panel trip-head" aria-label="Trip">
         <label className="trip-name">
           <span className="sr-only">Trip name</span>
@@ -236,6 +240,8 @@ export function TripPage() {
           );
         })()}
       </section>
+
+      {trip.stops.length > 0 && <BudgetPanel />}
 
       <AccountCard />
 

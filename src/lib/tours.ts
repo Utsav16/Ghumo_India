@@ -1,7 +1,7 @@
 // Complete India tours: ready-made trips across regions, and a day-by-day plan worked out from each city's famous
 // places (in their suggested order), its day of food and its dishes, and the journeys between cities.
 import type { Destination } from '../data/types';
-import { legBetween, fmtHours, type RouteTemplate } from './trip';
+import { legBetween, fmtHours, type RouteTemplate, type TripStop } from './trip';
 import { addDays } from './dates';
 import { legHours, placeRule, weekday } from './advice';
 
@@ -48,14 +48,19 @@ const MODE_TEXT = { flight: 'a flight', train: 'a train', road: 'a car with driv
  * With dates, a place is never suggested on its closed day (the Taj Mahal on a Friday): it waits for the next day in
  * that city, or, when there is none, it is suggested at sunrise on the morning you leave.
  */
-export function dayPlans(tour: RouteTemplate, find: (id: string) => Destination | undefined, start?: string): DayPlan[] {
+export function dayPlans(tour: RouteTemplate, find: (id: string) => Destination | undefined, start?: string,
+  picks?: Array<Pick<TripStop, 'see' | 'eat'> | undefined>): DayPlan[] {
   const stops = tour.stops.map(([id, nights]) => ({ d: find(id), nights })).filter((x): x is { d: Destination; nights: number } => !!x.d);
   const plans: DayPlan[] = [];
   let day = 1;
   let before: DayPart | null = null; // a place the last city could not fit in on an open day: first thing when you leave
   stops.forEach(({ d, nights }, i) => {
     const prev = i ? stops[i - 1].d : undefined;
-    const walk = (d.walk?.ids || []).map((id) => d.highlights?.find((h) => h.id === id)).filter((h): h is NonNullable<typeof h> => !!h);
+    // Your own choices for this stop, when you made them; otherwise the famous places in their suggested order.
+    const pick = picks?.[i];
+    const walk: Array<{ id: string; name: string }> = pick?.see?.length ? pick.see
+      : (d.walk?.ids || []).map((id) => d.highlights?.find((h) => h.id === id)).filter((h): h is NonNullable<typeof h> => !!h);
+    const eats = pick?.eat || [];
     const dinners = (d.food?.dishes || []).filter((x) => x.meal === 'dinner' || x.meal === 'lunch');
     let queue = walk, foodDay = false, dinner = 0;
     const closedDays = new Map<string, number>(); // places passed over because they were closed, and on which weekday
@@ -74,8 +79,12 @@ export function dayPlans(tour: RouteTemplate, find: (id: string) => Destination 
       return chunk.length ? { when: 'Morning', text: chunk.map((h) => h.name).join(', '), dest: d.id, ids: chunk.map((h) => h.id) } : null;
     };
     const evening = (): DayPart => {
-      const dish = dinners.length ? dinners[dinner++ % dinners.length] : undefined;
-      return { when: 'Evening', dest: d.id, text: dish ? 'Dinner: try ' + dish.name.toLowerCase().replace(/^./, (c) => c.toUpperCase()) : 'Dinner near your stay' };
+      const n = dinner++;
+      const dish = dinners.length ? dinners[n % dinners.length] : undefined;
+      const at = eats.length ? eats[n % eats.length] : undefined;
+      const tryDish = dish ? 'try ' + dish.name.toLowerCase().replace(/^./, (c) => c.toUpperCase()) : '';
+      if (at) return { when: 'Evening', dest: d.id, ids: [at.id], text: 'Dinner at ' + at.name + (tryDish ? ': ' + tryDish : '') };
+      return { when: 'Evening', dest: d.id, text: dish ? 'Dinner: ' + tryDish : 'Dinner near your stay' };
     };
     for (let k = 0; k < Math.max(1, nights); k++, day++) {
       const parts: DayPart[] = [];

@@ -249,6 +249,12 @@ Live at <https://utsav16.github.io/Ghumo_India/>. The backend is a free Supabase
 - **Download your trip** (`#/trip/plan`) once it has a start date and at least one stop:
   - The document holds the route, every day, the bookings in order, what to know in each city, saved places and emergency numbers.
   - Save it as a PDF from the print window, or add it to your calendar as an `.ics` file.
+- **Plan it for me** (top of the Plan page): write the trip in a sentence ("7 days in Goa, budget 30k") and it becomes the trip.
+  - Signed-in travellers get the AI planner: Gemini's free plan, through a Supabase Edge Function, 5 plans a day each.
+  - Everyone else gets built-in rules that run on the device.
+- **Customise every city:** choose the stay (a price level and a real place), the places to see and the places to eat.
+  - **Budget and prices** shows an estimate for every line, each with its source (Wikivoyage, Seat61, official ticket prices), checked against your budget.
+  - There are no live prices: each stay links to today's prices for your dates.
 - **Still demo data:** travel-together and chat. They move to the database in stage 2.
 
 ## Privacy and safety

@@ -1,11 +1,24 @@
 // The trip: an ordered list of destinations with nights at each. Dates follow from the start date.
+// Each stop can also hold your choices there: the stay, the places to see and the places to eat.
 import { addDays, isIsoDate } from './dates';
 import { kmBetween, type LatLon } from './geo';
+
+export type Level = 'budget' | 'mid' | 'comfort';
+export const LEVELS: Level[] = ['budget', 'mid', 'comfort'];
+
+/** A place chosen from the city's data: its OpenStreetMap id and its name, so the plan reads without loading the city. */
+export interface Choice { id: string; name: string }
 
 export interface TripStop {
   id: string;
   dest: string;
   nights: number;
+  /** Where to stay: a price level, and a place when you have picked one. */
+  stay?: { level?: Level; place?: Choice };
+  /** Places to see, in order. Without them the plan uses the city's famous places in their suggested order. */
+  see?: Choice[];
+  /** Places to eat. */
+  eat?: Choice[];
 }
 
 export interface Trip {
@@ -13,7 +26,13 @@ export interface Trip {
   name: string;
   start: string; // "2027-03-12" or "" when not chosen yet
   stops: TripStop[];
+  budget?: number; // for the whole trip, in rupees
+  travellers?: number;
 }
+
+export const MAX_SEE = 12;
+export const MAX_EAT = 8;
+export const MAX_TRAVELLERS = 20;
 
 export const MAX_STOPS = 20;
 export const MAX_NIGHTS = 30;
@@ -31,6 +50,26 @@ export function emptyTrip(): Trip {
 
 const clampNights = (n: number) => Math.min(MAX_NIGHTS, Math.max(0, Math.round(n)));
 
+function cleanPick(v: unknown): Choice | null {
+  if (!v || typeof v !== 'object') return null;
+  const x = v as Record<string, unknown>;
+  return typeof x.id === 'string' && /^[nwr]\d{1,15}$/.test(x.id) && typeof x.name === 'string' && x.name.trim()
+    ? { id: x.id, name: x.name.trim().slice(0, 80) } : null;
+}
+function cleanPicks(v: unknown, max: number): Choice[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const seen = new Set<string>();
+  const out = v.map(cleanPick).filter((p): p is Choice => !!p && !seen.has(p.id) && !!seen.add(p.id)).slice(0, max);
+  return out;
+}
+function cleanStay(v: unknown): TripStop['stay'] {
+  if (!v || typeof v !== 'object') return undefined;
+  const x = v as Record<string, unknown>;
+  const level = LEVELS.includes(x.level as Level) ? (x.level as Level) : undefined;
+  const place = cleanPick(x.place) || undefined;
+  return level || place ? { ...(level ? { level } : {}), ...(place ? { place } : {}) } : undefined;
+}
+
 /** Rebuild a trip from storage, dropping anything malformed or unknown. */
 export function cleanTrip(raw: unknown, known: (dest: string) => boolean): Trip {
   const t = emptyTrip();
@@ -45,10 +84,30 @@ export function cleanTrip(raw: unknown, known: (dest: string) => boolean): Trip 
       const x = s as Record<string, unknown>;
       if (typeof x.dest !== 'string' || !known(x.dest)) continue;
       const nights = typeof x.nights === 'number' && Number.isFinite(x.nights) ? clampNights(x.nights) : DEFAULT_NIGHTS;
-      t.stops.push({ id: typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : newId(), dest: x.dest, nights });
+      const stop: TripStop = { id: typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : newId(), dest: x.dest, nights };
+      const stay = cleanStay(x.stay), see = cleanPicks(x.see, MAX_SEE), eat = cleanPicks(x.eat, MAX_EAT);
+      if (stay) stop.stay = stay;
+      if (see) stop.see = see;
+      if (eat) stop.eat = eat;
+      t.stops.push(stop);
     }
   }
+  if (typeof r.budget === 'number' && Number.isFinite(r.budget) && r.budget > 0) t.budget = Math.min(10_000_000, Math.round(r.budget));
+  if (typeof r.travellers === 'number' && Number.isFinite(r.travellers) && r.travellers >= 1) t.travellers = Math.min(MAX_TRAVELLERS, Math.round(r.travellers));
   return t;
+}
+
+/** Changes one stop's choices (stay, places to see or to eat). */
+export function setStop(t: Trip, id: string, change: Partial<Pick3>): Trip {
+  return { ...t, stops: t.stops.map((s) => (s.id === id ? { ...s, ...change } : s)) };
+}
+type Pick3 = Pick<TripStop, 'stay' | 'see' | 'eat'>;
+
+export function setBudget(t: Trip, budget: number | undefined, travellers: number | undefined): Trip {
+  const out: Trip = { ...t };
+  if (budget && budget > 0) out.budget = Math.min(10_000_000, Math.round(budget)); else delete out.budget;
+  if (travellers && travellers >= 1) out.travellers = Math.min(MAX_TRAVELLERS, Math.round(travellers)); else delete out.travellers;
+  return out;
 }
 
 export function addStop(t: Trip, dest: string, nights = DEFAULT_NIGHTS): Trip {
