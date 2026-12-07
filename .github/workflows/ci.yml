@@ -29,6 +29,11 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+        env:
+          # The Supabase project. Public by design: both values ship inside the website, and the database's row rules
+          # decide what they can do. The secret key is never used here.
+          VITE_SUPABASE_URL: https://zoayciqwxlalxoykdkqc.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_w-aIdKmhvlQZbkJnASgVGQ_6UYwx46K
       - name: Browser tests (headless Chrome)
         run: npm run e2e
         env:

@@ -1,4 +1,4 @@
-# Ghumo
+# Ghumo India
 
 One app for a foreign traveller's whole trip to India:
 - **a step-by-step path** in the order things have to happen: check you can go, choose, plan, book, get ready, meet people, arrive, travel safely
@@ -12,7 +12,7 @@ One app for a foreign traveller's whole trip to India:
 
 The full plan is in [docs/product-plan.md](docs/product-plan.md), and the competitor research behind it is in [docs/research/travel-apps.md](docs/research/travel-apps.md).
 
-**Status:** phase 1. The React + TypeScript app covers 15 destinations with real data. Companion matching and chat work in **demo mode**, with made-up travellers, until Ghumo has a server.
+**Status:** phase 1. The React + TypeScript app covers 15 destinations with real data. Companion matching and chat work in **demo mode**, with made-up travellers, until Ghumo India has a server.
 
 | Home | Start here | Get ready | Book | A city's famous places |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ The full plan is in [docs/product-plan.md](docs/product-plan.md), and the compet
   - a stay for every city, with a Booking.com search for your exact dates
   - every ride between cities, with flights, trains (IRCTC), a car with driver or buses depending on the distance
   - plans for each city, emergency numbers, and sharing your plan
-  - each item has a due date ("By Mon 8 Mar", "Due in 3 days", "Overdue", "Opens Fri 12 Nov") and is ticked off and remembered. Ghumo links out and is paid by none of these services.
+  - each item has a due date ("By Mon 8 Mar", "Due in 3 days", "Overdue", "Opens Fri 12 Nov") and is ticked off and remembered. Ghumo India links out and is paid by none of these services.
 - **Motion:** sections rise in as you scroll, numbers count up, route lines flow. Everything stays still for readers who ask their system for less motion, and with `?still` in the address.
 
 **Solutions to common problems** (every one is listed in [docs/research/problems-and-solutions.md](docs/research/problems-and-solutions.md))
@@ -248,15 +248,15 @@ Real travellers, real chat and verification need a backend: accounts, a database
 - No accounts and no server yet. Profiles, trips and chats stay in this browser.
 - Other travellers would only ever see your first name, country, languages, age range, travel style, and the cities and dates of your trip.
 - "Use my location" is only used on the Safety screen and is never stored.
-- Ghumo does not replace emergency services. In an emergency, call **112**.
+- Ghumo India does not replace emergency services. In an emergency, call **112**.
 
 ## Credits and licences
 
 - Places © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The derived files in `public/data/` and `data/processed/` are under the same licence.
 - Traveller tips: [Wikivoyage](https://en.wikivoyage.org/) contributors, CC BY-SA 4.0, shortened.
 - Weather: [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. Traveller interest: Wikimedia page views.
-- Map tiles: OpenStreetMap data in the Humanitarian (HOT) style, hosted by [OSM France](https://www.openstreetmap.fr/usage/). Free for public, non-profit sites with moderate traffic; a commercial or busy Ghumo needs a paid tile provider.
-- Satellite images in the fly-over: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020). CC BY-NC-SA 4.0, **non-commercial use only**; a commercial Ghumo needs an EOX licence or another imagery provider.
+- Map tiles: OpenStreetMap data in the Humanitarian (HOT) style, hosted by [OSM France](https://www.openstreetmap.fr/usage/). Free for public, non-profit sites with moderate traffic; a commercial or busy Ghumo India needs a paid tile provider.
+- Satellite images in the fly-over: [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2020). CC BY-NC-SA 4.0, **non-commercial use only**; a commercial Ghumo India needs an EOX licence or another imagery provider.
 - Destination histories: Wikipedia contributors, CC BY-SA 4.0, shortened.
 - Destination photos: Wikimedia Commons; each photo shows its author and licence, linked to its Commons page.
 - India's outline: [Natural Earth](https://www.naturalearthdata.com/) (public domain), India's point of view.

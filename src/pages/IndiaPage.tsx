@@ -137,7 +137,7 @@ export function IndiaPage() {
         </div>
       </section>
 
-      <section className="stats" aria-label="Ghumo's India in numbers">
+      <section className="stats" aria-label="Ghumo India in numbers">
         <Stat n={all.length} label="destinations" />
         <Stat n={sum((d) => d.counts.nature + d.counts.heritage + d.counts.sight)} label="places to see" />
         <Stat n={sum((d) => d.counts.eat)} label="places to eat" />

@@ -177,7 +177,7 @@ export function SafetyPage() {
             </button>
           </div>
         )}
-        {far && <p className="warn">Ghumo only knows places near its destinations so far. Search your maps app for the nearest one.</p>}
+        {far && <p className="warn">Ghumo India only knows places near its destinations so far. Search your maps app for the nearest one.</p>}
         {st.status === 'loading' && <p className="muted">Loading…</p>}
         <ul className="rows">
           {list.map(({ item: h, dist }) => (
@@ -206,7 +206,7 @@ export function SafetyPage() {
         <p className="muted">Today you can send where you are once (above). Next: share your live location with people you trust for a set time, and alert all of them with one tap.</p>
       </section>
       <p className="fine">
-        Ghumo does not replace emergency services: in an emergency, always call 112. Hospital and police locations come from
+        Ghumo India does not replace emergency services: in an emergency, always call 112. Hospital and police locations come from
         OpenStreetMap and can be incomplete or out of date, so call ahead when you can. Your location is only used on this screen and is never saved.
       </p>
     </div>

@@ -24,6 +24,8 @@ import { ArrivePage } from '../pages/ArrivePage';
 import { FoodPage } from '../pages/FoodPage';
 import { TourPage, ToursPage } from '../pages/ToursPage';
 import { SocialProvider, useSocial } from '../social/SocialContext';
+import { AuthProvider } from '../backend/auth';
+import { SyncProvider } from '../backend/sync';
 import { Scene } from '../components/Scene';
 
 type TabId = 'discover' | 'india' | 'food' | 'tours' | 'trip' | 'people' | 'chats' | 'safety';
@@ -70,7 +72,7 @@ class Boundary extends Component<{ children: ReactNode }, { error: string }> {
 }
 
 function NotFound() {
-  return <div className="page"><div className="panel"><h2>Not found</h2><p className="muted">That destination is not in Ghumo yet.</p>
+  return <div className="page"><div className="panel"><h2>Not found</h2><p className="muted">That destination is not in Ghumo India yet.</p>
     <a className="btn" href="#/"><Icon name="back" />All destinations</a></div></div>;
 }
 
@@ -101,7 +103,7 @@ function Shell() {
   const tab = tabOf(page);
   useEffect(() => {
     const where = page.name === 'dest' ? (dest ? dest.name : 'Not found') : TITLES[page.name] || 'Plan your India trip';
-    document.title = (totalUnread ? '(' + totalUnread + ') ' : '') + where + ' · Ghumo';
+    document.title = (totalUnread ? '(' + totalUnread + ') ' : '') + where + ' · Ghumo India';
   }, [page, dest, totalUnread]);
   // Which page this is, ignoring list/map mode: switching mode keeps the page (and its filters) as it is.
   const pageKey = page.name === 'dest' ? 'dest:' + page.dest : page.name === 'chat' ? 'chat:' + page.id : page.name === 'food' ? 'food:' + (page.dest || '')
@@ -131,7 +133,7 @@ function Shell() {
       <Scene />
       <div className="shell">
         <header className="topbar">
-          <a className="brand" href="#/"><img src="icons/icon.svg" alt="" width={30} height={30} /><span>Ghumo</span></a>
+          <a className="brand" href="#/"><img src="icons/icon.svg" alt="" width={30} height={30} /><span className="brand-name">Ghumo <span className="brand-sub">India</span></span></a>
           <nav className="tabs" aria-label="Main">
             {TABS.map((t) => (
               <a key={t.id} className={'tab' + (t.wide ? ' tab-wide' : '')} href={t.href} data-tab={t.id} aria-current={tab === t.id ? 'page' : undefined}
@@ -169,18 +171,22 @@ export function App() {
 
   if (error) {
     return (
-      <div className="boot"><h1>Ghumo could not start</h1><p>{error}</p>
+      <div className="boot"><h1>Ghumo India could not start</h1><p>{error}</p>
         <p className="muted">Build the data with <code>python -I pipeline/build_app_data.py</code>, then run <code>npm run build</code>.</p>
         <button type="button" className="btn" onClick={start}>Try again</button></div>
     );
   }
-  if (!index) return <div className="boot"><p className="muted">Loading Ghumo…</p></div>;
+  if (!index) return <div className="boot"><p className="muted">Loading Ghumo India…</p></div>;
   return (
     <StoreProvider>
       <ToastProvider>
-        <SocialProvider>
-          <Shell />
-        </SocialProvider>
+        <AuthProvider>
+          <SyncProvider>
+            <SocialProvider>
+              <Shell />
+            </SocialProvider>
+          </SyncProvider>
+        </AuthProvider>
       </ToastProvider>
     </StoreProvider>
   );

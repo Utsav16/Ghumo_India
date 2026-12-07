@@ -55,6 +55,9 @@ h1, h2, .page-title, .section-head h2, .best-title, .dest-name, .stop-name, .she
 }
 .brand { gap: 10px; color: var(--ink); font-family: var(--display); font-size: 28px; font-weight: 400; } /* one weight only: never fake-bold it */
 .brand img { width: 30px; height: 30px; }
+/* the name as a lockup: "Ghumo" in the display face over a small, spaced "INDIA" in gold */
+.brand-name { display: grid; justify-items: start; line-height: 0.92; }
+.brand-sub { margin-top: 4px; padding-left: 2px; color: var(--gold-ink); font-family: var(--font); font-size: 9.5px; font-weight: 800; letter-spacing: 0.42em; text-transform: uppercase; }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .top-start { margin-left: 0; background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
 .top-start .i { color: var(--gold); }
@@ -323,3 +326,16 @@ h1, h2, .page-title, .section-head h2, .best-title, .dest-name, .stop-name, .she
 .trip-summary-label { color: var(--gold-ink); letter-spacing: 0.14em; }
 .match .score { background: var(--season-soft); color: var(--season-a); font-family: var(--display); font-weight: 400; }
 .view-dest, .view-chat { background: transparent; }
+
+/* ---------- your account: sign in, sync status, and the one question after a first sign-in ---------- */
+.account { display: grid; gap: 10px; justify-items: start; }
+.account h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.account h2 .i { color: var(--gold); }
+.account.is-in h2 .i { color: var(--brand); }
+.account p { margin: 0; }
+.account-who { font-weight: 700; overflow-wrap: anywhere; }
+.account-note { margin: 0; }
+.account-conflict { display: grid; gap: 10px; width: 100%; padding: 14px; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--season-soft); }
+.account-choices { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.account-choices .btn { height: auto; min-height: 56px; padding: 10px 16px; border-radius: 16px; justify-content: flex-start; text-align: left; }
+.account-choices .btn > span { display: grid; gap: 2px; }

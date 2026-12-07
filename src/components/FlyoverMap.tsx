@@ -145,5 +145,5 @@ export const FlyoverMap = forwardRef<FlyoverHandle, Props>(function FlyoverMap({
     box.current!.dataset.walk = String(walk.length);
   }, [dests, active]);
 
-  return <div ref={box} className="fly-map" id="fly-map" role="region" aria-label="Map of India with Ghumo's destinations" />;
+  return <div ref={box} className="fly-map" id="fly-map" role="region" aria-label="Map of India with Ghumo India's destinations" />;
 });

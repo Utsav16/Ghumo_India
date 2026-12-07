@@ -19,6 +19,7 @@ import { legNotes, paceCheck, stopNotes, type Note } from '../lib/advice';
 import { NoteList } from '../components/Advice';
 import { REGION_TITLES } from './HomePage';
 import { bestMonths, concerns, MON, monthOf, rating, RATING_LABEL } from '../lib/seasons';
+import { AccountCard } from '../components/AccountCard';
 
 /** Is this a good time to be here? Shown once the trip has dates. */
 function StopSeason({ d, arrive }: { d: Destination; arrive?: string }) {
@@ -231,6 +232,8 @@ export function TripPage() {
         })()}
       </section>
 
+      <AccountCard />
+
       {trip.stops.length > 1 && (
         <section className="panel pace-panel" aria-labelledby="pace-h" id="pace">
           <h2 id="pace-h"><Icon name="clock" />Pace check</h2>
@@ -309,7 +312,7 @@ export function TripPage() {
 
       <section className="panel soon-panel" aria-labelledby="ai-h">
         <h2 id="ai-h"><Icon name="sparkle" />Plan each day with AI <span className="tag">Next</span></h2>
-        <p className="muted">The AI planner will turn your route, saved places and travel style into a day-by-day plan, using only real places from Ghumo's data, and explain each choice.</p>
+        <p className="muted">The AI planner will turn your route, saved places and travel style into a day-by-day plan, using only real places from Ghumo India's data, and explain each choice.</p>
       </section>
     </div>
   );

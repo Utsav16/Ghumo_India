@@ -59,7 +59,7 @@ export function ArrivePage() {
         <section className="panel" aria-labelledby="first-h" data-reveal id="first-city">
           <h2 id="first-h"><Icon name="pin" />Arriving in {first.name}</h2>
           {city?.arrive?.length ? <TipList tips={city.arrive} /> : (
-            <p className="muted">Ghumo has no airport notes for {first.name} yet. See “Getting in” in the traveller tips on the <a href={'#/d/' + first.id}>{first.name} page</a>.</p>
+            <p className="muted">Ghumo India has no airport notes for {first.name} yet. See “Getting in” in the traveller tips on the <a href={'#/d/' + first.id}>{first.name} page</a>.</p>
           )}
           {city?.around?.length ? <TipList tips={city.around} /> : null}
         </section>

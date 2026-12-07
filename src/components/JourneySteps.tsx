@@ -24,7 +24,7 @@ export interface Step {
 export const STEPS: Step[] = [
   { id: 'entry', title: 'Check you can go', text: 'Your passport, and which visa you need for your nationality: most people use the e-Visa.', href: '#/ready', cta: 'Check my entry', icon: 'globe' },
   { id: 'where', title: 'Choose where and when', text: 'See which places are at their best in your month, and fly over India to compare them.', href: '#/india', cta: 'Explore India', icon: 'india' },
-  { id: 'route', title: 'Build your route', text: 'Pick cities and nights, or start from a complete India tour. Ghumo works out every date, checks the pace, and warns about closed days and festivals.', href: '#/trip', cta: 'Build my route', icon: 'route' },
+  { id: 'route', title: 'Build your route', text: 'Pick cities and nights, or start from a complete India tour. Ghumo India works out every date, checks the pace, and warns about closed days and festivals.', href: '#/trip', cta: 'Build my route', icon: 'route' },
   { id: 'book', title: 'Book in the right order', text: 'Flights first, then the e-Visa (it asks for your arrival), stays, trains when booking opens, and guides.', href: '#/book', cta: 'Open my checklist', icon: 'ticket' },
   { id: 'prepare', title: 'Get ready', text: 'Health and insurance, money, phone and internet, local laws and customs.', href: '#/ready', cta: 'Read the essentials', icon: 'badge' },
   { id: 'together', title: 'Find travel companions', text: 'Optional: meet travellers in the same places on the same dates, and plan a day out together.', href: '#/people', cta: 'Find people', icon: 'users' },

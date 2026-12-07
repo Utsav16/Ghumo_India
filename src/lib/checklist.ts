@@ -61,7 +61,7 @@ export function buildChecklist(trip: Trip, find: (id: string) => Destination | u
     id: 'entry', group: 'before', title: 'Check which visa you need',
     detail: 'Most visitors can get an e-Visa. Japan, South Korea and some UAE citizens can get a visa on arrival; Nepal and Bhutan need none. '
       + 'People with a Pakistani passport or Pakistani origin need a regular visa from an Indian mission.',
-    links: [{ label: 'Check yours in Ghumo', url: '#/ready' }],
+    links: [{ label: 'Check your entry rules', url: '#/ready' }],
   });
   items.push({
     id: 'passport', group: 'before', title: 'Check your passport',
@@ -102,17 +102,17 @@ export function buildChecklist(trip: Trip, find: (id: string) => Destination | u
   items.push({
     id: 'money', group: 'before', title: 'Sort out money',
     detail: 'Bring two different cards and some cash. ATMs usually pay out at most ₹10,000 at a time; always choose to pay in rupees.',
-    links: [{ label: 'Money in Ghumo', url: '#/ready' }],
+    links: [{ label: 'Money tips', url: '#/ready' }],
   });
   items.push({
     id: 'phone', group: 'before', title: 'Plan your phone and internet',
     detail: 'Set up an eSIM before you fly, or buy a SIM at an operator\'s own store with your passport and visa.',
-    links: [{ label: 'Phone in Ghumo', url: '#/ready' }],
+    links: [{ label: 'Phone and SIM tips', url: '#/ready' }],
   });
   items.push({
     id: 'arrival-plan', group: 'before', title: 'Plan how you get from the airport to your hotel',
     detail: 'A prepaid taxi counter, an app cab at its official pickup point, the airport metro, or a hotel driver who shows ID. Never a stranger who approaches you.',
-    due: start, links: [{ label: 'Arriving in Ghumo', url: '#/arrive' }],
+    due: start, links: [{ label: 'Arrival guide', url: '#/arrive' }],
   });
   items.push({
     id: 'arrival-card', group: 'before', title: 'Fill in the e-Arrival card',
@@ -134,7 +134,7 @@ export function buildChecklist(trip: Trip, find: (id: string) => Destination | u
       title: 'Book ' + x.nights + (x.nights === 1 ? ' night' : ' nights') + ' in ' + x.d.name,
       detail: x.arrive && x.depart ? 'Check in ' + fmtDay(x.arrive) + ', check out ' + fmtDay(x.depart) + '.' : 'Pick a start date to see the days.',
       due: x.arrive,
-      links: [{ label: 'Stays on Booking.com', url: staysUrl(x.d.name, x.arrive, x.depart) }, { label: 'Stays in Ghumo', url: '#/d/' + x.d.id }],
+      links: [{ label: 'Stays on Booking.com', url: staysUrl(x.d.name, x.arrive, x.depart) }, { label: 'Stays on the city map', url: '#/d/' + x.d.id }],
     });
   }
 
@@ -172,7 +172,7 @@ export function buildChecklist(trip: Trip, find: (id: string) => Destination | u
   items.push({
     id: 'safety', group: 'ready', title: 'Save India’s emergency numbers',
     detail: '112 for police, fire and ambulance; 1363 tourist helpline; 1091 women in distress; 1930 cyber fraud.',
-    links: [{ label: 'Safety in Ghumo', url: '#/safety' }],
+    links: [{ label: 'Safety page', url: '#/safety' }],
   });
   items.push({
     id: 'share', group: 'ready', title: 'Share your plan with family or a friend',

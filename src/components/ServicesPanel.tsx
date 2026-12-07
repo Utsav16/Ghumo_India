@@ -50,7 +50,7 @@ export function ServicesPanel({ d, services }: { d: Destination; services: Servi
           </div>
         );
       })}
-      <p className="fine">Offices and agencies from OpenStreetMap, nearest to {d.hub}. Ghumo is not paid by any service listed here; check reviews and agree the price before you travel.</p>
+      <p className="fine">Offices and agencies from OpenStreetMap, nearest to {d.hub}. Ghumo India is not paid by any service listed here; check reviews and agree the price before you travel.</p>
     </section>
   );
 }

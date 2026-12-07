@@ -53,7 +53,7 @@ export function ToursPage() {
           Make one your trip, change anything you like, then book it step by step.</p>
       </PageHero>
       <TourCards />
-      <p className="fine" data-reveal>Ghumo does not sell tours. Each plan uses Ghumo's own data: famous places in their suggested order, each city's day of food,
+      <p className="fine" data-reveal>Ghumo India does not sell tours. Each plan uses Ghumo India's own data: famous places in their suggested order, each city's day of food,
         and the journeys between cities. Book it yourself from the checklist, or show it to a local agent.</p>
     </div>
   );
@@ -140,7 +140,7 @@ export function TourPage({ id }: { id: string }) {
 
       <section className="panel next-step" data-reveal>
         <h2><Icon name="ticket" />Like it? Make it yours</h2>
-        <p className="muted">Ghumo copies the route into your trip. Change cities and nights there, then follow the booking checklist: flights, e-Visa, {stops.length} stays and {stops.length - 1} journeys between cities.</p>
+        <p className="muted">Ghumo India copies the route into your trip. Change cities and nights there, then follow the booking checklist: flights, e-Visa, {stops.length} stays and {stops.length - 1} journeys between cities.</p>
         <button type="button" className="btn btn-primary" onClick={use}><Icon name="route" />Make this my trip</button>
       </section>
     </div>

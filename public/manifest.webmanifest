@@ -1,6 +1,6 @@
 {
-  "name": "Ghumo · Plan your India trip",
-  "short_name": "Ghumo",
+  "name": "Ghumo India · Plan your trip",
+  "short_name": "Ghumo India",
   "description": "Places to see, eat and stay, traveller tips, your route and help nearby.",
   "start_url": "./index.html",
   "scope": "./",

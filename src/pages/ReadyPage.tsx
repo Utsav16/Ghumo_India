@@ -71,7 +71,7 @@ export function ReadyPage() {
         )}
         <ul className="tip-list">
           <li>Your passport must be <strong>valid for at least 6 months</strong> after you arrive, with <strong>2 blank pages</strong>.<SourceLinks src={[S.fcdoEntry]} /></li>
-          <li>Going beyond Ghumo's destinations? Some areas (much of the north-east, the Andaman Islands, parts of the Himalaya) need a special permit as well.</li>
+          <li>Going beyond Ghumo India's destinations? Some areas (much of the north-east, the Andaman Islands, parts of the Himalaya) need a special permit as well.</li>
         </ul>
       </Topic>
 

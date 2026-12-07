@@ -171,7 +171,7 @@ export function HomePage() {
           <div className="section-head" data-reveal>
             <p className="kicker">How it works</p>
             <h2 id="steps-h">Your trip, step by step</h2>
-            <p className="muted">Eight steps in the order they have to happen, so nothing gets missed. Ghumo remembers where you are.</p>
+            <p className="muted">Eight steps in the order they have to happen, so nothing gets missed. Ghumo India remembers where you are.</p>
           </div>
           <JourneySteps compact />
         </section>
@@ -202,7 +202,7 @@ export function HomePage() {
           <RouteCards month={month} />
         </section>
 
-        <section className="teasers home-section" aria-label="More in Ghumo">
+        <section className="teasers home-section" aria-label="More in Ghumo India">
           <a className="teaser teaser-fly" href="#/india" data-reveal>
             {dests.find((d) => d.id === 'agra')?.photo && <img src={dests.find((d) => d.id === 'agra')!.photo!.src} alt="" loading="lazy" />}
             <span className="teaser-body"><Icon name="plane" /><strong>Fly over India</strong><span>A satellite fly-over of every destination, with its history and best sights.</span></span>
@@ -234,7 +234,7 @@ export function HomePage() {
 
         <footer className="site-foot">
           <div className="foot-cols">
-            <div className="foot-brand"><p className="foot-logo">Ghumo</p><p>India, planned from the first idea to the last day. A non-commercial travel prototype.</p></div>
+            <div className="foot-brand"><p className="foot-logo">Ghumo India</p><p>India, planned from the first idea to the last day. A non-commercial travel prototype.</p></div>
             <nav aria-label="Explore"><p className="foot-h">Explore</p><a href="#/india">India at a glance</a><a href="#/food">Food</a><a href="#/tours">Complete tours</a></nav>
             <nav aria-label="Plan"><p className="foot-h">Plan</p><a href="#/start">Start here</a><a href="#/trip">Build a route</a><a href="#/book">Book in order</a><a href="#/ready">Get ready</a></nav>
             <nav aria-label="Travel well"><p className="foot-h">Travel well</p><a href="#/arrive">Arrive safely</a><a href="#/people">Travel together</a><a href="#/safety">Safety and help</a></nav>

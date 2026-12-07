@@ -37,7 +37,7 @@ export function HeroMap({ dests }: { dests: Destination[] }) {
   const O = INDIA_OUTLINE;
   return (
     <svg className={'hero-map' + (still ? ' is-still' : '')} viewBox={`-20 -10 ${O.width + 40} ${O.height + 20}`} role="img"
-      aria-label="Map of India with Ghumo's 15 destinations and a plane flying a classic route from Delhi to Kochi">
+      aria-label="Map of India with Ghumo India's 15 destinations and a plane flying a classic route from Delhi to Kochi">
       <path className="hm-land" d={O.path} />
       <path className="hm-route-base" d={route} />
       <path id="hero-route" className="hm-route" d={route} pathLength={1000} strokeDasharray="1000">

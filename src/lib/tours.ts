@@ -13,7 +13,7 @@ export interface TourPackage extends RouteTemplate {
 
 export const TOURS: TourPackage[] = [
   { id: 'full-india', name: 'Full India: all 15 destinations', weeks: 'About 5½ weeks', regions: 'North, west and south',
-    blurb: 'Every Ghumo destination in one journey: Delhi and the Himalayan foothills, Rajasthan\'s forts, the Ganges, Mumbai, Goa\'s beaches, the Deccan ruins, the coffee hills and Kerala\'s backwaters.',
+    blurb: 'Every Ghumo India destination in one journey: Delhi and the Himalayan foothills, Rajasthan\'s forts, the Ganges, Mumbai, Goa\'s beaches, the Deccan ruins, the coffee hills and Kerala\'s backwaters.',
     highlights: ['Taj Mahal at sunrise', 'Aarti on the Ganges', 'Rajasthan\'s forts and lakes', 'Goa and Gokarna beaches', 'Hampi\'s ruins', 'Kerala backwaters'],
     stops: [['delhi', 2], ['rishikesh', 3], ['agra', 2], ['jaipur', 3], ['jodhpur', 2], ['udaipur', 3], ['varanasi', 3], ['mumbai', 3], ['goa', 4], ['gokarna', 2],
       ['hampi', 2], ['chikmagalur', 2], ['coorg', 2], ['kochi', 3], ['alleppey', 2]] },

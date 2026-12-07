@@ -1,0 +1,46 @@
+# The backend
+
+Ghumo India keeps two kinds of data, and they live in different places.
+
+| Data | Where it lives | Who can see it |
+|---|---|---|
+| Cities, places, food, seasons, tours | Static files on GitHub Pages (`public/data/`) | Everyone. It is public data, so no server is needed. |
+| Your trip, travel style, checklist ticks, saved places | Supabase (Postgres), stage 1 | Only you |
+| Your traveller card and trip windows (city and dates only) | Supabase, stage 2 | Other signed-in travellers, and only once you switch "Show me" on |
+| Chats and meetups | Supabase, stage 2 | Only the people in that chat |
+| Reports | Supabase, stage 2 | Only the moderator (the owner), never the person reported |
+
+## How each request is protected
+1. **Sign-in.** You sign in with Google, and Supabase gives the browser a login token (a JWT) that carries your user id.
+2. **Each request.** The browser sends the **publishable key**, which is public by design, together with your token.
+3. **Row rules.** Before returning or changing any row, Postgres checks that table's **row-level security** rule. In stage 1 the rule is `user_id = auth.uid()`: the row's owner must be the user in the token. Any other row behaves as if it doesn't exist.
+4. **Column checks.** Checks on the columns reject bad data, such as wrong types, very long text or an unknown destination.
+5. **The secret key** skips these rules. It stays in the Supabase dashboard and is never put in the website or this repository.
+
+## Stages
+1. **Accounts and your own data:** `supabase/migrations/20261207120000_accounts.sql`, with the tables `destinations`, `profiles`, `trips`, `preferences` and `saved_places`.
+   - The app keeps working without signing in, exactly as today, from this browser's storage.
+   - On your first sign-in it uploads what this browser has. After that, each change is saved both locally and online, and the newest change wins.
+2. **Travel together for real.**
+   - Tables: `plans` (city and dates per stop), conversations and their members, messages (live, through Supabase Realtime), meetup replies, blocks and reports.
+   - The database itself enforces the women-only setting, blocking and simple rate limits.
+3. **Privacy page and "Delete my account".** Deleting needs the secret key, so it runs as a small Supabase Edge Function on the server, never in the browser.
+4. **All of India.** The DuckDB pipeline adds the new destinations to the static files and to the `destinations` table.
+
+## How the app uses it (stage 1)
+- **Code:** `src/backend/`. `config.ts` decides whether this build has a backend, `auth.tsx` handles Google sign-in, `sync.tsx` keeps the data in step, and `rows.ts` holds the rules below as plain functions with unit tests.
+- **Settings:** the project address and publishable key come from `.env.local` on your PC (git-ignored) or from the CI build:
+  `VITE_SUPABASE_URL=https://<ref>.supabase.co` and `VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…`
+  - Without them the app works as before, on this browser only.
+  - The build then lets the page talk to that one Supabase address, and nothing else new.
+- **Sign-in:** Google sign-in uses the PKCE flow, so the address bar only ever carries a one-time code, never a token.
+- **Which copy wins** (`rows.ts`):
+  1. The data in a browser belongs to whoever last signed in there. If someone else signs in, their account's copy loads, and the earlier person's data is never uploaded to them.
+  2. A change that hasn't reached your account yet (because you were offline or signed out) is sent when you're back.
+  3. The first time you sign in on a browser:
+     - Its saved places are added to your account.
+     - If it holds a different trip from your account's, Ghumo India asks which one to keep.
+  4. Otherwise your account's copy wins, because it may hold changes from another device.
+
+## Testing the rules
+Every rule gets a test, such as "traveller A cannot read traveller B's trip" or "a stop in an unknown city is rejected". The tests run on this PC with PGlite (Postgres in WebAssembly), so they need no Docker, no server and no open port.

@@ -77,7 +77,7 @@ export function PeoplePage() {
           Matches are ranked by days together, travel style and trust.</p>
         {s.mode === 'demo' && (
           <p className="demo-note"><Icon name="info" />Demo mode: the travellers here are made-up examples, so you can try everything. Real travellers
-            appear once Ghumo has its server.</p>
+            appear once Ghumo India has its server.</p>
         )}
       </section>
 

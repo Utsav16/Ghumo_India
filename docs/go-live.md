@@ -41,7 +41,7 @@ Paste each of them only into the dashboard that asks for it.
 1. **You:** in Supabase, open **Authentication → Sign In / Providers → Google** and copy the **Callback URL** (`https://<ref>.supabase.co/auth/v1/callback`). Keep this tab open.
 2. **You:** open <https://console.cloud.google.com> with your personal Google account, never a work account. Create a **New project** called `ghumo` and select it.
 3. **You:** open **Google Auth Platform → Get started**:
-   - App name: `Ghumo`
+   - App name: `Ghumo India`
    - Support email: yours
    - Audience: **External**
    - Contact email: yours
@@ -50,13 +50,13 @@ Paste each of them only into the dashboard that asks for it.
 5. **You:** open **Audience → Publish app**. Until you do, only test users you list can sign in.
 6. **You:** open **Clients → Create client**:
    - Type: **Web application**
-   - Name: `Ghumo web`
+   - Name: `Ghumo India web`
    - Authorized JavaScript origins: `https://utsav16.github.io` and `http://localhost:5173`
    - Authorized redirect URIs: the Callback URL from step 1
    - **Create**, then copy the **Client ID** and **Client secret**
 7. **You:** back on Supabase's Google page, switch Google sign-in on, paste the Client ID and Client secret, and **Save**.
 
-   Until Google verifies your brand (optional, a few business days), Google's sign-in screen shows the `supabase.co` address instead of "Ghumo".
+   Until Google verifies your brand (optional, a few business days), Google's sign-in screen shows the `supabase.co` address instead of "Ghumo India".
 
 ## D. Accounts, saved trips, then real travel-together (Claude builds; you test)
 1. **Claude:** writes the database tables and their security rules (row-level security) as `supabase/migrations/*.sql`.

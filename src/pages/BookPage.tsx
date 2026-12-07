@@ -27,7 +27,7 @@ export function BookPage() {
     <div className="page book" ref={root}>
       <PageHero dest="udaipur" kicker="Step 4 · Book in the right order" icon="ticket" title="Book your trip">
         <p>Everything to book or sort out, made from your route and in the order to do it: flights, then the e-Visa (it asks for your arrival),
-          stays, trains when booking opens, and the last forms before you land. Tick things off as you go; Ghumo remembers.</p>
+          stays, trains when booking opens, and the last forms before you land. Tick things off as you go; Ghumo India remembers.</p>
       </PageHero>
 
       {!trip.stops.length ? (
@@ -94,7 +94,7 @@ export function BookPage() {
               </section>
             );
           })}
-          <p className="fine">Ghumo is not paid by any of these services. Dates follow your route; rules were checked on 5 Dec 2026 against the official
+          <p className="fine">Ghumo India is not paid by any of these services. Dates follow your route; rules were checked on 5 Dec 2026 against the official
             Indian e-Visa site and GOV.UK travel advice.</p>
         </>
       )}

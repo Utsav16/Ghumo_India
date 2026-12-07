@@ -46,7 +46,7 @@ export function CityGuide({ d, month }: { d: Destination; month?: number }) {
         <TipTopic id="guide-season" icon="calendar" title="Through the year"
           tips={(a.season || []).map((t) => ({ ...t, text: t.months.map((m) => MON[m - 1]).join(', ') + ': ' + t.text }))} />
       )}
-      <p className="fine">Also read the traveller tips below, and Ghumo's <a href="#/safety">Safety</a> page for what to do if something goes wrong.</p>
+      <p className="fine">Also read the traveller tips below, and the <a href="#/safety">Safety</a> page for what to do if something goes wrong.</p>
     </section>
   );
 }

@@ -9,10 +9,10 @@ export function StartPage() {
     <div className="page start" ref={root}>
       <PageHero dest="agra" kicker="Start here" icon="route" title="Plan your India trip, step by step">
         <p>Eight steps from "I want to see India" to travelling safely, in the order they have to happen: each one uses what you decided in
-          the one before. Add a start date to your trip and each step shows when to do it. Ghumo keeps your place.</p>
+          the one before. Add a start date to your trip and each step shows when to do it. Ghumo India keeps your place.</p>
       </PageHero>
       <JourneySteps />
-      <p className="fine" data-reveal>Ghumo does not sell tickets. It tells you what to book and when, and links you to the official site or a well-known
+      <p className="fine" data-reveal>Ghumo India does not sell tickets. It tells you what to book and when, and links you to the official site or a well-known
         booking service for each step.</p>
     </div>
   );

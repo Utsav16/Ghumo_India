@@ -7,6 +7,7 @@ import { useSocial } from '../social/SocialContext';
 import { AGE_RANGES, type AgeRange, type Gender, type Profile } from '../social/types';
 import { Icon } from '../components/Icon';
 import { INTERESTS, LANGUAGES } from '../components/People';
+import { AccountCard } from '../components/AccountCard';
 
 export function ProfilePage() {
   const { me, saveProfile, mode } = useSocial();
@@ -97,7 +98,7 @@ export function ProfilePage() {
 
         <div className="verify">
           <h2><Icon name="shield" />Verification</h2>
-          <p className="muted">Verified travellers rank higher and are easier to trust. Email, phone and ID checks need Ghumo's server{mode === 'demo' ? ', which is not connected yet' : ''}.</p>
+          <p className="muted">Verified travellers rank higher and are easier to trust. Email, phone and ID checks need Ghumo India's server{mode === 'demo' ? ', which is not connected yet' : ''}.</p>
           <div className="verify-row">
             <button type="button" className="btn btn-sm" disabled><Icon name="check" />Verify email</button>
             <button type="button" className="btn btn-sm" disabled><Icon name="phone" />Verify phone</button>
@@ -107,6 +108,7 @@ export function ProfilePage() {
 
         <button type="submit" className="btn btn-primary btn-block" disabled={!ready}><Icon name="check" />Save profile</button>
       </form>
+      <AccountCard />
     </div>
   );
 }
