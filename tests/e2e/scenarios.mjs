@@ -529,7 +529,8 @@ export const SCENARIOS = [
         const southRows = window.GHUMO_INDEX.destinations.filter((d) => d.region === 'South' && d.months.length === 12).length;
         await t.click('#heat-pick button[data-pick="South"]');
         await t.waitFor(() => t.$$('.hm-row').length === southRows && t.$$('.heatmap tbody tr').length === southRows, 'South India in the chart (' + southRows + ')');
-        t.expect(t.$$('.hm-name').every((n) => n.getBBox().x >= 0), 'every name fits beside its row');
+        const cut = t.$$('.hm-name').filter((n) => n.getBBox().x < 0).map((n) => n.textContent + ' (' + n.getBBox().x.toFixed(1) + ')');
+        t.expect(!cut.length, 'every name fits beside its row; cut off: ' + cut.join(', '));
         await t.click('#heat-pick button[data-pick="classic"]');
         await t.waitFor(() => t.$$('.hm-row').length === 15, 'back to the classic 15');
         t.expect(t.$('#fly-map').dataset.base === 'satellite', 'satellite view by default');

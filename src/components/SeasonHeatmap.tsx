@@ -1,6 +1,6 @@
 // "When is India at its best?": pleasant days for every destination (rows) and month (columns), one blue ramp in
 // four steps (light = few pleasant days). Hover or tap a cell, or focus a row, for the numbers; all of them are in the table.
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { Destination, RegionId } from '../data/types';
 import { bestMonths, MON, MONTHS, rating, RATING_LABEL, type Rating } from '../lib/seasons';
 
@@ -12,8 +12,16 @@ const CELL = 22, GAP = 2, TOP = 18;
 export function SeasonHeatmap({ dests, regions, now }: { dests: Destination[]; regions: RegionId[]; now: number }) {
   const rows = regions.flatMap((r) => dests.filter((d) => d.region === r && d.months.length === 12));
   const [focus, setFocus] = useState<{ d: Destination; m: number } | { d: Destination; m: null } | null>(null);
-  // Room for the longest name (about 6 px a letter at this size), so "Thiruvananthapuram" fits.
-  const NAME_W = Math.max(92, 14 + 6.1 * Math.max(0, ...rows.map((d) => d.name.length)));
+  // Room for the longest name, so "Thiruvananthapuram" fits: first a guess, then the width measured in this browser's
+  // font (fonts differ a lot: Linux's default is much wider than Windows').
+  const svg = useRef<SVGSVGElement>(null);
+  const [measured, setMeasured] = useState(0);
+  useLayoutEffect(() => {
+    const names = svg.current ? Array.from(svg.current.querySelectorAll<SVGTextElement>('.hm-name')) : [];
+    const widest = Math.ceil(Math.max(0, ...names.map((n) => n.getComputedTextLength())));
+    if (widest && Math.abs(widest - measured) > 1) setMeasured(widest);
+  });
+  const NAME_W = Math.max(92, 14 + (measured || 6.6 * Math.max(0, ...rows.map((d) => d.name.length))));
   const W = NAME_W + 12 * (CELL + GAP), H = TOP + rows.length * (CELL + GAP);
   let readout = 'Hover or tap a square to see a destination and month. Darker means more pleasant days.';
   if (focus && focus.m !== null) {
@@ -25,7 +33,7 @@ export function SeasonHeatmap({ dests, regions, now }: { dests: Destination[]; r
   return (
     <div className="heatmap">
       <div className="heatmap-scroll">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Share of pleasant days by destination and month" className="hm-svg">
+        <svg ref={svg} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Share of pleasant days by destination and month" className="hm-svg">
           {MON.map((m, i) => (
             <text key={m} className={'hm-month' + (i + 1 === now ? ' is-now' : '')} x={NAME_W + i * (CELL + GAP) + CELL / 2} y={12} textAnchor="middle">{m[0]}</text>
           ))}
