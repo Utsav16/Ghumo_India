@@ -1,8 +1,8 @@
 // India at a glance: the country in numbers, a satellite fly-over of every destination with its history and
 // highlights, and the seasons of the whole country in one picture.
-import { useEffect, useRef, useState } from 'react';
-import { destination, destinations } from '../data/catalog';
-import type { Destination } from '../data/types';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { destinations } from '../data/catalog';
+import type { Destination, RegionId } from '../data/types';
 import { useStore } from '../app/store';
 import { useToast } from '../app/toasts';
 import { useNav } from '../app/nav';
@@ -11,12 +11,23 @@ import { bestMonths } from '../lib/seasons';
 import { Icon } from '../components/Icon';
 import { FlyoverMap, type FlyoverHandle } from '../components/FlyoverMap';
 import { SeasonHeatmap } from '../components/SeasonHeatmap';
-import { currentMonth } from './HomePage';
+import { currentMonth, REGION_TITLES } from './HomePage';
+import { picked, type FlyPick } from '../lib/flyover';
 
-// North to south, so the fly-over follows a sensible line down the country.
-export const TOUR = ['rishikesh', 'delhi', 'agra', 'varanasi', 'jaipur', 'jodhpur', 'udaipur', 'mumbai', 'goa', 'gokarna', 'hampi', 'chikmagalur', 'coorg', 'kochi', 'alleppey'];
 const STAY_MS = 9000; // time at each destination while the fly-over plays (after the flight)
 const FLIGHT_MS = 3400;
+
+/** "Classic 15", then each region: one row of buttons above a map or chart. */
+export function PickBar({ pick, onPick, regions, label, id }: { pick: FlyPick; onPick: (p: FlyPick) => void; regions: RegionId[]; label: string; id: string }) {
+  return (
+    <div className="seg pick-bar" role="group" aria-label={label} id={id}>
+      <button type="button" aria-pressed={pick === 'classic'} data-pick="classic" onClick={() => onPick('classic')}>Classic 15</button>
+      {regions.map((r) => (
+        <button key={r} type="button" aria-pressed={pick === r} data-pick={r} onClick={() => onPick(r)}>{r}</button>
+      ))}
+    </div>
+  );
+}
 
 function Stat({ n, label }: { n: number; label: string }) {
   return <div className="stat"><span className="stat-n">{n.toLocaleString('en-IN')}</span><span className="stat-label">{label}</span></div>;
@@ -69,8 +80,11 @@ function TourCard({ d, step, total, onSpot }: { d: Destination; step: number; to
 
 export function IndiaPage() {
   const all = destinations();
-  const order = TOUR.map((id) => destination(id)).filter((d): d is Destination => !!d);
   const regions = window.GHUMO_INDEX ? window.GHUMO_INDEX.regions : [];
+  const [pick, setPick] = useState<FlyPick>('classic');
+  const [heatPick, setHeatPick] = useState<FlyPick>('classic');
+  const order = useMemo(() => picked(pick, all), [pick, all]);
+  const heatRows = useMemo(() => picked(heatPick, all), [heatPick, all]);
   const map = useRef<FlyoverHandle>(null);
   const [step, setStep] = useState<number | null>(null); // index in the tour, or null for all of India
   const [playing, setPlaying] = useState(false);
@@ -94,6 +108,13 @@ export function IndiaPage() {
   }, [playing, step, order.length]);
 
   const go = (i: number | null) => { setPlaying(false); setStep(i); };
+  // Another region: stop, and show all of it.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    map.current?.overview();
+  }, [pick]);
+  const choose = (p: FlyPick) => { if (p !== pick) { setPlaying(false); setStep(null); setPick(p); } };
   const current = step === null ? null : order[step];
 
   return (
@@ -111,13 +132,14 @@ export function IndiaPage() {
               <Icon name={playing ? 'pause' : 'play'} />{playing ? 'Pause' : step === null ? 'Start the fly-over' : 'Continue'}</button>
             <button type="button" className="icon-btn" aria-label="Previous destination" disabled={step === null || step === 0} onClick={() => go(step === null ? 0 : step - 1)}><Icon name="back" /></button>
             <button type="button" className="icon-btn" aria-label="Next destination" disabled={step === order.length - 1} onClick={() => go(step === null ? 0 : step + 1)}><Icon name="chevronRight" /></button>
-            <button type="button" className="btn btn-sm" onClick={() => go(null)} disabled={step === null}>All of India</button>
+            <button type="button" className="btn btn-sm" onClick={() => go(null)} disabled={step === null}>{pick === 'classic' ? 'All of India' : 'All of ' + REGION_TITLES[pick]}</button>
             <div className="seg" role="group" aria-label="Map style">
               <button type="button" aria-pressed={satellite} onClick={() => setSatellite(true)}>Satellite</button>
               <button type="button" aria-pressed={!satellite} onClick={() => setSatellite(false)}>Map</button>
             </div>
           </div>
         </div>
+        <PickBar pick={pick} onPick={choose} regions={regions} label="Fly over" id="fly-pick" />
         <div className="fly-body">
           <div className="fly-map-box">
             <FlyoverMap ref={map} dests={order} active={current ? current.id : null} satellite={satellite}
@@ -127,7 +149,7 @@ export function IndiaPage() {
             <TourCard d={current} step={step! + 1} total={order.length} onSpot={(lat, lon) => { setPlaying(false); map.current?.flyToPoint(lat, lon, 15); }} />
           ) : (
             <div className="tour-card tour-intro">
-              <h2 className="tour-name">15 destinations</h2>
+              <h2 className="tour-name">{pick === 'classic' ? '15 classic destinations' : REGION_TITLES[pick] + ': ' + order.length + ' destinations'}</h2>
               <p className="muted">Press <strong>Start the fly-over</strong> to glide from place to place, or tap a destination on the map.</p>
               <ul className="tour-list">
                 {order.map((d, i) => <li key={d.id}><button type="button" className="link-btn" onClick={() => go(i)}>{d.name}</button><span className="muted"> {d.state}</span></li>)}
@@ -148,7 +170,8 @@ export function IndiaPage() {
       <section className="panel" aria-labelledby="heat-h">
         <h2 id="heat-h"><Icon name="calendar" />When is India at its best?</h2>
         <p className="muted">The share of pleasant days in each month: dry, with a high of 35°C or less that feels like 18 to 37°C (2015–2024). The outlined column is this month.</p>
-        <SeasonHeatmap dests={all} regions={regions} now={now} />
+        <PickBar pick={heatPick} onPick={setHeatPick} regions={regions} label="Destinations in the chart" id="heat-pick" />
+        <SeasonHeatmap dests={heatRows} regions={regions} now={now} />
       </section>
 
       <p className="fine">

@@ -179,3 +179,13 @@ button.top-account { cursor: pointer; font: inherit; font-size: 14px; font-weigh
 .hr-sub { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hr-kind { flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .hero-none { padding: 12px; color: var(--muted); font-size: 14px; }
+
+/* More destinations: region sections that open with "Show all", region pickers on the India page, small map dots. */
+.region-section .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.region-section .section-head .muted { margin: 0; }
+.region-more { margin: 16px auto 0; display: flex; }
+.i.flip { transform: rotate(180deg); }
+.pick-bar { display: flex; flex-wrap: wrap; max-width: 100%; gap: 2px; margin: 4px 0 12px; }
+.pick-bar button { white-space: nowrap; }
+.hero-map .hm-dot-sm { fill: rgba(255, 255, 255, 0.78); animation-delay: 0.9s; }
+#fly-pick { margin: 0 16px 12px; width: fit-content; max-width: calc(100% - 32px); }

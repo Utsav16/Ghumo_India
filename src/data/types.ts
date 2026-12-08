@@ -1,7 +1,7 @@
 // Shapes of the data files built by pipeline/build_app_data.py.
 
 export type CatId = 'nature' | 'heritage' | 'sight' | 'eat' | 'stay';
-export type RegionId = 'North' | 'West' | 'South';
+export type RegionId = 'North' | 'West' | 'Central' | 'East' | 'North-East' | 'South';
 
 export interface PlaceInfo {
   hours?: string;
@@ -155,6 +155,8 @@ export interface DestinationData {
 export interface DataIndex {
   generated: string;
   regions: RegionId[];
+  /** Each Wikipedia food article once (text, link, photo); dishes and cuisines refer to it by title until expandFood(). */
+  foods?: Record<string, { title: string; text: string; url: string; photo?: Photo | null }>;
   destinations: Destination[];
 }
 

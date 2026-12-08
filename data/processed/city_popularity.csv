@@ -1,0 +1,128 @@
+rank,id,name,state,region,wikivoyage_title,pageviews_12m,chosen
+1,kolkata,Kolkata,West Bengal,East,Kolkata,21508,yes
+2,hyderabad,Hyderabad,Telangana,South,Hyderabad,20992,yes
+3,chennai,Chennai,Tamil Nadu,South,Chennai,16920,yes
+4,manali,Manali,Himachal Pradesh,North,Manali,13457,yes
+5,dehradun,Dehradun,Uttarakhand,North,Dehradun,11237,yes
+6,pune,Pune,Maharashtra,West,Pune,10318,yes
+7,mysuru,Mysuru,Karnataka,South,Mysore,9949,yes
+8,visakhapatnam,Visakhapatnam,Andhra Pradesh,South,Visakhapatnam,9382,yes
+9,amritsar,Amritsar,Punjab,North,Amritsar,8980,yes
+10,ahmedabad,Ahmedabad,Gujarat,West,Ahmedabad,8438,yes
+11,ooty,Ooty,Tamil Nadu,South,Ooty,7971,yes
+12,darjeeling,Darjeeling,West Bengal,East,Darjeeling,7891,yes
+13,puducherry,Puducherry,Puducherry,South,Pondicherry,7395,yes
+14,thiruvananthapuram,Thiruvananthapuram,Kerala,South,Thiruvananthapuram,7322,yes
+15,lucknow,Lucknow,Uttar Pradesh,North,Lucknow,6815,yes
+16,munnar,Munnar,Kerala,South,Munnar,6789,yes
+17,aurangabad,Aurangabad,Maharashtra,West,Aurangabad,6650,yes
+18,puri,Puri,Odisha,East,Puri,6636,yes
+19,mangaluru,Mangaluru,Karnataka,South,Mangalore,6616,yes
+20,coimbatore,Coimbatore,Tamil Nadu,South,Coimbatore,6504,yes
+21,shimla,Shimla,Himachal Pradesh,North,Shimla,6406,yes
+22,leh,Leh,Ladakh,North,Leh,6405,yes
+23,madurai,Madurai,Tamil Nadu,South,Madurai,6322,yes
+24,kozhikode,Kozhikode,Kerala,South,Kozhikode,6293,yes
+25,bhubaneswar,Bhubaneswar,Odisha,East,Bhubaneswar,6204,yes
+26,nashik,Nashik,Maharashtra,West,Nashik,5417,yes
+27,guwahati,Guwahati,Assam,North-East,Guwahati,5417,yes
+28,chandigarh,Chandigarh,Chandigarh,North,Chandigarh,5277,yes
+29,prayagraj,Prayagraj,Uttar Pradesh,North,Prayagraj,5234,yes
+30,mcleodganj,McLeod Ganj,Himachal Pradesh,North,Dharamsala,5095,yes
+31,patna,Patna,Bihar,East,Patna,4917,yes
+32,sundarbans,Sundarbans,West Bengal,East,Sundarbans National Park,4864,yes
+33,santiniketan,Santiniketan,West Bengal,East,Santiniketan,4555,yes
+34,bodhgaya,Bodh Gaya,Bihar,East,Bodh Gaya,4515,yes
+35,wayanad,Wayanad,Kerala,South,Wayanad,4483,yes
+36,indore,Indore,Madhya Pradesh,Central,Indore,4420,yes
+37,bengaluru,Bengaluru,Karnataka,South,Bengaluru,4357,yes
+38,mahabaleshwar,Mahabaleshwar,Maharashtra,West,Mahabaleshwar,4341,yes
+39,gangtok,Gangtok,Sikkim,North-East,Gangtok,4339,yes
+40,bir,Bir,Himachal Pradesh,North,Bir,4320,yes
+41,srinagar,Srinagar,Jammu and Kashmir,North,Srinagar,4299,yes
+42,portblair,Port Blair,Andaman and Nicobar Islands,South,Port Blair,4106,yes
+43,vadodara,Vadodara,Gujarat,West,Vadodara,4047,yes
+44,kodaikanal,Kodaikanal,Tamil Nadu,South,Kodaikanal,3760,yes
+45,khajuraho,Khajuraho,Madhya Pradesh,Central,Khajuraho,3725,yes
+46,haridwar,Haridwar,Uttarakhand,North,Haridwar,3709,yes
+47,shillong,Shillong,Meghalaya,North-East,Shillong,3673,yes
+48,udupi,Udupi,Karnataka,South,Udupi,3652,yes
+49,ujjain,Ujjain,Madhya Pradesh,Central,Ujjain,3584,yes
+50,tirupati,Tirupati,Andhra Pradesh,South,Tirupati,3556,yes
+51,havelock,Havelock Island,Andaman and Nicobar Islands,South,Havelock Island,3508,yes
+52,bhopal,Bhopal,Madhya Pradesh,Central,Bhopal,3443,yes
+53,jaisalmer,Jaisalmer,Rajasthan,North,Jaisalmer,3391,yes
+54,warangal,Warangal,Telangana,South,Warangal,3360,yes
+55,matheran,Matheran,Maharashtra,West,Matheran,3349,yes
+56,jammu,Jammu,Jammu and Kashmir,North,Jammu,3334,yes
+57,ayodhya,Ayodhya,Uttar Pradesh,North,Ayodhya,3299,yes
+58,gwalior,Gwalior,Madhya Pradesh,Central,Gwalior,3219,yes
+59,mathura,Mathura,Uttar Pradesh,North,Mathura,3141,yes
+60,mahabalipuram,Mahabalipuram,Tamil Nadu,South,Mamallapuram,3093,yes
+61,mussoorie,Mussoorie,Uttarakhand,North,Mussoorie,3051,yes
+62,kanyakumari,Kanyakumari,Tamil Nadu,South,Kanyakumari,2886,yes
+63,kovalam,Kovalam,Kerala,South,Kovalam,2821,yes
+64,thanjavur,Thanjavur,Tamil Nadu,South,Thanjavur,2805,yes
+65,pushkar,Pushkar,Rajasthan,North,Pushkar,2634,yes
+66,tiruchirappalli,Tiruchirappalli,Tamil Nadu,South,Tiruchirappalli,2610,yes
+67,ajmer,Ajmer,Rajasthan,North,Ajmer,2530,yes
+68,kaziranga,Kaziranga National Park,Assam,North-East,Kaziranga National Park,2480,yes
+69,kalimpong,Kalimpong,West Bengal,East,Kalimpong,2471,yes
+70,araku,Araku Valley,Andhra Pradesh,South,Araku Valley,2417,yes
+71,nainital,Nainital,Uttarakhand,North,Nainital,2329,yes
+72,jabalpur,Jabalpur,Madhya Pradesh,Central,Jabalpur,2327,yes
+73,varkala,Varkala,Kerala,South,Varkala,2297,yes
+74,pachmarhi,Pachmarhi,Madhya Pradesh,Central,Pachmarhi,2264,yes
+75,badami,Badami,Karnataka,South,Badami,2249,yes
+76,thekkady,Thekkady,Kerala,South,Thekkady,2247,yes
+77,pelling,Pelling,Sikkim,North-East,Pelling,2029,yes
+78,bikaner,Bikaner,Rajasthan,North,Bikaner,2008,yes
+79,mandu,Mandu,Madhya Pradesh,Central,Mandu,2007,yes
+80,rameswaram,Rameswaram,Tamil Nadu,South,Rameswaram,2003,yes
+81,dwarka,Dwarka,Gujarat,West,Dwarka,1948,yes
+82,kanha,Kanha National Park,Madhya Pradesh,Central,Kanha National Park,1925,yes
+83,chittorgarh,Chittorgarh,Rajasthan,North,Chittorgarh,1908,yes
+84,gulmarg,Gulmarg,Jammu and Kashmir,North,Gulmarg,1899,yes
+85,shirdi,Shirdi,Maharashtra,West,Shirdi,1880,yes
+86,rajgir,Rajgir,Bihar,East,Rajgir,1874,yes
+87,ranthambore,Ranthambore National Park,Rajasthan,North,Ranthambhore National Park,1870,yes
+88,cherrapunji,Cherrapunji,Meghalaya,North-East,Cherrapunji,1835,yes
+89,konark,Konark,Odisha,East,Konark,1825,yes
+90,tawang,Tawang,Arunachal Pradesh,North-East,Tawang,1823,yes
+91,bandhavgarh,Bandhavgarh National Park,Madhya Pradesh,Central,Bandhavgarh National Park,1814,yes
+92,pahalgam,Pahalgam,Jammu and Kashmir,North,Pahalgam,1797,yes
+93,diu,Diu,Dadra and Nagar Haveli and Daman and Diu,West,Diu,1797,yes
+94,coonoor,Coonoor,Tamil Nadu,South,Coonoor,1774,yes
+95,corbett,Corbett National Park,Uttarakhand,North,Jim Corbett National Park,1748,yes
+96,badrinath,Badrinath,Uttarakhand,North,Badrinath,1732,yes
+97,majuli,Majuli,Assam,North-East,Majuli,1719,yes
+98,kohima,Kohima,Nagaland,North-East,Kohima,1717,yes
+99,orchha,Orchha,Madhya Pradesh,Central,Orchha,1712,yes
+100,mountabu,Mount Abu,Rajasthan,North,Mount Abu,1683,yes
+101,alibag,Alibag,Maharashtra,West,Alibag,1658,no
+102,nalanda,Nalanda,Bihar,East,Nalanda,1646,no
+103,murudeshwar,Murudeshwar,Karnataka,South,Murdeshwar,1612,no
+104,alwar,Alwar,Rajasthan,North,Alwar,1595,no
+105,bhuj,Bhuj,Gujarat,West,Bhuj,1572,no
+106,bandipur,Bandipur National Park,Karnataka,South,Bandipur National Park,1536,no
+107,kullu,Kullu,Himachal Pradesh,North,Kullu,1531,no
+108,kanchipuram,Kanchipuram,Tamil Nadu,South,Kanchipuram,1520,no
+109,katra,Katra,Jammu and Kashmir,North,Katra,1463,no
+110,bundi,Bundi,Rajasthan,North,Bundi,1433,no
+111,chilika,Chilika Lake,Odisha,East,Chilika Lake,1350,no
+112,kedarnath,Kedarnath,Uttarakhand,North,Kedarnath,1333,no
+113,kaza,Kaza,Himachal Pradesh,North,Kaza,1247,no
+114,kumarakom,Kumarakom,Kerala,South,Kumarakom,1216,no
+115,pench,Pench National Park,Madhya Pradesh,Central,Pench National Park,1213,no
+116,neil,Neil Island,Andaman and Nicobar Islands,South,Neil Island,1140,no
+117,sanchi,Sanchi,Madhya Pradesh,Central,Sanchi,1119,no
+118,kumbhalgarh,Kumbhalgarh,Rajasthan,North,Kumbhalgarh,1055,no
+119,ziro,Ziro,Arunachal Pradesh,North-East,Ziro,943,no
+120,ranakpur,Ranakpur,Rajasthan,North,Ranakpur,932,no
+121,somnath,Somnath,Gujarat,West,Veraval,893,no
+122,auli,Auli,Uttarakhand,North,Auli,887,no
+123,bekal,Bekal,Kerala,South,Bekal,831,no
+124,sonamarg,Sonamarg,Jammu and Kashmir,North,Sonamarg,755,no
+125,maheshwar,Maheshwar,Madhya Pradesh,Central,Maheshwar,578,no
+126,lonavala,Lonavala,Maharashtra,West,Lonavala,556,no
+127,lachung,Lachung,Sikkim,North-East,Lachung,510,no

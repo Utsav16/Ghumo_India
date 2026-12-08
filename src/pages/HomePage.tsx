@@ -15,7 +15,35 @@ import { HeroMap } from '../components/HeroMap';
 import { JourneySteps } from '../components/JourneySteps';
 import { TourCards } from './ToursPage';
 
-export const REGION_TITLES: Record<RegionId, string> = { North: 'North India', West: 'West India', South: 'South India' };
+export const REGION_TITLES: Record<RegionId, string> = {
+  North: 'North India', West: 'West India', Central: 'Central India', East: 'East India', 'North-East': 'North-East India', South: 'South India',
+};
+
+/** How many of a region's destinations the home page shows before "Show all". */
+export const REGION_FIRST = 8;
+
+/** A region's destinations: the best-known first, the rest behind "Show all". */
+function RegionSection({ r, dests, month }: { r: RegionId; dests: Destination[]; month: number }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? dests : dests.slice(0, REGION_FIRST);
+  const id = 'region-' + r;
+  return (
+    <section aria-labelledby={id} className="home-section region-section">
+      <div className="section-head" data-reveal>
+        <h2 id={id}>{REGION_TITLES[r]}</h2>
+        <p className="muted">{dests.length} destinations</p>
+      </div>
+      <div className="photo-grid" id={id + '-grid'}>
+        {shown.map((d) => <DestPhotoCard key={d.id} d={d} month={month} />)}
+      </div>
+      {dests.length > REGION_FIRST && (
+        <button type="button" className="btn region-more" aria-expanded={all} aria-controls={id + '-grid'} onClick={() => setAll(!all)}>
+          <Icon name="chevron" className={all ? 'flip' : undefined} />{all ? 'Show fewer' : 'Show all ' + dests.length + ' in ' + REGION_TITLES[r]}
+        </button>
+      )}
+    </section>
+  );
+}
 
 export function currentMonth(): number {
   return new Date().getMonth() + 1;
@@ -222,7 +250,7 @@ export function HomePage() {
           <div className="section-head" data-reveal>
             <p className="kicker">Complete India tours</p>
             <h2 id="tours-h">All of India, or the best of it</h2>
-            <p className="muted">From two weeks to all 15 destinations, with a day-by-day plan. <a href="#/tours">See all tours</a></p>
+            <p className="muted">From two weeks to five, with a day-by-day plan. <a href="#/tours">See all tours</a></p>
           </div>
           <TourCards />
         </section>
@@ -256,14 +284,7 @@ export function HomePage() {
           </a>
         </section>
 
-        {regions.map((r) => (
-          <section key={r} aria-labelledby={'region-' + r} className="home-section">
-            <div className="section-head" data-reveal><h2 id={'region-' + r}>{REGION_TITLES[r]}</h2></div>
-            <div className="photo-grid">
-              {dests.filter((d) => d.region === r).map((d) => <DestPhotoCard key={d.id} d={d} month={month} />)}
-            </div>
-          </section>
-        ))}
+        {regions.map((r) => <RegionSection key={r} r={r} dests={dests.filter((d) => d.region === r)} month={month} />)}
 
         <footer className="site-foot">
           <div className="foot-cols">

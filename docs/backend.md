@@ -25,7 +25,7 @@ Ghumo India keeps two kinds of data, and they live in different places.
    - Tables: `plans` (city and dates per stop), conversations and their members, messages (live, through Supabase Realtime), meetup replies, blocks and reports.
    - The database itself enforces the women-only setting, blocking and simple rate limits.
 3. **Privacy page and "Delete my account".** Deleting needs the secret key, so it runs as a small Supabase Edge Function on the server, never in the browser.
-4. **All of India.** The DuckDB pipeline adds the new destinations to the static files and to the `destinations` table.
+4. **All of India.** The DuckDB pipeline adds the new destinations to the static files, and `supabase/migrations/20261208120000_more_destinations.sql` adds them to the `destinations` table (115 in all). A database test checks that the table and the app list the same destinations.
 
 ## How the app uses it (stage 1)
 - **Code:** `src/backend/`. `config.ts` decides whether this build has a backend, `auth.tsx` handles Google sign-in, `sync.tsx` keeps the data in step, and `rows.ts` holds the rules below as plain functions with unit tests.

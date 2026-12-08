@@ -22,9 +22,20 @@ CONFIG = ROOT / "pipeline" / "destinations.json"
 RAW = ROOT / "data" / "raw" / "photos"
 OUT = ROOT / "public" / "photos"
 USER_AGENT = "ghumo-data-pipeline/0.3 (personal travel prototype)"
-TITLES = {"alleppey": "Alappuzha", "coorg": "Kodagu district", "gokarna": "Gokarna, Karnataka"}
+TITLES = {"alleppey": "Alappuzha", "coorg": "Kodagu district", "gokarna": "Gokarna, Karnataka",
+          # the plain names are "may refer to" pages
+          "manali": "Manali, Himachal Pradesh", "bir": "Bir, Himachal Pradesh", "puri": "Puri (city)", "puducherry": "Pondicherry",
+          "diu": "Diu, India", "mandu": "Mandu, Madhya Pradesh"}
 # Use another article's lead photo where the destination's own is a map, a collage, or not suitable for a travel card.
-PHOTO_ARTICLE = {"delhi": "Humayun's Tomb", "goa": "Palolem Beach", "varanasi": "Dashashwamedh Ghat"}
+PHOTO_ARTICLE = {"delhi": "Humayun's Tomb", "goa": "Palolem Beach", "varanasi": "Dashashwamedh Ghat",
+                 # collages, maps, office parks and street scenes swapped for the place travellers come to see
+                 "mysuru": "Mysore Palace", "prayagraj": "Triveni Sangam", "warangal": "Thousand Pillar Temple", "mahabalipuram": "Shore Temple",
+                 "konark": "Konark Sun Temple", "diu": "Diu Fortress", "mandu": "Jahaz Mahal", "hyderabad": "Charminar",
+                 "kolkata": "Victoria Memorial, Kolkata", "bengaluru": "Bangalore Palace", "pune": "Shaniwar Wada", "guwahati": "Kamakhya Temple",
+                 "bhubaneswar": "Lingaraja Temple", "bhopal": "Taj-ul-Masajid", "patna": "Golghar", "kohima": "Kohima War Cemetery",
+                 "sundarbans": "Sundarbans National Park", "wayanad": "Chembra Peak", "nainital": "Naini Lake", "srinagar": "Dal Lake",
+                 "chennai": "Kapaleeshwarar Temple", "coimbatore": "Adiyogi Shiva statue", "mangaluru": "Kadri Manjunath Temple",
+                 "visakhapatnam": "Ramakrishna Beach"}
 WIDTH = 1000
 
 
@@ -46,7 +57,10 @@ def api(base, **params):
 
 
 def lead_image(title):
-    page = api("https://en.wikipedia.org/w/api.php", action="query", prop="pageimages", piprop="name", titles=title, redirects="1")
+    page = api("https://en.wikipedia.org/w/api.php", action="query", prop="pageimages|pageprops", piprop="name", ppprop="disambiguation",
+               titles=title, redirects="1")
+    if "disambiguation" in page["query"]["pages"][0].get("pageprops", {}):
+        return None  # a "may refer to" page has no photo of the place
     name = page["query"]["pages"][0].get("pageimage")
     return "File:" + name if name else None
 

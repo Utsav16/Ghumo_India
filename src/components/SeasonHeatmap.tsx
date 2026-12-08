@@ -7,11 +7,13 @@ import { bestMonths, MON, MONTHS, rating, RATING_LABEL, type Rating } from '../l
 const STEPS: Array<{ r: Rating; label: string }> = [
   { r: 'poor', label: 'Under 25%' }, { r: 'fair', label: '25–49%' }, { r: 'good', label: '50–74%' }, { r: 'best', label: '75% or more' },
 ];
-const NAME_W = 92, CELL = 22, GAP = 2, TOP = 18;
+const CELL = 22, GAP = 2, TOP = 18;
 
 export function SeasonHeatmap({ dests, regions, now }: { dests: Destination[]; regions: RegionId[]; now: number }) {
   const rows = regions.flatMap((r) => dests.filter((d) => d.region === r && d.months.length === 12));
   const [focus, setFocus] = useState<{ d: Destination; m: number } | { d: Destination; m: null } | null>(null);
+  // Room for the longest name (about 6 px a letter at this size), so "Thiruvananthapuram" fits.
+  const NAME_W = Math.max(92, 14 + 6.1 * Math.max(0, ...rows.map((d) => d.name.length)));
   const W = NAME_W + 12 * (CELL + GAP), H = TOP + rows.length * (CELL + GAP);
   let readout = 'Hover or tap a square to see a destination and month. Darker means more pleasant days.';
   if (focus && focus.m !== null) {

@@ -79,10 +79,8 @@ export function parseRequest(text: string, dests: Destination[], today: string):
   const notes: string[] = [];
   const has = (word: string) => new RegExp('\\b' + word.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(t);
   let picked = dests.filter((d) => has(d.name) || (d.aka && has(d.aka)) || has(d.id));
-  if (!picked.length) {
-    picked = dests.filter((d) => has(d.state));
-    if (picked.length) notes.push('You named a state, so the plan visits ' + picked.map((d) => d.name).join(', ') + ': change the cities if you like.');
-  }
+  const state = !picked.length;
+  if (state) picked = dests.filter((d) => has(d.state));
   if (!picked.length) return null;
   picked = picked.slice(0, 6);
 
@@ -94,8 +92,13 @@ export function parseRequest(text: string, dests: Destination[], today: string):
     nights = unit.startsWith('night') ? n : unit.startsWith('week') ? n * 7 - 1 : unit === 'fortnight' ? 13 : Math.max(1, n - 1);
     if (unit.startsWith('day') || unit.startsWith('week')) notes.push(n + ' ' + unit + ' means ' + nights + (nights === 1 ? ' night' : ' nights') + ' in the plan.');
   } else {
-    nights = Math.min(MAX_NIGHTS, picked.length * 3);
+    nights = Math.min(MAX_NIGHTS, (state ? Math.min(3, picked.length) : picked.length) * 3);
     notes.push('No length given, so the plan has ' + nights + ' nights: change it below.');
+  }
+  if (state) {
+    // A state can have ten cities: the best-known first, about 3 nights each (as travel guides suggest), up to 6.
+    picked = picked.slice(0, Math.max(1, Math.min(6, Math.round(nights / 3))));
+    notes.unshift('You named a state, so the plan visits ' + picked.map((d) => d.name).join(', ') + ': change the cities if you like.');
   }
   nights = Math.min(nights, picked.length * MAX_NIGHTS);
   const each = Math.floor(nights / picked.length), extra = nights - each * picked.length;

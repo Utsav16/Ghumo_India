@@ -39,13 +39,35 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
+/**
+ * The data file keeps each food article (text, link, photo) once, and dishes refer to it by title ("ref"), because a
+ * state's dishes repeat in each of its cities. This puts every dish back together, once, in place.
+ */
+export function expandFood(x: DataIndex): DataIndex {
+  const foods = x.foods;
+  if (!foods) return x;
+  const whole = <T extends object>(v: T | null): T | null => {
+    const r = v && (v as { ref?: unknown }).ref;
+    if (typeof r !== 'string' || !foods[r]) return v;
+    const { ref: _ref, ...rest } = v as T & { ref: string };
+    return { ...foods[r], ...rest } as T;
+  };
+  for (const d of x.destinations) {
+    if (!d.food) continue;
+    d.food = { cuisine: whole(d.food.cuisine), dishes: d.food.dishes.map((dish) => whole(dish)!) };
+  }
+  delete x.foods;
+  return x;
+}
+if (typeof window !== 'undefined' && window.GHUMO_INDEX) expandFood(window.GHUMO_INDEX);
+
 let indexPromise: Promise<DataIndex> | null = null;
 export function loadIndex(): Promise<DataIndex> {
   if (window.GHUMO_INDEX) return Promise.resolve(window.GHUMO_INDEX);
   if (!indexPromise) {
     indexPromise = loadScript('data/index.js').then(() => {
       if (!window.GHUMO_INDEX) throw new Error('The place data is missing. Run the data pipeline first.');
-      return window.GHUMO_INDEX;
+      return expandFood(window.GHUMO_INDEX);
     });
     indexPromise.catch(() => { indexPromise = null; });
   }

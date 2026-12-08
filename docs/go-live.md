@@ -69,8 +69,11 @@ Paste each of them only into the dashboard that asks for it.
    - **You:** test it with a second Google account.
 5. **Claude:** adds a privacy page and "Delete my account". These must exist before real people sign in.
 
-## E. All of India's places
-After your OK, Claude creates a Python `.venv`, installs DuckDB and downloads the India map extract. It then rebuilds the city files from that extract instead of the busy public Overpass servers.
+## E. All of India's places (done 8 December 2026: 115 destinations)
+1. **Claude:** picked the 100 cities foreign travellers read about most (Wikivoyage page views over 12 months, `pipeline/pick_cities.py`), and read their places from India's map file on this PC with DuckDB (`pipeline/osm_from_pbf.py`) instead of the busy public Overpass servers.
+2. **You:** run the fourth database file, so trips and saved places can use the new cities. In **SQL Editor → New query**, paste the whole of `supabase/migrations/20261208120000_more_destinations.sql` and **Run**. It should say "Success". Running it twice does no harm.
+   - Until you do, a signed-in traveller's trip with a new city stays on their device (the account shows "offline"); it saves by itself once the file has run.
+3. **Weather:** the free weather service allows about 36 cities a day, so the last ones arrive over about 3 days (`python -I -X utf8 pipeline/fetch_seasons.py`, then rebuild). Until then, those cities just don't show a "best months" chart.
 
 ## F. The AI planner ("Plan it for me"), on Gemini's free plan (about 15 minutes)
 Signed-out visitors, and anyone when the AI can't be reached, get Ghumo India's built-in rules instead. The site works either way.

@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import type { Destination } from '../data/types';
 import { INDIA_OUTLINE, toOutline } from '../data/indiaOutline';
 import { calm } from '../lib/motion';
+import { CLASSIC } from '../lib/tours';
 
 const ROUTE = ['delhi', 'agra', 'jaipur', 'udaipur', 'mumbai', 'goa', 'hampi', 'kochi'];
 const LABELS = new Set(['delhi', 'jaipur', 'varanasi', 'mumbai', 'goa', 'kochi', 'agra']);
@@ -37,14 +38,16 @@ export function HeroMap({ dests }: { dests: Destination[] }) {
   const O = INDIA_OUTLINE;
   return (
     <svg className={'hero-map' + (still ? ' is-still' : '')} viewBox={`-20 -10 ${O.width + 40} ${O.height + 20}`} role="img"
-      aria-label="Map of India with Ghumo India's 15 destinations and a plane flying a classic route from Delhi to Kochi">
+      aria-label={"Map of India with Ghumo India's " + dests.length + ' destinations and a plane flying a classic route from Delhi to Kochi'}>
       <path className="hm-land" d={O.path} />
       <path className="hm-route-base" d={route} />
       <path id="hero-route" className="hm-route" d={route} pathLength={1000} strokeDasharray="1000">
         {/* Drawn behind the plane, on the same clock, so the line always ends at the plane. */}
         {!still && <animate attributeName="stroke-dashoffset" values="1000;0" dur="9s" repeatCount="indefinite" />}
       </path>
-      {pts.map((p, i) => (
+      {/* The classic 15 pulse; the other destinations are small dots, so the map stays calm with a hundred of them. */}
+      {pts.filter((p) => !CLASSIC.has(p.d.id)).map((p) => <circle key={p.d.id} className="hm-dot hm-dot-sm" cx={p.x} cy={p.y} r={2.6} />)}
+      {pts.filter((p) => CLASSIC.has(p.d.id)).map((p, i) => (
         <g key={p.d.id} className="hm-city" data-i={i % 8}>
           <circle className="hm-pulse" cx={p.x} cy={p.y} r={9} />
           <circle className="hm-dot" cx={p.x} cy={p.y} r={5} />

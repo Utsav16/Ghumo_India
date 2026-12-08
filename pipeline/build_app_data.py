@@ -629,7 +629,7 @@ def food_story(dest_id, food_config):
         a = article(d.get("wiki", []))
         if not a and not d.get("text"):
             continue
-        item = {"name": d["name"], "meal": d["meal"], "text": d.get("text") or a["extract"]}
+        item = {"name": d["name"], "meal": d["meal"], "text": d.get("text") or a["extract"], "_plain": not d.get("text")}
         if a:
             item.update(title=a["title"], url=a["url"], photo=a.get("photo"))
         if d.get("wv"):
@@ -641,8 +641,33 @@ def food_story(dest_id, food_config):
             if a and a.get("season"):
                 item["season"] = a["season"]
         dishes.append({k: v for k, v in item.items() if v})
-    return {"cuisine": {"title": cuisine["title"], "text": cuisine["extract"], "url": cuisine["url"], "photo": cuisine.get("photo")} if cuisine else None,
-            "dishes": dishes}
+    return {"cuisine": {"title": cuisine["title"], "text": cuisine["extract"], "url": cuisine["url"], "photo": cuisine.get("photo"), "_plain": True}
+            if cuisine else None, "dishes": dishes}
+
+
+def share_food(dests):
+    """A state's dishes and cuisine repeat in each of its cities, so each Wikipedia article's text, link and photo is kept
+    once, in "foods", and the cities refer to it by title ("ref"). The app puts them back together when it starts
+    (expandFood in src/data/catalog.ts). A dish described in the city's own words stays in full."""
+    foods = {}
+
+    def ref(item):
+        if not item:
+            return item
+        plain = item.pop("_plain", False)
+        if not plain or not item.get("title"):
+            return item
+        body = {k: item[k] for k in ("title", "text", "url", "photo") if k in item}
+        if foods.setdefault(item["title"], body) != body:
+            return item
+        return {**{k: v for k, v in item.items() if k not in body}, "ref": item["title"]}
+
+    for d in dests:
+        f = d.get("food")
+        if f:
+            f["cuisine"] = ref(f["cuisine"])
+            f["dishes"] = [ref(x) for x in f["dishes"]]
+    return foods
 
 
 RAW_PHOTOS = ROOT / "data" / "raw" / "photos"
@@ -789,10 +814,11 @@ def main():
         index_dests[-1]["photo"] = photo_for(d)
         index_dests[-1]["food"] = food_story(d["id"], food_config)
         summary.append((d["id"], counts, helpc, len(services), bool(tips), best_months_text(months), target.stat().st_size))
+    foods = share_food(index_dests)
     (OUT / "index.js").write_text(
         header + "// Weather by Open-Meteo.com (CC BY 4.0); traveller interest from Wikimedia page views.\n" +
         "// History: Wikipedia contributors, CC BY-SA 4.0, shortened.\n" +
-        "window.GHUMO_INDEX = " + json.dumps({"generated": generated, "regions": config["regions"], "destinations": index_dests},
+        "window.GHUMO_INDEX = " + json.dumps({"generated": generated, "regions": config["regions"], "foods": foods, "destinations": index_dests},
                                                        ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
     PROCESSED.mkdir(parents=True, exist_ok=True)

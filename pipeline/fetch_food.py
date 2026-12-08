@@ -80,12 +80,13 @@ def pages(titles):
     found = {}
     for i in range(0, len(titles), 20):
         batch = titles[i:i + 20]
-        data = api("https://en.wikipedia.org/w/api.php", action="query", prop="extracts|pageimages|info", exintro="1", explaintext="1",
-                   exlimit="20", piprop="name", inprop="url", redirects="1", titles="|".join(batch))
+        data = api("https://en.wikipedia.org/w/api.php", action="query", prop="extracts|pageimages|info|pageprops", exintro="1", explaintext="1",
+                   exlimit="20", piprop="name", inprop="url", ppprop="disambiguation", redirects="1", titles="|".join(batch))
         q = data["query"]
         alias = {r["from"]: r["to"] for r in q.get("redirects", [])}
         alias.update({n["from"]: n["to"] for n in q.get("normalized", [])})
-        by_title = {p["title"]: p for p in q["pages"] if not p.get("missing")}
+        # A "may refer to" page is not about the dish: treat it as not found.
+        by_title = {p["title"]: p for p in q["pages"] if not p.get("missing") and "disambiguation" not in p.get("pageprops", {})}
         for t in batch:
             target = t
             for _ in range(3):

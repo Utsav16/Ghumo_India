@@ -29,6 +29,16 @@ describe('the built-in rules', () => {
     expect(r.interests).toEqual(expect.arrayContaining(['heritage', 'food']));
   });
 
+  it('give a state about 3 nights a city, the best-known first, and name only the cities in the plan', () => {
+    const RAJ = ['jaipur', 'udaipur', 'jodhpur', 'jaisalmer', 'pushkar', 'ajmer', 'bikaner', 'chittorgarh', 'ranthambore', 'mountabu'].map((id) => D(id, id[0].toUpperCase() + id.slice(1), 'Rajasthan'));
+    const week = parseRequest('A week in Rajasthan', RAJ, TODAY)!;
+    expect(week.stops).toEqual([{ dest: 'jaipur', nights: 3 }, { dest: 'udaipur', nights: 3 }]);
+    expect(week.notes[0]).toBe('You named a state, so the plan visits Jaipur, Udaipur: change the cities if you like.');
+    expect(parseRequest('Rajasthan please', RAJ, TODAY)!.stops.map((s) => s.nights)).toEqual([3, 3, 3]);
+    expect(parseRequest('Rajasthan for three weeks', RAJ, TODAY)!.stops).toHaveLength(6);
+    expect(parseRequest('2 days in Rajasthan', RAJ, TODAY)!.stops).toEqual([{ dest: 'jaipur', nights: 1 }]);
+  });
+
   it('read an exact start date, other names, and budgets in rupees only', () => {
     const r = parseRequest('Alappuzha and Kochi from 12 feb, 5 nights, family of 4, ₹80,000', DESTS, TODAY)!;
     expect(r.stops.map((s) => s.dest)).toEqual(['kochi', 'alleppey']);

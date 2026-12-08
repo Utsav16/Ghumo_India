@@ -1,5 +1,5 @@
 {
-  "regions": ["North", "West", "South"],
+  "regions": ["North", "West", "Central", "East", "North-East", "South"],
   "destinations": [
     {
       "id": "delhi", "name": "Delhi", "local": "दिल्ली", "lang": "hi", "state": "Delhi", "region": "North",
@@ -52,29 +52,529 @@
       "blurb": "An old spice port: Chinese fishing nets, colonial Fort Kochi, Jew Town and Kathakali."
     },
     {
-      "id": "alleppey", "name": "Alleppey", "local": "ആലപ്പുഴ", "lang": "ml", "aka": "Alappuzha", "state": "Kerala", "region": "South",
-      "hub": "Alappuzha", "lat": 9.4981, "lon": 76.3388, "radius_km": 20, "wikivoyage": "Alappuzha",
+      "id": "alleppey", "name": "Alleppey", "local": "ആലപ്പുഴ", "lang": "ml", "aka": "Alappuzha", "state": "Kerala",
+      "region": "South", "hub": "Alappuzha", "lat": 9.4981, "lon": 76.3388, "radius_km": 20, "wikivoyage": "Alappuzha",
       "blurb": "Kerala's backwaters: houseboats, canals, paddy fields and quiet beaches."
     },
     {
-      "id": "hampi", "name": "Hampi", "local": "ಹಂಪಿ", "lang": "kn", "aka": "Vijayanagara", "state": "Karnataka", "region": "South",
-      "hub": "Hampi", "lat": 15.335, "lon": 76.46, "radius_km": 25, "area_iso": "IN-KA", "wikivoyage": "Hampi",
+      "id": "hampi", "name": "Hampi", "local": "ಹಂಪಿ", "lang": "kn", "aka": "Vijayanagara", "state": "Karnataka",
+      "region": "South", "hub": "Hampi", "lat": 15.335, "lon": 76.46, "radius_km": 25, "area_iso": "IN-KA", "wikivoyage": "Hampi",
       "blurb": "Ruins of the Vijayanagara capital among giant boulders, a UNESCO World Heritage Site."
     },
     {
-      "id": "coorg", "name": "Coorg", "local": "ಕೊಡಗು", "lang": "kn", "aka": "Kodagu", "state": "Karnataka", "region": "South",
-      "hub": "Madikeri", "lat": 12.4244, "lon": 75.7382, "radius_km": 60, "area_iso": "IN-KA", "wikivoyage": "Kodagu",
+      "id": "coorg", "name": "Coorg", "local": "ಕೊಡಗು", "lang": "kn", "aka": "Kodagu", "state": "Karnataka",
+      "region": "South", "hub": "Madikeri", "lat": 12.4244, "lon": 75.7382, "radius_km": 60, "area_iso": "IN-KA", "wikivoyage": "Kodagu",
       "blurb": "Coffee estates, misty hills, waterfalls and homestays."
     },
     {
-      "id": "chikmagalur", "name": "Chikmagalur", "local": "ಚಿಕ್ಕಮಗಳೂರು", "lang": "kn", "aka": "Chikkamagaluru", "state": "Karnataka", "region": "South",
-      "hub": "Chikkamagaluru", "lat": 13.3161, "lon": 75.772, "radius_km": 60, "area_iso": "IN-KA", "wikivoyage": "Chikmagalur",
+      "id": "chikmagalur", "name": "Chikmagalur", "local": "ಚಿಕ್ಕಮಗಳೂರು", "lang": "kn", "aka": "Chikkamagaluru", "state": "Karnataka",
+      "region": "South", "hub": "Chikkamagaluru", "lat": 13.3161, "lon": 75.772, "radius_km": 60, "area_iso": "IN-KA", "wikivoyage": "Chikmagalur",
       "blurb": "Karnataka's highest peaks, coffee country and Western Ghats treks."
     },
     {
       "id": "gokarna", "name": "Gokarna", "local": "ಗೋಕರ್ಣ", "lang": "kn", "state": "Karnataka", "region": "South",
       "hub": "Gokarna", "lat": 14.5479, "lon": 74.3188, "radius_km": 35, "area_iso": "IN-KA", "wikivoyage": "Gokarna",
       "blurb": "Temple town with quiet beaches and cliff-top coastal walks."
+    },
+    {
+      "id": "kolkata", "name": "Kolkata", "local": "কলকাতা", "lang": "bn", "state": "West Bengal", "region": "East",
+      "hub": "Esplanade", "lat": 22.5727, "lon": 88.3639, "radius_km": 15, "wikivoyage": "Kolkata",
+      "blurb": "Colonial grandeur, the Howrah Bridge, sweets, books and the arts."
+    },
+    {
+      "id": "hyderabad", "name": "Hyderabad", "local": "హైదరాబాద్", "lang": "te", "state": "Telangana", "region": "South",
+      "hub": "Charminar", "lat": 17.366, "lon": 78.476, "radius_km": 15, "wikivoyage": "Hyderabad",
+      "blurb": "The Charminar, Golconda Fort and India's most famous biryani."
+    },
+    {
+      "id": "chennai", "name": "Chennai", "local": "சென்னை", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Egmore", "lat": 13.0839, "lon": 80.27, "radius_km": 15, "wikivoyage": "Chennai",
+      "blurb": "Marina Beach, Mylapore's temple, and the music and food of the south."
+    },
+    {
+      "id": "manali", "name": "Manali", "local": "मनाली", "lang": "hi", "state": "Himachal Pradesh", "region": "North",
+      "hub": "Mall Road", "lat": 32.2432, "lon": 77.1892, "radius_km": 12, "wikivoyage": "Manali",
+      "blurb": "Snow peaks, apple orchards, old temples and the roads to Rohtang and Spiti."
+    },
+    {
+      "id": "dehradun", "name": "Dehradun", "local": "देहरादून", "lang": "hi", "state": "Uttarakhand", "region": "North",
+      "hub": "Clock Tower", "lat": 30.3229, "lon": 78.0317, "radius_km": 12, "wikivoyage": "Dehradun",
+      "blurb": "Uttarakhand's capital below Mussoorie, with the Forest Research Institute."
+    },
+    {
+      "id": "pune", "name": "Pune", "local": "पुणे", "lang": "mr", "state": "Maharashtra", "region": "West",
+      "hub": "Shivajinagar", "lat": 18.5203, "lon": 73.8567, "radius_km": 15, "wikivoyage": "Pune",
+      "blurb": "Peshwa palaces, the Osho resort and the Western Ghats on the doorstep."
+    },
+    {
+      "id": "mysuru", "name": "Mysuru", "local": "ಮೈಸೂರು", "lang": "kn", "state": "Karnataka", "region": "South",
+      "hub": "Mysore Palace", "lat": 12.3, "lon": 76.65, "radius_km": 10, "wikivoyage": "Mysore",
+      "blurb": "The lit-up Mysore Palace, Dasara, and the Devaraja market."
+    },
+    {
+      "id": "visakhapatnam", "name": "Visakhapatnam", "local": "విశాఖపట్నం", "lang": "te", "state": "Andhra Pradesh", "region": "South",
+      "hub": "RK Beach", "lat": 17.6939, "lon": 83.2922, "radius_km": 14, "wikivoyage": "Visakhapatnam",
+      "blurb": "Beaches, a submarine museum, and the Araku hills nearby."
+    },
+    {
+      "id": "amritsar", "name": "Amritsar", "local": "ਅੰਮ੍ਰਿਤਸਰ", "lang": "pa", "state": "Punjab", "region": "North",
+      "hub": "Golden Temple", "lat": 31.6341, "lon": 74.8737, "radius_km": 10, "wikivoyage": "Amritsar",
+      "blurb": "The Golden Temple, the Wagah border ceremony and Punjab's richest food."
+    },
+    {
+      "id": "ahmedabad", "name": "Ahmedabad", "local": "અમદાવાદ", "lang": "gu", "state": "Gujarat", "region": "West",
+      "hub": "Bhadra Fort", "lat": 23.0262, "lon": 72.5795, "radius_km": 15, "wikivoyage": "Ahmedabad",
+      "blurb": "A UNESCO heritage city: stepwells, old pols, Gandhi's ashram and street food."
+    },
+    {
+      "id": "ooty", "name": "Ooty", "local": "ஊட்டி", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Charing Cross", "lat": 11.4118, "lon": 76.6959, "radius_km": 10, "wikivoyage": "Ooty",
+      "blurb": "A Nilgiri hill station of tea estates and the mountain railway."
+    },
+    {
+      "id": "darjeeling", "name": "Darjeeling", "local": "দার্জিলিং", "lang": "bn", "state": "West Bengal", "region": "East",
+      "hub": "Chowrasta", "lat": 27.05, "lon": 88.2667, "radius_km": 8, "wikivoyage": "Darjeeling",
+      "blurb": "Tea gardens, the toy train and sunrise over Kanchenjunga."
+    },
+    {
+      "id": "puducherry", "name": "Puducherry", "local": "புதுச்சேரி", "lang": "ta", "state": "Puducherry", "region": "South",
+      "hub": "White Town", "lat": 11.93, "lon": 79.83, "radius_km": 8, "wikivoyage": "Pondicherry",
+      "blurb": "French-quarter streets, cafés, and the Auroville community nearby."
+    },
+    {
+      "id": "thiruvananthapuram", "name": "Thiruvananthapuram", "local": "തിരുവനന്തപുരം", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "East Fort", "lat": 8.5241, "lon": 76.9366, "radius_km": 10, "wikivoyage": "Thiruvananthapuram",
+      "blurb": "Kerala's capital: palaces, museums and the Padmanabhaswamy Temple."
+    },
+    {
+      "id": "lucknow", "name": "Lucknow", "local": "लखनऊ", "lang": "hi", "state": "Uttar Pradesh", "region": "North",
+      "hub": "Hazratganj", "lat": 26.85, "lon": 80.92, "radius_km": 12, "wikivoyage": "Lucknow",
+      "blurb": "Nawabi Lucknow: the Imambaras, kebabs and the finest chikan embroidery."
+    },
+    {
+      "id": "munnar", "name": "Munnar", "local": "മൂന്നാർ", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "Munnar town", "lat": 10.0892, "lon": 77.0597, "radius_km": 12, "wikivoyage": "Munnar",
+      "blurb": "Rolling tea estates in the Western Ghats."
+    },
+    {
+      "id": "aurangabad", "name": "Aurangabad", "local": "औरंगाबाद शहर", "lang": "mr", "state": "Maharashtra", "region": "West",
+      "hub": "Aurangabad", "lat": 19.88, "lon": 75.32, "radius_km": 35, "wikivoyage": "Aurangabad",
+      "blurb": "The base for the Ellora caves (and Ajanta, 100 km), with Bibi Ka Maqbara in town."
+    },
+    {
+      "id": "puri", "name": "Puri", "local": "ପୁରୀ", "lang": "or", "state": "Odisha", "region": "East",
+      "hub": "Jagannath Temple", "lat": 19.8, "lon": 85.8167, "radius_km": 8, "wikivoyage": "Puri",
+      "blurb": "The Jagannath temple, the Rath Yatra and a long beach."
+    },
+    {
+      "id": "mangaluru", "name": "Mangaluru", "local": "ಮಂಗಳೂರು", "lang": "kn", "state": "Karnataka", "region": "South",
+      "hub": "Hampankatta", "lat": 12.8717, "lon": 74.8425, "radius_km": 10, "wikivoyage": "Mangalore",
+      "blurb": "A coastal city of temples, beaches and fish curry."
+    },
+    {
+      "id": "coimbatore", "name": "Coimbatore", "local": "கோயம்புத்தூர்", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Gandhipuram", "lat": 11, "lon": 76.9667, "radius_km": 12, "wikivoyage": "Coimbatore",
+      "blurb": "The gateway to the Nilgiris, near the Isha yoga centre."
+    },
+    {
+      "id": "shimla", "name": "Shimla", "local": "शिमला", "lang": "hi", "state": "Himachal Pradesh", "region": "North",
+      "hub": "The Ridge", "lat": 31.1041, "lon": 77.171, "radius_km": 10, "wikivoyage": "Shimla",
+      "blurb": "The old summer capital of British India: the Ridge, Mall Road and the toy train."
+    },
+    {
+      "id": "leh", "name": "Leh", "local": "लेह", "lang": "hi", "state": "Ladakh", "region": "North",
+      "hub": "Leh Main Bazaar", "lat": 34.1667, "lon": 77.5833, "radius_km": 15, "wikivoyage": "Leh",
+      "blurb": "High-desert Ladakh: monasteries, Pangong Lake and passes over 5,000 m."
+    },
+    {
+      "id": "madurai", "name": "Madurai", "local": "மதுரை", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Meenakshi Temple", "lat": 9.9256, "lon": 78.1142, "radius_km": 10, "wikivoyage": "Madurai",
+      "blurb": "The great Meenakshi Temple, at the heart of Tamil culture."
+    },
+    {
+      "id": "kozhikode", "name": "Kozhikode", "local": "കോഴിക്കോട്", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "Mananchira", "lat": 11.25, "lon": 75.77, "radius_km": 10, "wikivoyage": "Kozhikode",
+      "blurb": "Spice-trade history, beaches and Malabar biryani."
+    },
+    {
+      "id": "bhubaneswar", "name": "Bhubaneswar", "local": "ଭୁବନେଶ୍ୱର", "lang": "or", "state": "Odisha", "region": "East",
+      "hub": "Old Town", "lat": 20.27, "lon": 85.84, "radius_km": 12, "wikivoyage": "Bhubaneswar",
+      "blurb": "The temple city: hundreds of carved temples, and Odisha's crafts."
+    },
+    {
+      "id": "nashik", "name": "Nashik", "local": "नाशिक", "lang": "mr", "state": "Maharashtra", "region": "West",
+      "hub": "Panchavati", "lat": 20, "lon": 73.78, "radius_km": 12, "wikivoyage": "Nashik",
+      "blurb": "India's wine country, and holy ghats on the Godavari."
+    },
+    {
+      "id": "guwahati", "name": "Guwahati", "local": "গুৱাহাটী", "lang": "as", "state": "Assam", "region": "North-East",
+      "hub": "Pan Bazaar", "lat": 26.1833, "lon": 91.7333, "radius_km": 12, "wikivoyage": "Guwahati",
+      "blurb": "The gateway to the north-east, on the Brahmaputra, with the Kamakhya temple."
+    },
+    {
+      "id": "chandigarh", "name": "Chandigarh", "local": "चण्डीगढ़", "lang": "hi", "state": "Chandigarh", "region": "North",
+      "hub": "Sector 17", "lat": 30.7202, "lon": 76.767, "radius_km": 10, "wikivoyage": "Chandigarh",
+      "blurb": "Le Corbusier's planned city, with the Rock Garden and Sukhna Lake."
+    },
+    {
+      "id": "prayagraj", "name": "Prayagraj", "local": "प्रयागराज", "lang": "hi", "state": "Uttar Pradesh", "region": "North",
+      "hub": "Triveni Sangam", "lat": 25.4441, "lon": 81.8445, "radius_km": 10, "wikivoyage": "Prayagraj",
+      "blurb": "Where the Ganges and Yamuna meet: the Sangam, and the Kumbh Mela."
+    },
+    {
+      "id": "mcleodganj", "name": "McLeod Ganj", "local": "धर्मशाला, हिमाचल प्रदेश", "lang": "hi", "state": "Himachal Pradesh", "region": "North",
+      "hub": "Main Square", "lat": 32.2356, "lon": 76.3272, "radius_km": 8, "wikivoyage": "Dharamsala",
+      "blurb": "Home of the Dalai Lama: Tibetan monasteries, momos and treks above Dharamshala."
+    },
+    {
+      "id": "patna", "name": "Patna", "local": "पटना", "lang": "hi", "state": "Bihar", "region": "East",
+      "hub": "Gandhi Maidan", "lat": 25.61, "lon": 85.1414, "radius_km": 12, "wikivoyage": "Patna",
+      "blurb": "Bihar's capital on the Ganges, with Golghar and the Bihar Museum."
+    },
+    {
+      "id": "sundarbans", "name": "Sundarbans", "local": "সুন্দরবন জাতীয় উদ্যান", "lang": "bn", "state": "West Bengal", "region": "East",
+      "hub": "Gosaba", "lat": 21.945, "lon": 88.8958, "radius_km": 30, "wikivoyage": "Sundarbans National Park",
+      "blurb": "Mangrove creeks by boat, home of the Bengal tiger."
+    },
+    {
+      "id": "santiniketan", "name": "Santiniketan", "local": "শান্তিনিকেতন", "lang": "bn", "state": "West Bengal", "region": "East",
+      "hub": "Visva-Bharati", "lat": 23.6833, "lon": 87.6833, "radius_km": 6, "wikivoyage": "Santiniketan",
+      "blurb": "Tagore's university town, with its Poush Mela fair."
+    },
+    {
+      "id": "bodhgaya", "name": "Bodh Gaya", "local": "बोधगया", "lang": "hi", "state": "Bihar", "region": "East",
+      "hub": "Mahabodhi Temple", "lat": 24.6951, "lon": 84.9913, "radius_km": 6, "wikivoyage": "Bodh Gaya",
+      "blurb": "Where the Buddha found enlightenment: the Mahabodhi Temple and monasteries."
+    },
+    {
+      "id": "wayanad", "name": "Wayanad", "local": "വയനാട് ജില്ല", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "Kalpetta", "lat": 11.61, "lon": 76.08, "radius_km": 25, "wikivoyage": "Wayanad",
+      "blurb": "Misty hills, spice farms, wildlife and caves with ancient carvings."
+    },
+    {
+      "id": "indore", "name": "Indore", "local": "इंदौर", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Rajwada", "lat": 22.7253, "lon": 75.8655, "radius_km": 12, "wikivoyage": "Indore",
+      "blurb": "India's street-food capital, with the Sarafa night market."
+    },
+    {
+      "id": "bengaluru", "name": "Bengaluru", "local": "ಬೆಂಗಳೂರು", "lang": "kn", "state": "Karnataka", "region": "South",
+      "hub": "MG Road", "lat": 12.9766, "lon": 77.6001, "radius_km": 15, "wikivoyage": "Bengaluru",
+      "blurb": "India's tech capital: gardens, breweries and the food of Karnataka."
+    },
+    {
+      "id": "mahabaleshwar", "name": "Mahabaleshwar", "local": "महाबळेश्वर", "lang": "mr", "state": "Maharashtra", "region": "West",
+      "hub": "Mahabaleshwar market", "lat": 17.9167, "lon": 73.6667, "radius_km": 8, "wikivoyage": "Mahabaleshwar",
+      "blurb": "Strawberry farms and viewpoints over the Western Ghats."
+    },
+    {
+      "id": "gangtok", "name": "Gangtok", "local": "गान्तोक", "lang": "ne", "state": "Sikkim", "region": "North-East",
+      "hub": "MG Marg", "lat": 27.33, "lon": 88.62, "radius_km": 10, "wikivoyage": "Gangtok",
+      "blurb": "Sikkim's capital: monasteries, Kanchenjunga views and MG Marg."
+    },
+    {
+      "id": "bir", "name": "Bir", "local": "बीर, हिमाचल प्रदेश", "lang": "hi", "state": "Himachal Pradesh", "region": "North",
+      "hub": "Bir Tibetan Colony", "lat": 32.0442, "lon": 76.7258, "radius_km": 8, "wikivoyage": "Bir",
+      "blurb": "Paragliding over the Kangra valley from one of the world's best sites."
+    },
+    {
+      "id": "srinagar", "name": "Srinagar", "local": "سری نگر", "lang": "ur", "state": "Jammu and Kashmir", "region": "North",
+      "hub": "Dal Lake", "lat": 34.09, "lon": 74.79, "radius_km": 12, "wikivoyage": "Srinagar",
+      "blurb": "Houseboats on Dal Lake, Mughal gardens and the old city's shrines."
+    },
+    {
+      "id": "portblair", "name": "Port Blair", "local": "श्री विजयपुरम", "lang": "hi", "state": "Andaman and Nicobar Islands", "region": "South",
+      "hub": "Aberdeen Bazaar", "lat": 11.6683, "lon": 92.7378, "radius_km": 8, "wikivoyage": "Port Blair",
+      "blurb": "The Andamans' capital: the Cellular Jail, and boats to the islands."
+    },
+    {
+      "id": "vadodara", "name": "Vadodara", "local": "વડોદરા", "lang": "gu", "state": "Gujarat", "region": "West",
+      "hub": "Laxmi Vilas Palace", "lat": 22.2976, "lon": 73.1993, "radius_km": 12, "wikivoyage": "Vadodara",
+      "blurb": "A palace city, near the UNESCO site of Champaner-Pavagadh."
+    },
+    {
+      "id": "kodaikanal", "name": "Kodaikanal", "local": "கொடைக்கானல்", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Kodai Lake", "lat": 10.2333, "lon": 77.4833, "radius_km": 8, "wikivoyage": "Kodaikanal",
+      "blurb": "A misty lake town in the Palani hills."
+    },
+    {
+      "id": "khajuraho", "name": "Khajuraho", "local": "खजुराहो", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Western Group of Temples", "lat": 24.85, "lon": 79.9333, "radius_km": 8, "wikivoyage": "Khajuraho",
+      "blurb": "Thousand-year-old temples famous for their carvings."
+    },
+    {
+      "id": "haridwar", "name": "Haridwar", "local": "हरिद्वार", "lang": "hi", "state": "Uttarakhand", "region": "North",
+      "hub": "Har Ki Pauri", "lat": 29.956, "lon": 78.17, "radius_km": 8, "wikivoyage": "Haridwar",
+      "blurb": "The evening Ganga aarti at Har Ki Pauri, in one of Hinduism's holiest towns."
+    },
+    {
+      "id": "shillong", "name": "Shillong", "local": "", "lang": "en", "state": "Meghalaya", "region": "North-East",
+      "hub": "Police Bazaar", "lat": 25.5744, "lon": 91.8789, "radius_km": 10, "wikivoyage": "Shillong",
+      "blurb": "Pine hills, waterfalls and the music scene of Meghalaya's capital."
+    },
+    {
+      "id": "udupi", "name": "Udupi", "local": "ಉಡುಪಿ", "lang": "kn", "state": "Karnataka", "region": "South",
+      "hub": "Krishna Temple", "lat": 13.34, "lon": 74.75, "radius_km": 8, "wikivoyage": "Udupi",
+      "blurb": "The Krishna temple, the home of masala dosa, and Malpe beach."
+    },
+    {
+      "id": "ujjain", "name": "Ujjain", "local": "उज्जैन", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Mahakaleshwar Temple", "lat": 23.1828, "lon": 75.7772, "radius_km": 8, "wikivoyage": "Ujjain",
+      "blurb": "One of India's seven holy cities, around the Mahakaleshwar temple."
+    },
+    {
+      "id": "tirupati", "name": "Tirupati", "local": "తిరుపతి", "lang": "te", "state": "Andhra Pradesh", "region": "South",
+      "hub": "Tirupati", "lat": 13.65, "lon": 79.42, "radius_km": 15, "wikivoyage": "Tirupati",
+      "blurb": "The gateway to Tirumala, one of the world's most visited temples."
+    },
+    {
+      "id": "havelock", "name": "Havelock Island", "local": "हैवलॉक द्वीप", "lang": "hi", "state": "Andaman and Nicobar Islands", "region": "South",
+      "hub": "Havelock jetty", "lat": 11.9667, "lon": 93, "radius_km": 10, "wikivoyage": "Havelock Island",
+      "blurb": "White-sand beaches and diving in the Andaman Sea."
+    },
+    {
+      "id": "bhopal", "name": "Bhopal", "local": "भोपाल", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Upper Lake", "lat": 23.25, "lon": 77.4167, "radius_km": 12, "wikivoyage": "Bhopal",
+      "blurb": "The city of lakes, close to the ancient stupas of Sanchi."
+    },
+    {
+      "id": "jaisalmer", "name": "Jaisalmer", "local": "जैसलमेर", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Jaisalmer Fort", "lat": 26.9167, "lon": 70.9167, "radius_km": 10, "wikivoyage": "Jaisalmer",
+      "blurb": "A golden sandstone fort that people still live in, and camel trips into the Thar."
+    },
+    {
+      "id": "warangal", "name": "Warangal", "local": "హన్మకొండ జిల్లా", "lang": "te", "state": "Telangana", "region": "South",
+      "hub": "Warangal Fort", "lat": 17.9689, "lon": 79.5941, "radius_km": 10, "wikivoyage": "Warangal",
+      "blurb": "Kakatiya temples, and the UNESCO Ramappa temple nearby."
+    },
+    {
+      "id": "matheran", "name": "Matheran", "local": "माथेरान", "lang": "mr", "state": "Maharashtra", "region": "West",
+      "hub": "Matheran market", "lat": 18.9866, "lon": 73.2679, "radius_km": 6, "wikivoyage": "Matheran",
+      "blurb": "A car-free hill station reached by a toy train."
+    },
+    {
+      "id": "jammu", "name": "Jammu", "local": "जम्मू", "lang": "hi", "state": "Jammu and Kashmir", "region": "North",
+      "hub": "Raghunath Bazaar", "lat": 32.71, "lon": 74.86, "radius_km": 10, "wikivoyage": "Jammu",
+      "blurb": "The city of temples, and the way to Vaishno Devi."
+    },
+    {
+      "id": "ayodhya", "name": "Ayodhya", "local": "अयोध्या", "lang": "hi", "state": "Uttar Pradesh", "region": "North",
+      "hub": "Ram Mandir", "lat": 26.8, "lon": 82.2, "radius_km": 8, "wikivoyage": "Ayodhya",
+      "blurb": "The new Ram Mandir and the ghats of the Sarayu river."
+    },
+    {
+      "id": "gwalior", "name": "Gwalior", "local": "ग्वालियर", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Gwalior Fort", "lat": 26.215, "lon": 78.1931, "radius_km": 10, "wikivoyage": "Gwalior",
+      "blurb": "A great hill fort, a palace museum and Tansen's music festival."
+    },
+    {
+      "id": "mathura", "name": "Mathura", "local": "मथुरा", "lang": "hi", "state": "Uttar Pradesh", "region": "North",
+      "hub": "Krishna Janmabhoomi", "lat": 27.4833, "lon": 77.6833, "radius_km": 14, "wikivoyage": "Mathura",
+      "blurb": "Krishna's birthplace, with Vrindavan's temples next door; wild at Holi."
+    },
+    {
+      "id": "mahabalipuram", "name": "Mahabalipuram", "local": "மாமல்லபுரம்", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Shore Temple", "lat": 12.6197, "lon": 80.1944, "radius_km": 6, "wikivoyage": "Mamallapuram",
+      "blurb": "Seventh-century stone temples by the sea."
+    },
+    {
+      "id": "mussoorie", "name": "Mussoorie", "local": "मसूरी", "lang": "hi", "state": "Uttarakhand", "region": "North",
+      "hub": "Mall Road", "lat": 30.45, "lon": 78.08, "radius_km": 8, "wikivoyage": "Mussoorie",
+      "blurb": "The 'Queen of the Hills': walks, Himalayan views and colonial-era cafés."
+    },
+    {
+      "id": "kanyakumari", "name": "Kanyakumari", "local": "கன்னியாகுமரி", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Vivekananda Rock", "lat": 8.0833, "lon": 77.55, "radius_km": 6, "wikivoyage": "Kanyakumari",
+      "blurb": "India's southern tip, where three seas meet at sunrise and sunset."
+    },
+    {
+      "id": "kovalam", "name": "Kovalam", "local": "കോവളം", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "Lighthouse Beach", "lat": 8.4004, "lon": 76.9787, "radius_km": 6, "wikivoyage": "Kovalam",
+      "blurb": "Crescent beaches near Thiruvananthapuram, known for Ayurveda."
+    },
+    {
+      "id": "thanjavur", "name": "Thanjavur", "local": "தஞ்சாவூர்", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Brihadeeswarar Temple", "lat": 10.8, "lon": 79.15, "radius_km": 8, "wikivoyage": "Thanjavur",
+      "blurb": "The thousand-year-old Brihadeeswarar Temple, a UNESCO site."
+    },
+    {
+      "id": "pushkar", "name": "Pushkar", "local": "पुष्कर", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Pushkar Lake", "lat": 26.5, "lon": 74.55, "radius_km": 6, "wikivoyage": "Pushkar",
+      "blurb": "A holy lake ringed by ghats and temples, and the camel fair each November."
+    },
+    {
+      "id": "tiruchirappalli", "name": "Tiruchirappalli", "local": "திருச்சிராப்பள்ளி", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Rockfort", "lat": 10.7905, "lon": 78.7047, "radius_km": 10, "wikivoyage": "Tiruchirappalli",
+      "blurb": "The Rockfort temple, and the vast Srirangam temple on a river island."
+    },
+    {
+      "id": "ajmer", "name": "Ajmer", "local": "अजमेर", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Ajmer Sharif Dargah", "lat": 26.468, "lon": 74.639, "radius_km": 8, "wikivoyage": "Ajmer",
+      "blurb": "The Sufi shrine of Ajmer Sharif, at the foot of the Aravalli hills."
+    },
+    {
+      "id": "kaziranga", "name": "Kaziranga National Park", "local": "কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান", "lang": "as", "state": "Assam", "region": "North-East",
+      "hub": "Kohora", "lat": 26.6667, "lon": 93.35, "radius_km": 25, "wikivoyage": "Kaziranga National Park",
+      "blurb": "One-horned rhinos, elephants and wild buffalo in tall grass."
+    },
+    {
+      "id": "kalimpong", "name": "Kalimpong", "local": "কালিম্পং", "lang": "bn", "state": "West Bengal", "region": "East",
+      "hub": "Kalimpong town", "lat": 27.06, "lon": 88.47, "radius_km": 8, "wikivoyage": "Kalimpong",
+      "blurb": "A quieter hill town than Darjeeling, with monasteries and flower nurseries."
+    },
+    {
+      "id": "araku", "name": "Araku Valley", "local": "అరకు లోయ", "lang": "te", "state": "Andhra Pradesh", "region": "South",
+      "hub": "Araku", "lat": 18.3333, "lon": 82.8667, "radius_km": 15, "wikivoyage": "Araku Valley",
+      "blurb": "Coffee hills reached by a scenic railway from Visakhapatnam."
+    },
+    {
+      "id": "nainital", "name": "Nainital", "local": "नैनीताल", "lang": "hi", "state": "Uttarakhand", "region": "North",
+      "hub": "Mall Road", "lat": 29.38, "lon": 79.45, "radius_km": 8, "wikivoyage": "Nainital",
+      "blurb": "A lake town in the Kumaon hills, with boating, viewpoints and old churches."
+    },
+    {
+      "id": "jabalpur", "name": "Jabalpur", "local": "जबलपुर", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Bhedaghat", "lat": 23.1667, "lon": 79.9333, "radius_km": 15, "wikivoyage": "Jabalpur",
+      "blurb": "Marble cliffs on the Narmada at Bhedaghat, and the Dhuandhar falls."
+    },
+    {
+      "id": "varkala", "name": "Varkala", "local": "വർക്കല", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "North Cliff", "lat": 8.7299, "lon": 76.7036, "radius_km": 6, "wikivoyage": "Varkala",
+      "blurb": "Red cliffs over a beach, with yoga and seafood cafés."
+    },
+    {
+      "id": "pachmarhi", "name": "Pachmarhi", "local": "पचमढ़ी", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Pachmarhi", "lat": 22.4667, "lon": 78.4333, "radius_km": 10, "wikivoyage": "Pachmarhi",
+      "blurb": "A green hill station of caves, waterfalls and forest walks."
+    },
+    {
+      "id": "badami", "name": "Badami", "local": "ಬಾದಾಮಿ", "lang": "kn", "state": "Karnataka", "region": "South",
+      "hub": "Badami cave temples", "lat": 15.9167, "lon": 75.6833, "radius_km": 12, "wikivoyage": "Badami",
+      "blurb": "Cave temples in red sandstone cliffs, near Aihole and Pattadakal."
+    },
+    {
+      "id": "thekkady", "name": "Thekkady", "local": "തേക്കടി", "lang": "ml", "state": "Kerala", "region": "South",
+      "hub": "Kumily", "lat": 9.533, "lon": 77.2, "radius_km": 12, "wikivoyage": "Thekkady",
+      "blurb": "Periyar's lake and forest: boat rides, spice gardens and wildlife."
+    },
+    {
+      "id": "pelling", "name": "Pelling", "local": "पेलिङ", "lang": "ne", "state": "Sikkim", "region": "North-East",
+      "hub": "Pelling", "lat": 27.3, "lon": 88.2333, "radius_km": 8, "wikivoyage": "Pelling",
+      "blurb": "Close-up views of Kanchenjunga and the Pemayangtse monastery."
+    },
+    {
+      "id": "bikaner", "name": "Bikaner", "local": "बीकानेर", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Junagarh Fort", "lat": 28.0167, "lon": 73.3119, "radius_km": 10, "wikivoyage": "Bikaner",
+      "blurb": "Junagarh Fort, the Karni Mata temple and the famous bhujia."
+    },
+    {
+      "id": "mandu", "name": "Mandu", "local": "माण्डू, मध्यप्रदेश", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Jahaz Mahal", "lat": 22.3353, "lon": 75.4158, "radius_km": 8, "wikivoyage": "Mandu",
+      "blurb": "Afghan-era palaces on a plateau: the ship palace and Roopmati's pavilion."
+    },
+    {
+      "id": "rameswaram", "name": "Rameswaram", "local": "இராமேஸ்வரம்", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Ramanathaswamy Temple", "lat": 9.28, "lon": 79.3, "radius_km": 8, "wikivoyage": "Rameswaram",
+      "blurb": "An island temple town with India's longest temple corridors."
+    },
+    {
+      "id": "dwarka", "name": "Dwarka", "local": "દ્વારકા", "lang": "gu", "state": "Gujarat", "region": "West",
+      "hub": "Dwarkadhish Temple", "lat": 22.2403, "lon": 68.9686, "radius_km": 8, "wikivoyage": "Dwarka",
+      "blurb": "Krishna's ancient kingdom on the Arabian Sea, a great pilgrimage town."
+    },
+    {
+      "id": "kanha", "name": "Kanha National Park", "local": "कान्हा राष्ट्रीय उद्यान", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Kisli", "lat": 22.3333, "lon": 80.6333, "radius_km": 25, "wikivoyage": "Kanha National Park",
+      "blurb": "Sal forests and meadows of tigers and barasingha deer."
+    },
+    {
+      "id": "chittorgarh", "name": "Chittorgarh", "local": "चित्तौड़गढ़", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Chittorgarh Fort", "lat": 24.88, "lon": 74.63, "radius_km": 8, "wikivoyage": "Chittorgarh",
+      "blurb": "India's largest fort, with towers of victory and Rajput legends."
+    },
+    {
+      "id": "gulmarg", "name": "Gulmarg", "local": "گلمرگ", "lang": "ur", "state": "Jammu and Kashmir", "region": "North",
+      "hub": "Gulmarg Gondola", "lat": 34.05, "lon": 74.3833, "radius_km": 8, "wikivoyage": "Gulmarg",
+      "blurb": "Meadows in summer and skiing in winter, from one of the world's highest cable cars."
+    },
+    {
+      "id": "shirdi", "name": "Shirdi", "local": "शिर्डी", "lang": "mr", "state": "Maharashtra", "region": "West",
+      "hub": "Sai Baba Temple", "lat": 19.77, "lon": 74.48, "radius_km": 6, "wikivoyage": "Shirdi",
+      "blurb": "The town of Sai Baba, one of India's busiest pilgrimages."
+    },
+    {
+      "id": "rajgir", "name": "Rajgir", "local": "राजगीर", "lang": "hi", "state": "Bihar", "region": "East",
+      "hub": "Rajgir", "lat": 25.0333, "lon": 85.4167, "radius_km": 10, "wikivoyage": "Rajgir",
+      "blurb": "Hills of Buddhist history, near the ruins of Nalanda university."
+    },
+    {
+      "id": "ranthambore", "name": "Ranthambore National Park", "local": "रणथंबोर राष्ट्रीय उद्यान", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Sawai Madhopur", "lat": 26.0173, "lon": 76.5026, "radius_km": 20, "wikivoyage": "Ranthambhore National Park",
+      "blurb": "Tigers among the ruins of a thousand-year-old fort."
+    },
+    {
+      "id": "cherrapunji", "name": "Cherrapunji", "local": "", "lang": "en", "state": "Meghalaya", "region": "North-East",
+      "hub": "Sohra", "lat": 25.28, "lon": 91.72, "radius_km": 12, "wikivoyage": "Cherrapunji",
+      "blurb": "Living root bridges and some of the wettest hills on earth."
+    },
+    {
+      "id": "konark", "name": "Konark", "local": "କୋଣାର୍କ", "lang": "or", "state": "Odisha", "region": "East",
+      "hub": "Sun Temple", "lat": 19.9, "lon": 86.12, "radius_km": 5, "wikivoyage": "Konark",
+      "blurb": "The 13th-century Sun Temple, a stone chariot for the sun god."
+    },
+    {
+      "id": "tawang", "name": "Tawang", "local": "तवांग", "lang": "hi", "state": "Arunachal Pradesh", "region": "North-East",
+      "hub": "Tawang Monastery", "lat": 27.5833, "lon": 91.8667, "radius_km": 10, "wikivoyage": "Tawang",
+      "blurb": "A great Buddhist monastery high in the eastern Himalaya (a permit is needed)."
+    },
+    {
+      "id": "bandhavgarh", "name": "Bandhavgarh National Park", "local": "बांधवगढ राष्ट्रीय उद्दान", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Tala", "lat": 23.646, "lon": 81.0313, "radius_km": 20, "wikivoyage": "Bandhavgarh National Park",
+      "blurb": "Some of the best odds of seeing a tiger in India."
+    },
+    {
+      "id": "pahalgam", "name": "Pahalgam", "local": "پہلگام", "lang": "ur", "state": "Jammu and Kashmir", "region": "North",
+      "hub": "Pahalgam market", "lat": 34.0167, "lon": 75.3167, "radius_km": 8, "wikivoyage": "Pahalgam",
+      "blurb": "Pine valleys on the Lidder river, and the start of Himalayan treks."
+    },
+    {
+      "id": "diu", "name": "Diu", "local": "દીવ", "lang": "gu", "state": "Dadra and Nagar Haveli and Daman and Diu", "region": "West",
+      "hub": "Diu Fort", "lat": 20.7158, "lon": 70.9858, "radius_km": 10, "wikivoyage": "Diu",
+      "blurb": "A quiet former Portuguese island with a sea fort and beaches."
+    },
+    {
+      "id": "coonoor", "name": "Coonoor", "local": "குன்னூர்", "lang": "ta", "state": "Tamil Nadu", "region": "South",
+      "hub": "Sim's Park", "lat": 11.35, "lon": 76.82, "radius_km": 8, "wikivoyage": "Coonoor",
+      "blurb": "A quieter Nilgiri town of tea estates and viewpoints."
+    },
+    {
+      "id": "corbett", "name": "Corbett National Park", "local": "जिम कार्बेट राष्ट्रीय अभ्यारण्य", "lang": "hi", "state": "Uttarakhand", "region": "North",
+      "hub": "Ramnagar", "lat": 29.5, "lon": 79.0, "radius_km": 25, "wikivoyage": "Jim Corbett National Park",
+      "blurb": "India's oldest national park: tiger safaris in sal forest by the Ramganga."
+    },
+    {
+      "id": "badrinath", "name": "Badrinath", "local": "बदरीनाथ", "lang": "hi", "state": "Uttarakhand", "region": "North",
+      "hub": "Badrinath Temple", "lat": 30.7424, "lon": 79.496, "radius_km": 6, "wikivoyage": "Badrinath",
+      "blurb": "One of the four Char Dham shrines, beneath the Neelkanth peak."
+    },
+    {
+      "id": "majuli", "name": "Majuli", "local": "মাজুলী", "lang": "as", "state": "Assam", "region": "North-East",
+      "hub": "Garamur", "lat": 26.95, "lon": 94.17, "radius_km": 15, "wikivoyage": "Majuli",
+      "blurb": "A river island of Vaishnavite monasteries and mask makers."
+    },
+    {
+      "id": "kohima", "name": "Kohima", "local": "", "lang": "en", "state": "Nagaland", "region": "North-East",
+      "hub": "Kohima", "lat": 25.6667, "lon": 94.1167, "radius_km": 10, "wikivoyage": "Kohima",
+      "blurb": "Nagaland's capital, and the Hornbill Festival every December."
+    },
+    {
+      "id": "orchha", "name": "Orchha", "local": "ओरछा", "lang": "hi", "state": "Madhya Pradesh", "region": "Central",
+      "hub": "Orchha Fort", "lat": 25.3507, "lon": 78.6413, "radius_km": 6, "wikivoyage": "Orchha",
+      "blurb": "Palaces and royal cenotaphs on the Betwa river, in a quiet village."
+    },
+    {
+      "id": "mountabu", "name": "Mount Abu", "local": "आबू राज", "lang": "hi", "state": "Rajasthan", "region": "North",
+      "hub": "Nakki Lake", "lat": 24.5925, "lon": 72.7083, "radius_km": 8, "wikivoyage": "Mount Abu",
+      "blurb": "Rajasthan's only hill station, with the marble Dilwara temples."
     }
   ]
 }

@@ -22,7 +22,7 @@ One app for a foreign traveller's whole trip to India:
 The full plan is in [docs/product-plan.md](docs/product-plan.md), and the competitor research behind it is in [docs/research/travel-apps.md](docs/research/travel-apps.md).
 
 **Status:**
-- **Coverage:** 15 destinations with real data.
+- **Coverage:** 115 destinations in six regions, with real data. The weather charts for the 100 added on 8 December 2026 arrive over about three days, because of the free weather service's daily limit.
 - **Live parts:** accounts, sync and the AI planner run on a free Supabase project.
 - **Still demo:** companion matching and chat use made-up travellers until they move to the database (stage 2).
 
@@ -164,14 +164,20 @@ The full plan is in [docs/product-plan.md](docs/product-plan.md), and the compet
 - **Best places to eat:** ranked from OpenStreetMap, with Wikivoyage's picks first and chains left out, and **where the food comes from** (Wikipedia).
 
 **Complete India tours** (`#/tours`)
-- **Four tours:** all 15 destinations (38 nights), Classic India in 3 weeks, and North and South India in 2 weeks each.
+- **Four tours:** Grand India through the 15 classic destinations (38 nights), Classic India in 3 weeks, and North and South India in 2 weeks each.
 - **Each tour has:** a route map with arrows, the best months from 10 years of weather, a day-by-day plan (famous places in order, a day of food, a dish each evening, the journeys), and one button to make it your trip.
 
 **Discover**
-- **15 destinations:**
-  - North: Delhi, Agra, Jaipur, Udaipur, Jodhpur, Varanasi, Rishikesh
-  - West: Mumbai, Goa
-  - South: Kochi, Alleppey, Hampi, Coorg, Chikmagalur, Gokarna
+- **115 destinations in six regions.** The first 15 were chosen by hand. The other 100 are the cities travellers read about most on Wikivoyage over 12 months (`pipeline/pick_cities.py`, ranking in `data/processed/city_popularity.csv`).
+  - North (35): Delhi, Agra, Jaipur, Udaipur, Jodhpur, Varanasi, Rishikesh, Amritsar, Leh, Shimla, Manali, Srinagar, Jaisalmer, Lucknow…
+  - West (12): Mumbai, Goa, Pune, Ahmedabad, Aurangabad, Nashik, Mahabaleshwar, Vadodara, Matheran, Dwarka, Shirdi, Diu
+  - Central (11): Khajuraho, Orchha, Indore, Ujjain, Bhopal, Gwalior, Jabalpur, Pachmarhi, Mandu, Kanha, Bandhavgarh
+  - East (11): Kolkata, Darjeeling, Kalimpong, Puri, Konark, Bhubaneswar, Patna, Bodh Gaya, Rajgir, Santiniketan, Sundarbans
+  - North-East (9): Guwahati, Kaziranga, Majuli, Shillong, Cherrapunji, Gangtok, Pelling, Tawang, Kohima
+  - South (37): Kochi, Alleppey, Hampi, Coorg, Chikmagalur, Gokarna, Bengaluru, Hyderabad, Chennai, Mysuru, Madurai, Ooty, Munnar, Puducherry…
+  - **The same detail for every city:** places to see, eat and stay, street food, guides and cars, hospitals and police (OpenStreetMap), the Wikivoyage guide, a short history, a photo, its dishes, and 10 years of weather.
+  - **Lighter for now:** the hand-checked cards (scams, closed days, ticket prices and festivals) cover the first 15 cities; the new ones get India-wide advice.
+- **The home page** shows 8 destinations per region, with **Show all**.
 - **The look follows India's season**: winter, summer, monsoon, or after the monsoon.
 - **"When are you going?"** Pick a month, and the home page ranks the best destinations and popular routes for it.
 - **Destination pages:**
@@ -184,11 +190,11 @@ The full plan is in [docs/product-plan.md](docs/product-plan.md), and the compet
 
 **India at a glance**
 - **Fly over India:** a satellite view of the country.
-  - The camera glides from destination to destination, north to south, like a drone.
+  - The camera glides from destination to destination, north to south, like a drone: the classic 15, or any region, nearest next.
   - At each stop it frames the famous places, numbered and joined in order with arrows, with a short history, the best months, and buttons to explore it or add it to your trip.
   - You can pause, step back and forth, or tap any destination.
 - **Highlights per destination:** the most notable places, ranked by whether the Wikivoyage guide names them (above all in its "See" section), Wikipedia or Wikidata links, UNESCO and ASI status, and opening hours or fees.
-- **India in numbers**, and **"When is India at its best?"**: a heatmap of pleasant days for all 15 destinations × 12 months, with a table view.
+- **India in numbers**, and **"When is India at its best?"**: a heatmap of pleasant days by month, for the classic 15 or any region, with a table view.
 
 ![India at a glance](docs/screenshots/desktop-india.png)
 
@@ -243,25 +249,34 @@ The owner's setup (the database files, Google sign-in, email, the AI function an
 
 ### Rebuild the data
 
-Python 3.10 or newer, standard library only:
+Python 3.10 or newer, standard library only, plus DuckDB for the map-file step (`python -m venv .venv`, then `.venv/Scripts/pip install duckdb`):
 
 ```
-python -I pipeline/fetch_osm.py           # OpenStreetMap: places, stays, food, services, hospitals (keeps files already downloaded)
+python -I -X utf8 pipeline/pick_cities.py      # optional: rank candidate cities by Wikivoyage readers, add the top ones
+curl -L -o data/raw/pbf/india-latest.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf   # India's map, 1.7 GB
+.venv/Scripts/python -X utf8 pipeline/osm_from_pbf.py   # OpenStreetMap places for destinations without map files (about 2 minutes)
+python -I pipeline/fetch_osm.py           # ...or the same from the public Overpass servers (fine for a few cities)
 python -I pipeline/fetch_wikivoyage.py    # Wikivoyage travel guides
-python -I pipeline/fetch_seasons.py       # 10 years of daily weather (Open-Meteo) and monthly Wikivoyage readers
+python -I pipeline/fetch_seasons.py       # 10 years of daily weather (Open-Meteo) and monthly Wikivoyage readers; paced to the
+                                          # free limits (about 36 new cities a day), so run it again the next day to go on
 python -I pipeline/fetch_history.py       # Wikipedia articles, for each destination's short history
+python -I pipeline/fetch_photos.py        # one photo per destination, from Wikimedia Commons
+python -I pipeline/fetch_food.py          # cuisines and dishes (pipeline/food.json): Wikipedia summaries and photos
 python -I pipeline/build_app_data.py      # clean everything, write public/data/ and data/processed/*.csv
 npm run build
 ```
 
-Destinations are listed in `pipeline/destinations.json`.
+- **The list:** destinations are in `pipeline/destinations.json`, and each step skips what it already has.
+- **Adding cities:** add candidates to `pipeline/pick_cities.py` (or entries to `destinations.json`) and their dishes to `pipeline/food.json`, run the steps above, then add their ids to the database's `destinations` table with a new file like `supabase/migrations/20261208120000_more_destinations.sql`. A database test fails until the table and the app agree.
+- **Map points:** Wikivoyage's points can be rounded or off. Check new cities against Wikipedia's coordinates: 12 of the 100 were moved (Matheran's point was 45 km from the town), then read again with `osm_from_pbf.py <ids>`.
+- **Wikipedia titles:** where a city's plain name is a "may refer to" page (Manali, Puri, Diu…), `TITLES` in `fetch_history.py` and `fetch_photos.py` names the right article. The scripts refuse "may refer to" pages, and the food script prints every title Wikipedia redirects, to check by eye (Siddu, a Himachali bread, redirects to a politician).
 
 ### Tests
 
 ```
 npm run check          # TypeScript
-npm test               # 155 unit and database tests
-npm run e2e            # 65 browser checks in headless Edge or Chrome on the built app, with its security policy on
+npm test               # 164 unit and database tests
+npm run e2e            # 66 browser checks in headless Edge or Chrome on the built app, with its security policy on
 npm run e2e:firefox    # ...and screenshots of 27 screens in Firefox
 npm run docs:screens   # ...and refresh the screenshots in this README
 ```
@@ -275,20 +290,20 @@ npm run docs:screens   # ...and refresh the screenshots in this README
 
 | Source | What | Kept |
 |---|---|---|
-| OpenStreetMap | places to see, food (restaurants, cafés, street food, sweet shops, bakeries), stays, guides and cars, hospitals and police | 19,065 places, 5,488 help points |
-| Wikivoyage | traveller tips for every destination, and India's typical costs | 15 guides, shortened |
+| OpenStreetMap | places to see, food (restaurants, cafés, street food, sweet shops, bakeries), stays, guides and cars, hospitals and police; for the 100 new cities, read from Geofabrik's India extract with DuckDB | 52,835 places, 21,819 help points |
+| Wikivoyage | traveller tips for every destination, and India's typical costs | 115 guides, shortened |
 | Seat61 | example train fares by class | 4 routes, for the fare line |
-| Open-Meteo (ERA5) | daily weather 2015–2024 | 12 months × 15 destinations |
-| Wikimedia page views | Wikivoyage readers by month, 2016–2025 | traveller-interest index |
-| Wikipedia | each destination's history | 15 short histories |
-| Wikimedia Commons | a photo of each destination, and of its dishes | 15 + 54 photos, each credited to its author with its licence |
-| Wikipedia (food) | each city's cuisine and dishes (`pipeline/food.json`, `fetch_food.py`) | 15 cuisines, 60 dishes |
+| Open-Meteo (ERA5) | daily weather 2015–2024 | 12 months × each destination (the 100 new ones over about 3 days) |
+| Wikimedia page views | Wikivoyage readers by month, 2016–2025, and over the last 12 months to choose the 100 new cities | traveller-interest index, city ranking |
+| Wikipedia | each destination's history | 115 short histories |
+| Wikimedia Commons | a photo of each destination, and of its dishes | 115 + 150 photos, each credited to its author with its licence |
+| Wikipedia (food) | each city's cuisine and dishes (`pipeline/food.json`, `fetch_food.py`) | 28 cuisines, 156 dishes |
 | Natural Earth | India's outline, as India sees its borders | simplified for the opening map |
 
 **Data cleaning** (`pipeline/build_app_data.py`):
 - **Names:** keeps names in Latin letters, plus the name in the local script.
-- **Drops college and community hostels** that OpenStreetMap tags as tourist hostels: 175 of them.
-- **Drops duplicates:** 301, with stricter rules for generic names.
+- **Drops college and community hostels** that OpenStreetMap tags as tourist hostels: 825 of them.
+- **Drops duplicates:** 958, with stricter rules for generic names.
 - **Labels:** marks pure-veg restaurants.
 
 Every dropped row is listed with its reason in `data/processed/rejected.csv`.
@@ -327,7 +342,7 @@ src/social/                  companion matching (match.ts), demo travellers, cha
 supabase/migrations/         database tables, row rules, the AI daily limit, account deletion
 supabase/functions/          the plan-trip Edge Function (Gemini)
 public/data/                 generated data (do not edit); public/privacy.html: the privacy policy
-pipeline/                    data scripts (Python, standard library only)
+pipeline/                    data scripts (Python, standard library only; DuckDB for osm_from_pbf.py)
 data/processed/              cleaned CSVs for analysis
 tests/unit/, tests/db/, tests/e2e/   Vitest unit tests, database rule tests (PGlite), browser tests
 docs/                        product plan, backend design, setup steps, research, screenshots

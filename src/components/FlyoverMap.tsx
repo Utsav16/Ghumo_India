@@ -116,11 +116,13 @@ export const FlyoverMap = forwardRef<FlyoverHandle, Props>(function FlyoverMap({
     if (!g || !s) return;
     g.clearLayers();
     s.clearLayers();
+    // Names stay on the map for a short list; with a whole region they would cover each other, so they show on hover.
+    const named = dests.length <= 16;
     for (const d of dests) {
       const on = d.id === active;
       // The chosen destination's name is in the story card; its label would cover its own sights.
       L.circleMarker([d.lat, d.lon], { radius: on ? 10 : 7, color: '#ffffff', weight: 2.5, fillColor: on ? '#c2185b' : '#0d7a5f', fillOpacity: 1 })
-        .bindTooltip(d.name, { permanent: !on, direction: 'right', offset: [8, 0], className: 'fly-label' + (on ? ' is-on' : '') })
+        .bindTooltip(d.name, { permanent: !on && named, direction: 'right', offset: [8, 0], className: 'fly-label' + (on ? ' is-on' : '') })
         .on('click', () => pick.current(d.id))
         .addTo(g);
     }

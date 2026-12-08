@@ -20,12 +20,15 @@ RAW = ROOT / "data" / "raw" / "history"
 API = "https://en.wikipedia.org/w/api.php"
 USER_AGENT = "ghumo-data-pipeline/0.3 (personal travel prototype)"
 # Wikipedia titles where they differ from the destination name.
-TITLES = {"alleppey": "Alappuzha", "coorg": "Kodagu district", "gokarna": "Gokarna, Karnataka"}
+TITLES = {"alleppey": "Alappuzha", "coorg": "Kodagu district", "gokarna": "Gokarna, Karnataka",
+          # the plain names are "may refer to" pages
+          "manali": "Manali, Himachal Pradesh", "bir": "Bir, Himachal Pradesh", "puri": "Puri (city)", "puducherry": "Pondicherry",
+          "diu": "Diu, India", "mandu": "Mandu, Madhya Pradesh"}
 
 
 def fetch(title):
-    params = {"action": "query", "prop": "extracts|info", "explaintext": "1", "exsectionformat": "wiki", "redirects": "1",
-              "titles": title, "format": "json", "formatversion": "2"}
+    params = {"action": "query", "prop": "extracts|info|pageprops", "ppprop": "disambiguation", "explaintext": "1", "exsectionformat": "wiki",
+              "redirects": "1", "titles": title, "format": "json", "formatversion": "2"}
     req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"User-Agent": USER_AGENT})
     for attempt in range(5):
         try:
@@ -38,6 +41,8 @@ def fetch(title):
             time.sleep(15 * 2**attempt)
     if page.get("missing") or not page.get("extract"):
         raise ValueError(f"no Wikipedia article called {title!r}")
+    if "disambiguation" in page.get("pageprops", {}):
+        raise ValueError(f"{title!r} is a 'may refer to' page: add the right title to TITLES")
     return {"title": page["title"], "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(page["title"].replace(" ", "_")),
             "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "text": page["extract"]}
 

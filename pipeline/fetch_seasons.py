@@ -5,6 +5,10 @@
 
 Files that already exist are kept unless --refresh is given.
 
+Open-Meteo's free plan allows 10,000 calls a day and 5,000 an hour, and counts every 2 weeks of data at one place
+as a call: 10 years of one city is about 261 calls. So weather is fetched at about 17 cities an hour and up to 36 a
+day (the count is kept in data/raw/climate/_usage.json); run the script again the next day for the rest.
+
     python -I pipeline/fetch_seasons.py [--refresh] [destination ids...]
 
 Weather data by Open-Meteo.com (CC BY 4.0), free for non-commercial use. Page views: Wikimedia REST API.
@@ -26,6 +30,19 @@ YEARS = (2015, 2024)  # complete years of weather
 VIEW_MONTHS = ("2016010100", "2025123100")  # complete years of page views
 
 
+class DailyLimit(Exception):
+    """Open-Meteo says the free daily limit is used up."""
+
+
+HOURLY, DAILY = 4500, 9400  # weighted calls, below Open-Meteo's free 5,000 an hour and 10,000 a day
+USAGE = RAW_CLIMATE / "_usage.json"
+
+
+def calls_per_city():
+    days = (YEARS[1] - YEARS[0] + 1) * 365.25
+    return int(-(-days // 14))  # every 2 weeks at one place counts as a call
+
+
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     last = None
@@ -33,6 +50,11 @@ def get(url):
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 return json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                raise DailyLimit(e.read()[:200].decode("utf-8", "replace"))
+            last = e
+            time.sleep(5 * 2**attempt)
         except (OSError, urllib.error.URLError, ValueError) as e:
             last = e
             time.sleep(5 * 2**attempt)
@@ -64,7 +86,11 @@ def main(argv):
     only = [a for a in argv if not a.startswith("--")]
     RAW_CLIMATE.mkdir(parents=True, exist_ok=True)
     RAW_INTEREST.mkdir(parents=True, exist_ok=True)
-    failed = []
+    failed, weather_stopped = [], ""
+    today = time.strftime("%Y-%m-%d")
+    usage = json.loads(USAGE.read_text()) if USAGE.exists() else {}
+    used = usage.get(today, 0)
+    cost = calls_per_city()
     for dest in json.loads(CONFIG.read_text(encoding="utf-8"))["destinations"]:
         if only and dest["id"] not in only:
             continue
@@ -75,8 +101,17 @@ def main(argv):
                 continue
             if fn is interest and not dest.get("wikivoyage"):
                 continue
+            if fn is climate:
+                if weather_stopped:
+                    continue
+                if used + cost > DAILY:
+                    weather_stopped = f"today's free Open-Meteo allowance is used ({used} of {DAILY} calls)"
+                    continue
             try:
                 data = fn(dest)
+            except DailyLimit as e:
+                weather_stopped = "Open-Meteo's free daily limit is reached (" + str(e)[:80] + ")"
+                continue
             except RuntimeError as e:
                 print(f'{dest["id"]} {what}: FAILED ({e})', flush=True)
                 failed.append(f'{dest["id"]} {what}')
@@ -84,7 +119,15 @@ def main(argv):
             out.write_text(json.dumps(data), encoding="utf-8")
             n = len(data["daily"]["time"]) if fn is climate else len(data.get("items", []))
             print(f'{dest["id"]} {what}: {n} {"days" if fn is climate else "months"}', flush=True)
-            time.sleep(1)
+            if fn is climate:
+                used += cost
+                USAGE.write_text(json.dumps({today: used}))
+                time.sleep(3600 * cost / HOURLY)  # stay under the hourly limit
+            else:
+                time.sleep(1)
+    if weather_stopped:
+        left = sum(1 for d in json.loads(CONFIG.read_text(encoding="utf-8"))["destinations"] if not (RAW_CLIMATE / f'{d["id"]}.json').exists())
+        print(f"Weather paused: {weather_stopped}. {left} destinations still need it: run this again tomorrow.", flush=True)
     if failed:
         sys.exit("Not downloaded: " + ", ".join(failed))
 

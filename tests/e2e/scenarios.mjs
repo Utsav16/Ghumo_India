@@ -61,6 +61,10 @@ window.__T = (function () {
     localDay: () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); },
     text: (sel) => { const el = $(sel); return el ? el.textContent.trim() : ''; },
     stops: () => $$('.trip-stops .stop').map((s) => s.dataset.dest),
+    // The home page shows up to 8 destinations of each region before "Show all".
+    homeFirst: () => { const x = window.GHUMO_INDEX; return x.regions.reduce((n, r) => n + Math.min(8, x.destinations.filter((d) => d.region === r).length), 0); },
+    homeCards: () => $$('section[aria-labelledby^="region-"] .dest-card').length,
+    homeReady: () => t.homeCards() > 0 && t.homeCards() === t.homeFirst(),
     expect(cond, msg) { if (!cond) throw new Error('Expected: ' + msg); },
   };
   return t;
@@ -76,20 +80,30 @@ export const SCENARIOS = [
     viewport: phone,
     start: '#/',
     steps: [
-      { title: 'Home lists all 15 destinations by region, and popular routes', shot: 'home', run: async (t) => {
-        await t.waitFor(() => t.$$('section[aria-labelledby^="region-"] .dest-card').length === 15, '15 destination cards');
-        for (const r of ['North India', 'West India', 'South India']) t.expect(document.body.innerText.includes(r), r + ' section');
+      { title: 'Home lists every destination by region (8 each, then Show all), and popular routes', shot: 'home', run: async (t) => {
+        await t.waitFor(() => t.homeReady(), 'the first destination cards of each region');
+        const idx = window.GHUMO_INDEX, total = idx.destinations.length;
+        t.expect(total >= 100, 'over a hundred destinations (' + total + ')');
+        for (const r of ['North India', 'West India', 'Central India', 'East India', 'North-East India', 'South India']) {
+          t.expect(t.$$('.region-section h2').some((h) => h.textContent === r), r + ' section');
+        }
+        const south = idx.destinations.filter((d) => d.region === 'South').length;
+        await t.click('section[aria-labelledby="region-South"] .region-more', 'Show all ' + south);
+        await t.waitFor(() => t.$$('#region-South-grid .dest-card').length === south, 'all ' + south + ' South India destinations');
+        t.expect(t.$('section[aria-labelledby="region-South"] .region-more').getAttribute('aria-expanded') === 'true', 'the button says the list is open');
+        await t.click('section[aria-labelledby="region-South"] .region-more', 'Show fewer');
+        await t.waitFor(() => t.$$('#region-South-grid .dest-card').length === 8, 'back to the first 8');
         t.expect(t.$$('.route-card').length >= 6, 'popular routes');
         t.expect(t.text('.trip-pill') === 'Plan a trip', 'empty trip in the top bar');
         t.expect(document.title.startsWith('Plan your India trip'), 'page title');
-        t.expect(t.$$('.hero-map .hm-city').length === 15, 'the opening map shows all 15 destinations');
+        t.expect(t.$$('.hero-map .hm-city').length === 15 && t.$$('.hero-map .hm-dot-sm').length === total - 15, 'the opening map shows every destination, the classic 15 larger');
         t.expect(!!t.$('.hm-plane animateMotion mpath') && !!t.$('#hero-route animate'), 'a plane flies the route and draws it as it goes');
         t.expect(t.$$('.journey .step').length === 8 && t.$('.step.is-next').dataset.step === 'entry', 'eight steps, starting with checking you can go');
         t.expect(t.$$('#best-now .photo-card img').length === 6 && t.$$('#best-now .credit a').length === 6, 'photos with credits');
         t.expect(t.$('.top-start').getAttribute('href') === '#/start', 'a Start here link in the top bar');
       } },
       { title: 'Sections rise into view as you scroll', reload: '#/', run: async (t) => {
-        await t.waitFor(() => t.$$('section[aria-labelledby^="region-"] .dest-card').length === 15, 'the home page');
+        await t.waitFor(() => t.homeReady(), 'the home page');
         t.expect(t.$('.home').classList.contains('reveal-on'), 'reveal is on (motion allowed)');
         const cards = t.$$('section[aria-labelledby="region-South"] .photo-card');
         t.expect(cards.every((c) => !c.classList.contains('is-in')), 'far sections wait below the fold');
@@ -512,6 +526,12 @@ export const SCENARIOS = [
         t.$$('.hm-row')[0].querySelectorAll('.hm-cell')[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
         await t.waitFor(() => /January: \d+% pleasant days/.test(t.text('.hm-readout')), 'cell details');
         t.expect(t.$$('.heatmap tbody tr').length === 15, 'table view');
+        const southRows = window.GHUMO_INDEX.destinations.filter((d) => d.region === 'South' && d.months.length === 12).length;
+        await t.click('#heat-pick button[data-pick="South"]');
+        await t.waitFor(() => t.$$('.hm-row').length === southRows && t.$$('.heatmap tbody tr').length === southRows, 'South India in the chart (' + southRows + ')');
+        t.expect(t.$$('.hm-name').every((n) => n.getBBox().x >= 0), 'every name fits beside its row');
+        await t.click('#heat-pick button[data-pick="classic"]');
+        await t.waitFor(() => t.$$('.hm-row').length === 15, 'back to the classic 15');
         t.expect(t.$('#fly-map').dataset.base === 'satellite', 'satellite view by default');
       } },
       { title: 'The fly-over goes from place to place, with history and highlights', shot: 'india', run: async (t) => {
@@ -532,6 +552,20 @@ export const SCENARIOS = [
         await t.click('.fly-controls .btn', 'All of India');
         await t.waitFor(() => t.$('.tour-intro'), 'back to all of India');
         await t.click('.fly-controls .seg button', 'Satellite');
+      } },
+      { title: 'The fly-over shows one region at a time', run: async (t) => {
+        const count = (r) => window.GHUMO_INDEX.destinations.filter((d) => d.region === r).length;
+        await t.click('#fly-pick button[data-pick="North-East"]');
+        await t.waitFor(() => t.$$('.tour-list li').length === count('North-East') && /^North-East India: \d+ destinations$/.test(t.text('.tour-intro .tour-name')), 'the North-East listed');
+        await t.waitFor(() => t.$$('#fly-map .fly-label').length === count('North-East'), 'a few destinations keep their names on the map');
+        await t.click('#fly-pick button[data-pick="South"]');
+        await t.waitFor(() => t.$$('.tour-list li').length === count('South') && t.$$('#fly-map .leaflet-interactive').length >= count('South'), 'every South India destination on the map');
+        // Leaflet fades the last region's names out (200 ms) before removing them.
+        await t.waitFor(() => t.$$('#fly-map .fly-label').length === 0, 'with a whole region, names to show on hover instead of covering each other');
+        await t.click('.tour-list .link-btn');
+        await t.waitFor(() => t.text('.tour-step') === '1 of ' + count('South'), 'the step counter counts the region');
+        await t.click('#fly-pick button[data-pick="classic"]');
+        await t.waitFor(() => t.text('.tour-intro .tour-name') === '15 classic destinations', 'back to the classic 15');
       } },
       { title: 'Back button closes place details', arg: SAMPLE.id, run: async (t) => {
         location.hash = '#/d/jaipur';
@@ -576,7 +610,7 @@ export const SCENARIOS = [
     start: '#/',
     steps: [
       { title: 'Home: navigation across the top, a moving photo hero, and a grid of destinations', shot: 'home', run: async (t) => {
-        await t.waitFor(() => t.$$('section[aria-labelledby^="region-"] .dest-card').length === 15, 'destination cards');
+        await t.waitFor(() => t.homeReady(), 'destination cards');
         const nav = t.$('.tabs').getBoundingClientRect(), top = t.$('.topbar').getBoundingClientRect();
         t.expect(nav.top >= top.top && nav.bottom <= top.bottom && nav.width > 500, 'the main sections run across the top bar');
         t.expect(t.$$('.tab').length === 8 && t.visible(t.$('.tab[data-tab="tours"]')), 'eight sections, Tours included on wide screens');
@@ -599,7 +633,7 @@ export const SCENARIOS = [
         t.$('.hero-search').requestSubmit();
         await t.waitFor(() => location.hash.startsWith('#/d/agra?place=agra.') && t.sheetOpen() && /Taj Mahal/.test(t.text('#sheet-title')), 'the Taj Mahal, open on the Agra page');
         location.hash = '#/';
-        await t.waitFor(() => !!t.$('#hero-q') && t.$$('section[aria-labelledby^="region-"] .dest-card').length === 15, 'back home');
+        await t.waitFor(() => !!t.$('#hero-q') && t.homeReady(), 'back home');
         await t.fill('#hero-q', 'qqqq');
         await t.waitFor(() => /No match for "qqqq"/.test(t.text('#hero-results')), 'no match says what Ghumo India covers');
         t.setValue(t.$('#hero-q'), '');
@@ -738,11 +772,11 @@ export const SCENARIOS = [
     start: '#/',
     steps: [
       { title: 'Still mode: nothing moves, and nothing waits to appear', run: async (t) => {
-        await t.waitFor(() => t.$$('section[aria-labelledby^="region-"] .dest-card').length === 15, 'the home page');
+        await t.waitFor(() => t.homeReady(), 'the home page');
         t.expect(document.documentElement.classList.contains('still') && !t.$('.reveal-on'), 'still mode is on and nothing is hidden');
         t.expect(document.getAnimations().length === 0, 'no animations running (' + document.getAnimations().length + ')');
         t.expect(!t.$('.hm-plane animateMotion') && /^translate\(/.test(t.$('.hm-plane').getAttribute('transform')), 'the plane waits on the route');
-        t.expect(t.text('.hero-proof strong') === '15', 'numbers shown in full straight away');
+        t.expect(t.text('.hero-proof strong') === String(window.GHUMO_INDEX.destinations.length), 'numbers shown in full straight away');
       } },
       { title: 'A first-time visitor is sent to build a route before booking', run: async (t) => {
         location.hash = '#/book';
