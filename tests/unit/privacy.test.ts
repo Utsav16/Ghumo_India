@@ -8,7 +8,7 @@ const html = Object.values(pages)[0] || '';
 describe('the privacy page', () => {
   it('exists and covers accounts, the AI planner and deleting your account', () => {
     expect(html).toContain('<title>Privacy · Ghumo India</title>');
-    for (const words of ['row-level security', "Google's Gemini API", 'Delete my account', 'Mumbai', 'No ads']) expect(html).toContain(words);
+    for (const words of ['row-level security', "Google's Gemini API", 'Delete my account', 'Supabase database', 'No ads']) expect(html).toContain(words);
   });
   it('runs no scripts and shows no email address', () => {
     expect(html).toContain("default-src 'none'");

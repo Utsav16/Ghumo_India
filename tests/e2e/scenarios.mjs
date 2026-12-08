@@ -793,4 +793,5 @@ export const DOCS_SHOTS = [
   ['phone-india', 'phone-india'], ['desktop-india', 'desktop-india'],
   ['desktop-home', 'desktop-home'], ['phone-map', 'phone-map'], ['phone-start', 'phone-start'], ['phone-ready', 'phone-ready'], ['phone-book', 'phone-book'],
   ['phone-arrive', 'phone-arrive'], ['desktop-taj', 'desktop-taj'], ['phone-food', 'phone-food'], ['desktop-tour', 'desktop-tour'],
+  ['desktop-ai-plan', 'desktop-ai-plan'], ['phone-signin', 'phone-signin'], ['desktop-search', 'desktop-search'], ['phone-plan', 'phone-plan'],
 ];

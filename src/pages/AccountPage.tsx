@@ -25,7 +25,7 @@ export function AccountPage() {
           <li><strong>Your trip:</strong> the cities, nights and start date. Only you can see it.</li>
           <li><strong>Your travel style and booking checklist ticks.</strong> Only you.</li>
           <li><strong>Places you saved.</strong> Only you.</li>
-          <li><strong>Your name and email:</strong> used to sign you in. With Google, nothing else, and never your contacts or files.</li>
+          <li><strong>Your name and email</strong> (with Google, also your profile picture link): used to sign you in. Never your password, contacts or files.</li>
         </ul>
         <p className="fine">The full details, including the AI planner, are in the <a href="privacy.html">privacy policy</a>. You can delete your account,
           and everything in it, at any time here.</p>

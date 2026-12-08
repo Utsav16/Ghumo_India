@@ -23,12 +23,14 @@
     <li>"Plan it for me" reads your sentence on your device, with built-in rules. It is not sent anywhere.</li>
   </ul>
 
-  <h2>With an account (sign in with Google)</h2>
+  <h2>With an account</h2>
   <ul>
-    <li>From Google, Ghumo India gets your <strong>email address</strong> and an account id, through Supabase, which runs the sign-in.
-      It never gets your Google password, contacts, files or anything else.</li>
+    <li>Signing up with an email and password, Ghumo India keeps your <strong>name</strong> and <strong>email address</strong>; the password is
+      stored by Supabase, which runs the sign-in, in a form nobody can read back.</li>
+    <li>With Google, Ghumo India gets what Google's basic sign-in shares: your <strong>name, email address and profile picture link</strong>, and
+      an account id. It never gets your Google password, contacts, files or anything else.</li>
     <li>Ghumo India stores your <strong>trip</strong> (cities, nights, start date, stays, places to see and eat, budget and number of travellers),
-      your <strong>travel style</strong>, your <strong>checklist ticks</strong> and your <strong>saved places</strong> in a Supabase database in Mumbai, India.</li>
+      your <strong>travel style</strong>, your <strong>checklist ticks</strong> and your <strong>saved places</strong> in Ghumo India's Supabase database.</li>
     <li>Database rules (row-level security) let <strong>only you</strong> read or change them. Other travellers can't see them.</li>
     <li>Your browser keeps your sign-in session in its local storage until you sign out.</li>
   </ul>
