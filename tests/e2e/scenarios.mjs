@@ -582,6 +582,7 @@ export const SCENARIOS = [
         t.expect(t.$$('.tab').length === 8 && t.visible(t.$('.tab[data-tab="tours"]')), 'eight sections, Tours included on wide screens');
         t.expect(t.$$('.hero-slides img').length === 7 && getComputedStyle(t.$('.hero-slides img')).animationName === 'hero-slide', 'landscape photos slide behind the hero');
         t.expect(!!t.$('a.top-sos[href="#/safety"]'), 'an SOS button in the top bar');
+        t.expect(t.$('#hero-video') && t.$('#hero-video').getAttribute('href') === 'promo.html', 'a button to play the promo video');
         await t.settle();
         const cards = t.$$('.dest-card').map((c) => c.getBoundingClientRect());
         const hero = t.$('.hero-copy').getBoundingClientRect(), map = t.$('.hero-map').getBoundingClientRect();

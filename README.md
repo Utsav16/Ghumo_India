@@ -2,9 +2,11 @@
 
 **Live: <https://utsav16.github.io/Ghumo_India/>**
 
-[![The 40-second promo video: click to watch](docs/screenshots/promo-poster.png)](https://utsav16.github.io/Ghumo_India/ghumo-india-promo.mp4)
+[![The 40-second promo video: click to play](docs/screenshots/promo-poster.png)](https://utsav16.github.io/Ghumo_India/promo.html)
 
-▶ **[Watch the 40-second promo video](https://utsav16.github.io/Ghumo_India/ghumo-india-promo.mp4)** (no sound, with captions). The scene-by-scene script is in [docs/video/promo-script.md](docs/video/promo-script.md), and the file is `public/ghumo-india-promo.mp4`.
+▶ **[Play the 40-second promo video](https://utsav16.github.io/Ghumo_India/promo.html)**, with voice and captions, or [the version without sound](https://utsav16.github.io/Ghumo_India/ghumo-india-promo-no-voice.mp4).
+- The files are `public/ghumo-india-promo.mp4` and `public/ghumo-india-promo-no-voice.mp4`.
+- The scene-by-scene script is in [docs/video/promo-script.md](docs/video/promo-script.md).
 
 One app for a foreign traveller's whole trip to India:
 - **plan it in one sentence**: "7 days in Goa, budget 30k" becomes the complete trip, with dates, a stay in each city, places to see, places to eat, every day and the estimated cost

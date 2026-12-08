@@ -172,6 +172,7 @@ export function HomePage() {
             <a className="btn btn-primary btn-lg" href="#/start"><Icon name="route" />Start planning</a>
             <a className="btn btn-lg" href="#/india"><Icon name="plane" />Fly over India</a>
           </div>
+          <a className="hero-video" href="promo.html" id="hero-video"><Icon name="play" />Watch the 40-second video</a>
           <ul className="hero-proof">
             <Proof n={dests.length} label="destinations" />
             <Proof n={places} label="places" />
