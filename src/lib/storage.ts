@@ -18,3 +18,12 @@ export function save(key: string, value: unknown): void {
     /* storage full or blocked */
   }
 }
+
+/** Forgets everything Ghumo India keeps in this browser (used when you delete your account). */
+export function clearAll(): void {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith(PREFIX)) localStorage.removeItem(k);
+  } catch {
+    /* storage blocked */
+  }
+}

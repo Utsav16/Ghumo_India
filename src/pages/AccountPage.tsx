@@ -27,6 +27,8 @@ export function AccountPage() {
           <li><strong>Places you saved.</strong> Only you.</li>
           <li><strong>From Google:</strong> your email address, used to sign you in. Nothing else, and never your contacts or files.</li>
         </ul>
+        <p className="fine">The full details, including the AI planner, are in the <a href="privacy.html">privacy policy</a>. You can delete your account,
+          and everything in it, at any time here.</p>
       </section>
       <section className="panel" aria-labelledby="doc-h">
         <h2 id="doc-h"><Icon name="download" />Your trip plan</h2>

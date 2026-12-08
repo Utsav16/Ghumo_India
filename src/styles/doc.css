@@ -17,6 +17,9 @@
 .account-page .page-hero { min-height: 0; }
 .account-what ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .btn.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.account-delete { color: #9b1c1c; justify-self: start; margin-top: 6px; }
+.btn-danger { background: #b42323; border-color: #b42323; color: #ffffff; }
+.btn-danger:hover { background: #961d1d; border-color: #961d1d; }
 
 /* ---------- the trip plan ---------- */
 .doc-actions { display: grid; gap: 10px; margin-bottom: 14px; }

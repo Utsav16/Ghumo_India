@@ -89,7 +89,7 @@ export function PlanWithAi() {
       )}
       <p className="fine">
         {useAi ? <>The AI planner sends your sentence to Google's Gemini. On its free plan, Google may use it to improve its products, so leave out
-          names, phone numbers and other personal details. 5 AI plans a day.</>
+          names, phone numbers and other personal details. 5 AI plans a day. <a href="privacy.html">Privacy</a></>
           : auth.available ? <>Signed out, Ghumo India reads your sentence with its built-in rules, on this device. <a href="#/account">Sign in</a> for the AI planner.</>
           : <>Ghumo India reads your sentence with its built-in rules, on this device.</>}
       </p>

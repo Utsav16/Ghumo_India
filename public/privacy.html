@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Ghumo India</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="privacy.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="./">← Ghumo India</a></p>
+  <h1>Privacy</h1>
+  <p class="lead">Ghumo India is a free, non-commercial trip planner for India, made by one person as a portfolio project. This page says what it keeps,
+    where, who can see it, and how to remove it. Last updated 8 December 2026.</p>
+
+  <h2>Without an account</h2>
+  <ul>
+    <li>Your trip, saved places, travel style, booking checklist, profile and chats stay in <strong>your browser only</strong> (its local storage).
+      Nothing is sent to Ghumo India.</li>
+    <li>To show maps, your browser loads map pictures from OpenStreetMap France and EOX, which see your IP address, as any website does.</li>
+    <li>"Plan it for me" reads your sentence on your device, with built-in rules. It is not sent anywhere.</li>
+  </ul>
+
+  <h2>With an account (sign in with Google)</h2>
+  <ul>
+    <li>From Google, Ghumo India gets your <strong>email address</strong> and an account id, through Supabase, which runs the sign-in.
+      It never gets your Google password, contacts, files or anything else.</li>
+    <li>Ghumo India stores your <strong>trip</strong> (cities, nights, start date, stays, places to see and eat, budget and number of travellers),
+      your <strong>travel style</strong>, your <strong>checklist ticks</strong> and your <strong>saved places</strong> in a Supabase database in Mumbai, India.</li>
+    <li>Database rules (row-level security) let <strong>only you</strong> read or change them. Other travellers can't see them.</li>
+    <li>Your browser keeps your sign-in session in its local storage until you sign out.</li>
+  </ul>
+
+  <h2>The AI planner</h2>
+  <ul>
+    <li>When you are signed in, "Plan it for me" sends your sentence, through Ghumo India's Supabase function, to <strong>Google's Gemini API</strong>,
+      which turns it into a trip.</li>
+    <li>Gemini's free plan allows Google to use requests and answers to improve its products. So please <strong>leave out names, phone numbers
+      and other personal details</strong>.</li>
+    <li>Ghumo India does not store your sentence. It stores only how many AI plans you asked for each day, to keep to the daily limit.</li>
+  </ul>
+
+  <h2>What Ghumo India does not do</h2>
+  <ul>
+    <li>No ads, no selling or sharing of your data, no analytics, and no tracking cookies.</li>
+  </ul>
+
+  <h2>Who else is involved</h2>
+  <ul>
+    <li><strong>GitHub Pages</strong> hosts the website and keeps the usual server logs.</li>
+    <li><strong>Supabase</strong> runs the sign-in, the database and the AI function.</li>
+    <li><strong>Google</strong> runs "Sign in with Google" and the Gemini API.</li>
+    <li><strong>OpenStreetMap France</strong> and <strong>EOX</strong> serve the maps.</li>
+    <li>Booking and travel sites that you choose to open have their own privacy policies.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Use Ghumo India without an account. Everything then stays on your device.</li>
+    <li>Sign out at any time.</li>
+    <li><strong>Delete my account</strong>, on the Account page, removes your account and everything stored with it from the database straight away,
+      and clears this browser's copy.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>Open an issue at <a href="https://github.com/Utsav16/Ghumo_India/issues">github.com/Utsav16/Ghumo_India/issues</a>.
+    Issues are public, so don't include personal details. If this policy changes, the date at the top changes too.</p>
+</main>
+</body>
+</html>

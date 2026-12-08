@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import type { User } from '@supabase/supabase-js';
 import { canSignIn } from './config';
 import { supabase } from './client';
+import { clearAll } from '../lib/storage';
 
 export interface AuthUser { id: string; email: string }
 
@@ -16,6 +17,8 @@ export interface Auth {
   error: string;
   signIn: () => void;
   signOut: () => void;
+  /** Deletes the account and everything stored with it, then this browser's copy. Resolves to an error message, or '' when done. */
+  deleteAccount: () => Promise<string>;
 }
 
 const RETURN_KEY = 'ghumo-signin-return';
@@ -59,7 +62,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase()?.auth.signOut().then(({ error }) => { if (error) setState((s) => ({ ...s, error: 'Sign-out failed: ' + error.message })); });
   }, []);
 
-  const value = useMemo<Auth>(() => ({ available, ...state, signIn, signOut }), [available, state, signIn, signOut]);
+  const deleteAccount = useCallback(async () => {
+    const sb = supabase();
+    if (!sb) return 'Accounts are not switched on here.';
+    const { error } = await sb.rpc('delete_my_account');
+    if (error) return 'Could not delete the account: ' + error.message;
+    clearAll();
+    await sb.auth.signOut({ scope: 'local' }).catch(() => undefined);
+    location.replace(location.pathname + '#/');
+    location.reload();
+    return '';
+  }, []);
+
+  const value = useMemo<Auth>(() => ({ available, ...state, signIn, signOut, deleteAccount }), [available, state, signIn, signOut, deleteAccount]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

@@ -237,7 +237,7 @@ export function HomePage() {
             <div className="foot-brand"><p className="foot-logo">Ghumo India</p><p>India, planned from the first idea to the last day. A non-commercial travel prototype.</p></div>
             <nav aria-label="Explore"><p className="foot-h">Explore</p><a href="#/india">India at a glance</a><a href="#/food">Food</a><a href="#/tours">Complete tours</a></nav>
             <nav aria-label="Plan"><p className="foot-h">Plan</p><a href="#/start">Start here</a><a href="#/trip">Build a route</a><a href="#/book">Book in order</a><a href="#/ready">Get ready</a></nav>
-            <nav aria-label="Travel well"><p className="foot-h">Travel well</p><a href="#/arrive">Arrive safely</a><a href="#/people">Travel together</a><a href="#/safety">Safety and help</a></nav>
+            <nav aria-label="Travel well"><p className="foot-h">Travel well</p><a href="#/arrive">Arrive safely</a><a href="#/people">Travel together</a><a href="#/safety">Safety and help</a><a href="privacy.html">Privacy</a></nav>
           </div>
           <p className="fine">
             Places © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL).

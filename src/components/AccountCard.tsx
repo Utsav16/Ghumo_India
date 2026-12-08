@@ -1,6 +1,7 @@
 // Your account: a button in the header on every page, and a card with sign-in, the sync status and the one question a
 // first sign-in can ask. Shown only when this build has a backend. With Google, signing up and signing in are the same
 // step: the first time creates your account.
+import { useState } from 'react';
 import { BACKEND } from '../backend/config';
 import { useAuth } from '../backend/auth';
 import { useSync, type SyncStatus } from '../backend/sync';
@@ -33,6 +34,28 @@ export function AccountButton({ current }: { current: boolean }) {
   );
 }
 
+/** Two steps, so it can't happen by accident. */
+function DeleteAccount() {
+  const auth = useAuth();
+  const [asking, setAsking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  if (!asking) return <button type="button" className="link-btn account-delete" id="delete-account" onClick={() => setAsking(true)}>Delete my account</button>;
+  return (
+    <div className="account-conflict" role="group" aria-label="Delete your account">
+      <p><strong>Delete your account for good?</strong> This removes your account, your trip, travel style, checklist and saved places from
+        Ghumo India's database straight away, and clears this browser's copy. It can't be undone.</p>
+      <div className="account-choices">
+        <button type="button" className="btn btn-danger" id="delete-confirm" disabled={busy}
+          onClick={async () => { setBusy(true); const e = await auth.deleteAccount(); if (e) { setError(e); setBusy(false); } }}>
+          {busy ? 'Deleting…' : 'Yes, delete everything'}</button>
+        <button type="button" className="btn" onClick={() => setAsking(false)}>Keep my account</button>
+      </div>
+      {error && <p className="warn" role="alert">{error}</p>}
+    </div>
+  );
+}
+
 export function AccountCard({ title = 'Keep your trip on every device' }: { title?: string }) {
   const auth = useAuth();
   const sync = useSync();
@@ -56,7 +79,8 @@ export function AccountCard({ title = 'Keep your trip on every device' }: { titl
           phone or computer. Without an account they stay in this browser only.</p>
         <button type="button" className="btn btn-primary" id="sign-in" onClick={auth.signIn}>Continue with Google</button>
         <p className="fine"><strong>New here?</strong> This creates your free account. <strong>Already have one?</strong> The same button signs
-          you in. Only you can see your trip and saved places; Ghumo India gets your email address from Google, and nothing else.</p>
+          you in. Only you can see your trip and saved places; Ghumo India gets your email address from Google, and nothing else.
+          {' '}<a href="privacy.html">Privacy</a></p>
         {auth.error && <p className="warn" role="alert">{auth.error}</p>}
       </section>
     );
@@ -80,6 +104,7 @@ export function AccountCard({ title = 'Keep your trip on every device' }: { titl
       )}
       <button type="button" className="btn btn-sm" id="sign-out" onClick={auth.signOut}>Sign out</button>
       {auth.error && <p className="warn" role="alert">{auth.error}</p>}
+      <DeleteAccount />
     </section>
   );
 }
