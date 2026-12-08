@@ -14,8 +14,8 @@ export function AccountPage() {
       <header className="page-hero">
         <p className="kicker">Your account</p>
         <h1 className="page-title">{user ? 'Your Ghumo India account' : 'Sign in or create your account'}</h1>
-        <p className="muted">Free, with your Google account. Your trip, travel style, booking checklist and saved places then follow you to any
-          phone or computer.</p>
+        <p className="muted">Free, with your email or your Google account. Your trip, travel style, booking checklist and saved places then follow
+          you to any phone or computer.</p>
       </header>
       {BACKEND ? <AccountCard title={user ? 'Signed in' : 'Sign in or sign up'} />
         : <section className="panel"><p className="muted">Accounts are not switched on in this copy of Ghumo India.</p></section>}
@@ -25,7 +25,7 @@ export function AccountPage() {
           <li><strong>Your trip:</strong> the cities, nights and start date. Only you can see it.</li>
           <li><strong>Your travel style and booking checklist ticks.</strong> Only you.</li>
           <li><strong>Places you saved.</strong> Only you.</li>
-          <li><strong>From Google:</strong> your email address, used to sign you in. Nothing else, and never your contacts or files.</li>
+          <li><strong>Your name and email:</strong> used to sign you in. With Google, nothing else, and never your contacts or files.</li>
         </ul>
         <p className="fine">The full details, including the AI planner, are in the <a href="privacy.html">privacy policy</a>. You can delete your account,
           and everything in it, at any time here.</p>

@@ -26,6 +26,7 @@ import { TourPage, ToursPage } from '../pages/ToursPage';
 import { TripDocPage } from '../pages/TripDocPage';
 import { AccountPage } from '../pages/AccountPage';
 import { AccountButton } from '../components/AccountCard';
+import { AuthDialog } from '../components/AuthDialog';
 import { SocialProvider, useSocial } from '../social/SocialContext';
 import { AuthProvider } from '../backend/auth';
 import { SyncProvider } from '../backend/sync';
@@ -162,6 +163,7 @@ function Shell() {
         </main>
       </div>
       {loc.place && <Boundary key={'p' + loc.place.id}><PlaceSheet key={loc.place.id} dest={loc.place.dest} id={loc.place.id} /></Boundary>}
+      <AuthDialog />
     </NavContext.Provider>
   );
 }

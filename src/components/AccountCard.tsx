@@ -26,10 +26,15 @@ export function AccountButton({ current }: { current: boolean }) {
   const auth = useAuth();
   if (!BACKEND) return null;
   const me = auth.user;
+  if (!me) {
+    return (
+      <button type="button" className="top-account" id="top-account" aria-haspopup="dialog" aria-label="Sign in or create an account"
+        onClick={() => auth.open('signin')}><Icon name="user" /><span>Sign in</span></button>
+    );
+  }
   return (
-    <a className={'top-account' + (me ? ' is-in' : '')} href="#/account" id="top-account" aria-current={current ? 'page' : undefined}
-      aria-label={me ? 'Your account (' + me.email + ')' : 'Sign in or create an account'}>
-      {me ? <span className="avatar" aria-hidden="true">{(me.email[0] || '?').toUpperCase()}</span> : <><Icon name="user" /><span>Sign in</span></>}
+    <a className="top-account is-in" href="#/account" id="top-account" aria-current={current ? 'page' : undefined} aria-label={'Your account (' + me.email + ')'}>
+      <span className="avatar" aria-hidden="true">{((me.name || me.email)[0] || '?').toUpperCase()}</span>
     </a>
   );
 }
@@ -60,27 +65,18 @@ export function AccountCard({ title = 'Keep your trip on every device' }: { titl
   const auth = useAuth();
   const sync = useSync();
   if (!BACKEND) return null;
-  if (!auth.available) {
-    return (
-      <section className="panel account" aria-labelledby="account-h">
-        <h2 id="account-h"><Icon name="user" />{title}</h2>
-        <p className="muted">Signing in works on the Ghumo India website, not from a file saved on your computer.</p>
-        <a className="btn btn-primary" href="https://utsav16.github.io/Ghumo_India/#/account">Open the website</a>
-      </section>
-    );
-  }
   if (!auth.ready) return null;
 
   if (!auth.user) {
     return (
-      <section className="panel account" aria-labelledby="account-h">
+      <section className="panel account account-invite" aria-labelledby="account-h">
         <h2 id="account-h"><Icon name="user" />{title}</h2>
         <p className="muted">Sign in to keep your trip, travel style, booking checklist and saved places in your account, and see them on any
           phone or computer. Without an account they stay in this browser only.</p>
-        <button type="button" className="btn btn-primary" id="sign-in" onClick={auth.signIn}>Continue with Google</button>
-        <p className="fine"><strong>New here?</strong> This creates your free account. <strong>Already have one?</strong> The same button signs
-          you in. Only you can see your trip and saved places; Ghumo India gets your email address from Google, and nothing else.
-          {' '}<a href="privacy.html">Privacy</a></p>
+        <div className="account-buttons">
+          <button type="button" className="btn btn-primary" id="sign-in" onClick={() => auth.open('signin')}>Sign in</button>
+          <button type="button" className="btn" id="sign-up" onClick={() => auth.open('signup')}>Create an account</button>
+        </div>
         {auth.error && <p className="warn" role="alert">{auth.error}</p>}
       </section>
     );
@@ -89,7 +85,7 @@ export function AccountCard({ title = 'Keep your trip on every device' }: { titl
   return (
     <section className="panel account is-in" aria-labelledby="account-h">
       <h2 id="account-h"><Icon name="check" />Signed in</h2>
-      <p className="account-who">{auth.user.email}</p>
+      <p className="account-who">{auth.user.name ? auth.user.name + ' · ' : ''}{auth.user.email}</p>
       <p className="muted" aria-live="polite" id="sync-status">{STATUS[sync.status]}</p>
       {sync.conflict && (
         <div className="account-conflict" role="group" aria-label="Which trip to keep">

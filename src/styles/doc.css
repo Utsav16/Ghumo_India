@@ -127,3 +127,55 @@
 .ai-result { padding: 12px 14px; border-radius: 16px; background: var(--brand-soft); }
 .ai-result p { margin: 0 0 6px; }
 .ai-notes { margin: 0 0 6px; padding-left: 18px; font-size: 14px; }
+
+/* ---------- the sign-in window ---------- */
+.auth-dialog { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 24px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(20, 16, 10, 0.35); }
+.auth-dialog::backdrop { background: rgba(20, 16, 10, 0.5); }
+.auth-box { position: relative; display: grid; gap: 12px; padding: 26px 24px 20px; }
+.auth-box h2 { margin: 0; font-size: 30px; }
+.auth-box .kicker { margin: 0; }
+.auth-x { position: absolute; top: 12px; right: 12px; }
+.auth-google { width: 100%; justify-content: center; gap: 10px; background: #ffffff; border-color: var(--line-strong); }
+.g-logo { width: 18px; height: 18px; flex: none; }
+.auth-or { display: flex; align-items: center; gap: 10px; margin: 2px 0; color: var(--muted); font-size: 13px; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-form { display: grid; gap: 10px; }
+.auth-field { display: grid; gap: 4px; }
+.auth-field input { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: #ffffff; font: inherit; }
+.auth-field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.auth-pass { display: flex; align-items: center; gap: 8px; }
+.auth-pass input { flex: 1; min-width: 0; }
+.auth-submit { width: 100%; justify-content: center; margin-top: 4px; }
+.auth-switch { margin: 2px 0 0; text-align: center; font-size: 14px; }
+.auth-done { margin: 0; padding: 10px 12px; border-radius: 12px; background: #e4f3ea; }
+.auth-note { margin: 0; text-align: center; }
+.auth-box > .link-btn { justify-self: center; }
+.account-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button.top-account { cursor: pointer; font: inherit; font-size: 14px; font-weight: 650; }
+
+/* ---------- the complete trip, under "Plan it for me" ---------- */
+.ai-trip { display: grid; gap: 8px; margin-top: 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.ai-trip h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; }
+.ai-trip-sum { margin: 0; font-weight: 650; }
+.ai-cities { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.ai-city { padding: 10px 12px; border-radius: 12px; background: var(--bg); }
+.ai-city p { display: flex; gap: 8px; align-items: flex-start; margin: 3px 0; font-size: 14px; }
+.ai-city p .i { flex: none; width: 17px; height: 17px; margin-top: 2px; color: var(--gold); }
+.ai-city-name { font-size: 15px !important; }
+.ai-days summary { cursor: pointer; font-weight: 700; color: var(--brand-dark); }
+.ai-days ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
+.ai-days ul { margin: 2px 0 0; padding-left: 18px; }
+.ai-trip-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- search results on the home page ---------- */
+.hero-search { position: relative; }
+.hero-results { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; max-height: 360px; overflow: auto;
+  border-radius: 18px; background: #ffffff; color: var(--ink); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3); text-align: left; }
+.hero-result { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; cursor: pointer; }
+.hero-result .i { flex: none; width: 18px; height: 18px; color: var(--gold); }
+.hero-result.is-active { background: var(--brand-soft); }
+.hr-text { flex: 1; min-width: 0; display: grid; }
+.hr-sub { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hr-kind { flex: none; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.hero-none { padding: 12px; color: var(--muted); font-size: 14px; }

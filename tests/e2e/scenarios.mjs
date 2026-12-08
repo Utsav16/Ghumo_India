@@ -298,16 +298,26 @@ export const SCENARIOS = [
         t.expect(/\.ics$/.test(saveAs), 'saved as an .ics file');
         t.expect(ics.startsWith('BEGIN:VCALENDAR') && /SUMMARY:Delhi · \d nights/.test(ics) && /SUMMARY:Travel: /.test(ics), 'the calendar file holds the stays and travel days');
       } },
-      { title: 'Sign-in is in the top bar on every page', run: async (t) => {
+      { title: 'Sign in opens a window over the page: Google, or email and password', shot: 'signin', run: async (t) => {
         const backend = /supabase\.co/.test(document.querySelector('meta[http-equiv="Content-Security-Policy"]').content);
         if (!backend) { t.expect(!t.$('#top-account'), 'no sign-in without a backend'); return; }
-        t.expect(/Sign in/.test(t.text('#top-account')), 'a Sign in button');
+        t.expect(/Sign in/.test(t.text('#top-account')), 'a Sign in button in the top bar');
         await t.click('#top-account');
-        await t.waitFor(() => location.hash === '#/account' && !!t.$('.account-page'), 'the account page');
-        t.expect(/Signing in works on the Ghumo India website/.test(t.text('.account')), 'from a file, it explains that sign-in works on the website');
-        t.expect(!!t.$('#account-doc'), 'and offers the trip plan');
-        await t.click('#account-doc');
-        await t.waitFor(() => location.hash === '#/trip/plan', 'which opens');
+        await t.waitFor(() => t.$('dialog.auth-dialog').open && t.text('#auth-title') === 'Sign in', 'the sign-in window opens, the page stays');
+        t.expect(location.hash === '#/trip/plan', 'on the same page');
+        t.expect(/Sign in with Google/.test(t.text('#auth-google')) && !!t.$('#auth-email') && !!t.$('#auth-password') && !!t.$('#auth-forgot'),
+          'Google, email and password, and a forgotten-password link');
+        t.expect(/Signing in works on the website/.test(t.text('.auth-box')) && t.$('#auth-submit').disabled, 'from a file, it says sign-in works on the website');
+      } },
+      { title: 'New users switch to sign up: name, email and password, or Google', run: async (t) => {
+        if (!t.$('dialog.auth-dialog')) return;
+        await t.click('#auth-to-signup');
+        await t.waitFor(() => t.text('#auth-title') === 'Create your account' && !!t.$('#auth-name') && !!t.$('#auth-email') && !!t.$('#auth-password'), 'the sign-up window');
+        t.expect(/Sign up with Google/.test(t.text('#auth-google')) && /At least 8 characters/.test(t.text('.auth-form')), 'Google too, and the password rule');
+        await t.click('#auth-to-signin');
+        await t.waitFor(() => t.text('#auth-title') === 'Sign in', 'and back to sign in');
+        await t.click('.auth-x');
+        await t.waitFor(() => !t.$('dialog.auth-dialog').open, 'the window closes');
         await t.click('.doc-actions .back-link', 'My trip');
         await t.waitFor(() => location.hash === '#/trip', 'back to the trip');
       } },
@@ -578,6 +588,21 @@ export const SCENARIOS = [
         t.expect(map.left >= hero.right - 1, 'the opening map sits beside the headline');
         t.expect(cards[0].top === cards[1].top, 'cards side by side');
       } },
+      { title: 'Search shows cities, states, places and dishes as you type, and opens the one you pick', shot: 'search', run: async (t) => {
+        await t.fill('#hero-q', 'rajasthan');
+        await t.waitFor(() => /Jaipur, Udaipur, Jodhpur/.test(t.text('#hero-results')), 'a state lists its cities');
+        await t.fill('#hero-q', 'taj');
+        await t.waitFor(() => /Taj Mahal/.test(t.text('#hero-results .is-active')) && /Agra/.test(t.text('#hero-results .is-active')), 'Taj Mahal, in Agra, is the first result');
+      } },
+      { title: 'Enter opens the result on its city page', run: async (t) => {
+        t.$('.hero-search').requestSubmit();
+        await t.waitFor(() => location.hash.startsWith('#/d/agra?place=agra.') && t.sheetOpen() && /Taj Mahal/.test(t.text('#sheet-title')), 'the Taj Mahal, open on the Agra page');
+        location.hash = '#/';
+        await t.waitFor(() => !!t.$('#hero-q') && t.$$('section[aria-labelledby^="region-"] .dest-card').length === 15, 'back home');
+        await t.fill('#hero-q', 'qqqq');
+        await t.waitFor(() => /No match for "qqqq"/.test(t.text('#hero-results')), 'no match says what Ghumo India covers');
+        t.setValue(t.$('#hero-q'), '');
+      } },
       { title: 'Destination: list and map side by side', shot: 'dest', run: async (t) => {
         await t.click('.dest-card[data-dest="jaipur"]');
         await t.waitFor(() => t.cards().length >= 10 && Number(t.$('#map').dataset.markers) >= 10, 'list and markers');
@@ -673,8 +698,16 @@ export const SCENARIOS = [
         t.expect(/built-in rules/.test(t.text('#ai-result')) && /7 days means 6 nights/.test(t.text('#ai-result')), 'it says how it read the sentence');
         t.expect(/budget stays and food/.test(t.text('#ai-result')) && /Planned for 3 travellers/.test(t.text('#ai-result')), 'and which style the budget covers, for how many');
         t.expect(t.$('#trip-budget').value === '30000' && /6 nights/.test(t.text('.stop[data-dest="goa"] .nights')), 'budget and nights are set');
+        await t.waitFor(() => !!t.$('#ai-trip'), 'the complete trip appears under the box');
+        t.expect(/Stay:/.test(t.text('#ai-trip')) && !/choose a place/.test(t.text('#ai-trip')), 'with a stay picked in Goa');
+        t.expect(/See:/.test(t.text('#ai-trip')) && /Dinners at:/.test(t.text('#ai-trip')), 'places to see and places for dinner');
+        t.expect(/Estimated cost: ₹/.test(t.text('#ai-trip-cost')) && t.$$('#ai-trip .ai-days li').length >= 7, 'the cost, and every day');
+        t.expect(/^\d{4}-\d{2}-\d{2}$/.test(t.$('#trip-start').value) && /Start date set to/.test(t.text('#ai-result')), 'a start date, said as an assumption');
         await t.waitFor(() => /fits your budget/.test(t.text('#budget-total')), 'the estimate fits ₹30,000');
         t.expect(t.$$('.cost-table tr').length >= 3 && t.$$('.cost-table a[href*="wikivoyage"]').length >= 3, 'every line has its source');
+        t.$('#ai-trip').scrollIntoView({ block: 'start' });
+      } },
+      { title: 'Undo brings the earlier trip back', run: async (t) => {
         await t.click('.toast .toast-action', 'Undo');
         await t.waitFor(() => t.stops().length === 15, 'undo brings the tour back');
       } },
@@ -687,9 +720,12 @@ export const SCENARIOS = [
         await t.waitFor(() => t.$$('.stop[data-dest="goa"] .choice-list').length >= 2, 'the choices open, with places to stay and see');
         t.$('.stop[data-dest="goa"] .level input[value="mid"]').click();
         await t.waitFor(() => /is over your budget/.test(t.text('#budget-total')), 'mid-range stays for 3 are over ₹30,000, and it says so');
-        await t.waitFor(() => t.$$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input').length > 0, 'places to eat loaded');
-        t.$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input').click();
-        await t.waitFor(() => /1 to eat/.test(t.text('.stop[data-dest="goa"] .choices-sum')), 'a restaurant is picked');
+        t.expect(!!t.$('.stop[data-dest="goa"] input[name^="stay-"]:checked') && !t.$('.stop[data-dest="goa"] .choice-list li:first-child input[name^="stay-"]:checked'),
+          'the planner picked a place to stay, not "decide later"');
+        await t.waitFor(() => t.$$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input:checked').length >= 2, 'and places to eat');
+        const before = t.$$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input:checked').length;
+        t.$('.stop[data-dest="goa"] .choice-group:nth-of-type(3) input:checked').click();
+        await t.waitFor(() => new RegExp((before - 1) + ' to eat').test(t.text('.stop[data-dest="goa"] .choices-sum')), 'unticking one updates the summary');
         t.expect(/Mid-range stay/.test(t.text('.stop[data-dest="goa"] .choices-sum')), 'the summary follows the choices');
       } },
     ],

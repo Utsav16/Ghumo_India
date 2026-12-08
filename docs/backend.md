@@ -33,7 +33,9 @@ Ghumo India keeps two kinds of data, and they live in different places.
   `VITE_SUPABASE_URL=https://<ref>.supabase.co` and `VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_…`
   - Without them the app works as before, on this browser only.
   - The build then lets the page talk to that one Supabase address, and nothing else new.
-- **Sign-in:** Google sign-in uses the PKCE flow, so the address bar only ever carries a one-time code, never a token.
+- **Sign-in:** the window in `src/components/AuthDialog.tsx` offers Google, or an email and a password, plus sign-up (name, email, password), forgotten password and a new password.
+  - Every flow uses PKCE, so the address bar only ever carries a one-time code, never a token.
+  - Email links have to be opened in the same browser. Opened anywhere else, the email is still confirmed, and the window asks the traveller to sign in.
 - **Which copy wins** (`rows.ts`):
   1. The data in a browser belongs to whoever last signed in there. If someone else signs in, their account's copy loads, and the earlier person's data is never uploaded to them.
   2. A change that hasn't reached your account yet (because you were offline or signed out) is sent when you're back.

@@ -1,9 +1,10 @@
 // The landing page: what Ghumo is, the six steps of a trip, where to go this month, routes and every destination.
-import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { destinations } from '../data/catalog';
 import type { Destination, RegionId } from '../data/types';
 import { useStore } from '../app/store';
 import { go } from '../app/router';
+import { searchIndia } from '../lib/search';
 import { schedule } from '../lib/trip';
 import { fmtDate } from '../lib/dates';
 import { MON, MONTHS, monthOf, rankForMonth, rating, RATING_LABEL, SEASONS, seasonOf } from '../lib/seasons';
@@ -86,23 +87,54 @@ function Proof({ n, label }: { n: number; label: string }) {
 const HERO_SLIDES = ['agra', 'udaipur', 'varanasi', 'alleppey', 'goa', 'coorg', 'jodhpur'];
 
 /** "Where in India?": a destination by name or state, else the India overview. */
+const KIND_ICON = { city: 'pin', state: 'map', place: 'temple', dish: 'food' } as const;
+const KIND_LABEL = { city: 'City', state: 'State', place: 'Place', dish: 'Dish' } as const;
+
+/** "Where in India?": results as you type (cities, states, famous places, dishes); Enter or a click opens one. */
 function HeroSearch({ dests }: { dests: Destination[] }) {
   const [q, setQ] = useState('');
+  const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(false);
+  const results = searchIndia(q, dests);
+  const showList = open && q.trim().length >= 2;
+  const pick = (href: string) => { setOpen(false); go(href); };
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const t = q.trim().toLowerCase();
-    if (!t) return;
-    const d = dests.find((x) => x.name.toLowerCase() === t || x.id === t) || dests.find((x) => x.name.toLowerCase().startsWith(t))
-      || dests.find((x) => x.state.toLowerCase().includes(t) || (x.aka || '').toLowerCase().includes(t));
-    go(d ? '#/d/' + d.id : '#/india');
+    if (results.length) pick(results[Math.min(active, results.length - 1)].href);
+    else setOpen(true);
+  };
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => Math.min(a + 1, results.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
+    else if (e.key === 'Escape') setOpen(false);
   };
   return (
     <form className="hero-search" role="search" onSubmit={submit}>
       <Icon name="search" />
       <label className="sr-only" htmlFor="hero-q">Where in India do you want to go?</label>
-      <input id="hero-q" list="hero-dests" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Where in India? Try Jaipur, Goa or Kerala" autoComplete="off" />
-      <datalist id="hero-dests">{dests.map((d) => <option key={d.id} value={d.name} />)}</datalist>
+      <input id="hero-q" value={q} placeholder="Where in India? Try Jaipur, Kerala or Taj Mahal" autoComplete="off" role="combobox"
+        aria-expanded={showList} aria-controls="hero-results" aria-autocomplete="list"
+        aria-activedescendant={showList && results.length ? 'hero-r' + Math.min(active, results.length - 1) : undefined}
+        onChange={(e) => { setQ(e.target.value); setActive(0); setOpen(true); }} onKeyDown={onKey} onFocus={() => setOpen(true)}
+        onBlur={() => setTimeout(() => setOpen(false), 150)} />
       <button type="submit" className="btn btn-primary">Explore</button>
+      {showList && (
+        <ul className="hero-results" id="hero-results" role="listbox" aria-label="Search results">
+          {results.length ? results.map((r, i) => (
+            <li key={r.kind + r.href + r.label} id={'hero-r' + i} role="option" aria-selected={i === Math.min(active, results.length - 1)}
+              className={'hero-result' + (i === Math.min(active, results.length - 1) ? ' is-active' : '')}
+              onMouseDown={(e) => { e.preventDefault(); pick(r.href); }} onMouseEnter={() => setActive(i)}>
+              <Icon name={KIND_ICON[r.kind]} />
+              <span className="hr-text"><strong>{r.label}</strong><span className="hr-sub">{r.sub}</span></span>
+              <span className="hr-kind">{KIND_LABEL[r.kind]}</span>
+            </li>
+          )) : (
+            <li className="hero-none" role="option" aria-selected="false">
+              No match for "{q.trim()}". Ghumo India covers {dests.length} destinations so far: try {dests.slice(0, 3).map((d) => d.name).join(', ')}.
+            </li>
+          )}
+        </ul>
+      )}
     </form>
   );
 }

@@ -89,3 +89,16 @@ Signed-out visitors, and anyone when the AI can't be reached, get Ghumo India's 
 - Each traveller gets 5 AI plans a day, and everyone together gets 300 (set in the database function `use_ai_quota`).
 - To switch the AI off, add the secret `AI_ENABLED` with the value `false`.
 - Google may use free-tier requests to improve its products, and the box says so.
+
+## G. Sign up and sign in with email and a password
+The **Sign in** window offers Google, or an email and password. **Create an account** asks for your name, email and password.
+1. **You:** keep the **Email** provider switched on (**Authentication → Sign In / Providers → Email**), with **Confirm email** on.
+   - With it on, nobody can sign up with someone else's email address.
+2. **Return address:** **Authentication → URL Configuration** must have:
+   - Site URL `https://utsav16.github.io/Ghumo_India/`
+   - Redirect URL `https://utsav16.github.io/Ghumo_India/**`
+
+   Otherwise sign-in links and Google send people to `localhost:3000`, Supabase's default.
+3. **Emails to real users:** Supabase's built-in email only delivers to your own project team, at 2 an hour. To let anyone sign up with email:
+   - add a free email-sending service (for example Brevo or Resend) under **Authentication → Emails → SMTP Settings**
+   - until then, new users can sign up with Google
